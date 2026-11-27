@@ -49,6 +49,10 @@ end
 
 -- Small bubbles that rise inside a frame (slime liquids, charts)
 function UI.Bubbles(frame, count, transparency, rise)
+    -- turned off: the bubbles spilled out of their frames in game
+    if true then
+        return
+    end
     for i = 1, count do
         local size = 3 + (i % 3)
         local x = (i - 0.5) / count + (i % 2 == 0 and 0.06 or -0.05)
@@ -251,4 +255,91 @@ function UI.Mascot(parent, props)
         end
     end)
     return m
+end
+
+---------------------------------------------------------------------
+-- The hub logo: a still image. opts.Logo = rbxassetid / number / workspace file;
+-- by default the Slime Hub logo is downloaded once into <Folder>/logo.png.
+---------------------------------------------------------------------
+local LOGO_URL = "https://raw.githubusercontent.com/SlimexDev/SlimeUI/main/assets/logo.png"
+
+local function IsImageData(data)
+    return type(data) == "string" and #data > 8
+        and (string.sub(data, 1, 8) == "\137PNG\r\n\26\n" or string.sub(data, 1, 3) == "\255\216\255")
+end
+
+function UI.LogoImage(opts)
+    opts = opts or {}
+    local src = opts.Logo
+    if type(src) == "number" then
+        return "rbxassetid://" .. src
+    end
+    if type(src) == "string" and string.find(src, "rbxasset", 1, true) then
+        return src
+    end
+    local path = type(src) == "string" and src or (SlimeUI.Folder .. "/logo.png")
+    if typeof(isfile) ~= "function" or typeof(getcustomasset) ~= "function" then
+        return nil
+    end
+    local ok, data = pcall(function()
+        return isfile(path) and readfile(path) or nil
+    end)
+    if not (ok and IsImageData(data)) and src == nil and typeof(writefile) == "function" then
+        local got, body = pcall(function()
+            return game:HttpGet(opts.LogoUrl or LOGO_URL)
+        end)
+        if got and IsImageData(body) then
+            EnsureFolder(SlimeUI.Folder)
+            pcall(writefile, path, body)
+            data = body
+        end
+    end
+    if not IsImageData(data) then
+        return nil
+    end
+    local ok2, asset = pcall(getcustomasset, path)
+    return ok2 and asset or nil
+end
+
+-- props: Size, Position, AnchorPoint, ZIndex. W can be a window or { Opts = keySystemOptions }
+function UI.Logo(parent, W, size, props)
+    props = props or {}
+    if W._logoImage == nil then
+        W._logoImage = UI.LogoImage(W.Opts) or false
+    end
+    local img = W._logoImage
+    if img then
+        return New("ImageLabel", {
+            Name = "Logo",
+            AnchorPoint = props.AnchorPoint,
+            Position = props.Position,
+            Size = size,
+            BackgroundTransparency = 1,
+            Image = img,
+            ScaleType = Enum.ScaleType.Fit,
+            ZIndex = props.ZIndex or 1,
+            Parent = parent,
+        })
+    end
+    -- no image available: a rounded tile with the first letter
+    local f = New("Frame", {
+        Name = "Logo",
+        AnchorPoint = props.AnchorPoint,
+        Position = props.Position,
+        Size = size,
+        BackgroundColor3 = WHITE,
+        ZIndex = props.ZIndex or 1,
+        Parent = parent,
+    }, { Corner(0.3, true) })
+    AccentGradient(f, 45)
+    Bind(Text({
+        Size = UDim2.fromScale(1, 1),
+        Text = string.upper(string.sub(tostring(W.Opts and W.Opts.Title or "S"), 1, 1)),
+        TextScaled = true,
+        FontFace = Theme.Style.Title,
+        TextXAlignment = Enum.TextXAlignment.Center,
+        ZIndex = (props.ZIndex or 1) + 1,
+        Parent = f,
+    }, { Pad(4, 4, 4, 4) }), { TextColor3 = "Ink" })
+    return f
 end

@@ -107,93 +107,43 @@ function UI.KeyCard(side, W)
         return card
     end
 
-    local update
-    if S.Tech then
-        -- battery: 6 cells filling from the bottom, a little cap on top
-        local bat = New("Frame", {
-            Name = "Battery",
-            AnchorPoint = Vector2.new(0, 0.5),
-            Position = UDim2.new(0, 12, 0.5, 2),
-            Size = UDim2.fromOffset(30, 40),
-            BackgroundTransparency = 1,
-            Parent = card,
-        }, { Corner(6), Pad(3, 3, 3, 3), List(2, Enum.FillDirection.Vertical, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Bottom) })
-        Stroke(WHITE, 0.86, 1.5, bat)
-        New("Frame", {
-            Name = "Cap",
-            Position = UDim2.fromOffset(7, -9),
-            Size = UDim2.fromOffset(10, 3),
-            BackgroundColor3 = WHITE,
-            BackgroundTransparency = 0.86,
-            BorderSizePixel = 0,
-            Parent = bat,
-        }, { Corner(1) })
-        local cells = {}
-        for i = 1, 6 do
-            cells[i] = New("Frame", {
-                Name = "Cell",
-                Size = UDim2.new(1, 0, 0, 3),
-                BorderSizePixel = 0,
-                LayoutOrder = 7 - i,
-                Parent = bat,
-            }, { Corner(2) })
-        end
-        update = function(frac)
-            local lit = math.clamp(math.ceil(frac * 6 - 0.01), 0, 6)
-            local T = Theme.T
-            for i, c in ipairs(cells) do
-                local on = i <= lit
-                c.BackgroundColor3 = i > 4 and T.B or T.A
-                c.BackgroundTransparency = on and 0 or 1
-                if on and not c:GetAttribute("In") then
-                    c:SetAttribute("In", true)
-                    c.Size = UDim2.new(1, 0, 0, 1)
-                    task.delay(i * 0.08, function()
-                        Tween(c, 0.4, { Size = UDim2.new(1, 0, 0, 3) }, Enum.EasingStyle.Back)
-                    end)
-                end
-            end
-        end
-    else
-        -- tank: liquid with a moving wave on top and bubbles inside
-        local tank = New("CanvasGroup", {
-            Name = "Tank",
-            AnchorPoint = Vector2.new(0, 0.5),
-            Position = UDim2.new(0, 12, 0.5, 0),
-            Size = UDim2.fromOffset(34, 44),
-            Parent = card,
-        }, { Corner(11) })
-        Bind(tank, { BackgroundColor3 = "Track" })
-        local fill = New("Frame", {
-            Name = "Liquid",
-            AnchorPoint = Vector2.new(0, 1),
-            Position = UDim2.fromScale(0, 1),
-            Size = UDim2.fromScale(1, 0),
-            BackgroundColor3 = WHITE,
-            BorderSizePixel = 0,
-            Parent = tank,
-        })
-        AccentGradient(fill, 45)
-        local wave = New("Frame", {
-            Name = "Wave",
-            Position = UDim2.new(0, 0, 0, -4),
-            Size = UDim2.new(2, 0, 0, 8),
-            BackgroundTransparency = 1,
-            Parent = fill,
-        })
-        for i = 0, 3 do
-            Bind(New("Frame", {
-                Position = UDim2.fromScale(i * 0.25, 0),
-                Size = UDim2.fromScale(0.25, 1),
-                BorderSizePixel = 0,
-                Parent = wave,
-            }, { Corner(0.5, true) }), { BackgroundColor3 = "A" })
-        end
-        Scroll(wave, 2.4, { Position = UDim2.new(-1, 0, 0, -4) })
-        UI.Bubbles(fill, 2, 0.45, 30)
-        update = function(frac)
-            Tween(fill, 0.9, { Size = UDim2.fromScale(1, frac) }, Enum.EasingStyle.Back)
-        end
+    -- key icon on a soft accent tile, and a thin bar for the time left under the text
+    local tile = New("Frame", {
+        Name = "Icon",
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 12, 0.5, 0),
+        Size = UDim2.fromOffset(38, 38),
+        BackgroundTransparency = 0.86,
+        Parent = card,
+    }, { Corner(S.Tech and 9 or 12) })
+    Bind(tile, { BackgroundColor3 = "A" })
+    Bind(Stroke(WHITE, 0.66, 1, tile), { Color = "A" })
+    Bind(Icon("key", {
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.5),
+        Size = UDim2.fromOffset(18, 18),
+        Parent = tile,
+    }), { ImageColor3 = "AText" })
+    local x = 62
+    titleL.Position = UDim2.fromOffset(x, S.Tech and 11 or 10)
+    leftL.Position = UDim2.fromOffset(x, S.Tech and 30 or 29)
+    local track = New("Frame", {
+        Name = "Time",
+        Position = UDim2.fromOffset(x, S.Tech and 49 or 48),
+        Size = UDim2.new(1, -x - 14, 0, S.Tech and 3 or 4),
+        BorderSizePixel = 0,
+        Parent = card,
+    }, { Corner(2) })
+    Bind(track, { BackgroundColor3 = "Track" })
+    local fill = New("Frame", {
+        Size = UDim2.fromScale(0, 1),
+        BackgroundColor3 = WHITE,
+        BorderSizePixel = 0,
+        Parent = track,
+    }, { Corner(2) })
+    AccentGradient(fill, 0)
+    local function update(frac)
+        Tween(fill, 0.8, { Size = UDim2.fromScale(frac, 1) }, Enum.EasingStyle.Quint)
     end
     task.spawn(function()
         while card.Parent do
@@ -323,12 +273,9 @@ function UI.Island(W)
     local L = isl.Layers
 
     -- idle: mascot + title + "4 running"
-    UI.Mascot(L.idle, {
+    UI.Logo(L.idle, W, UDim2.fromOffset(tech and 22 or 26, tech and 22 or 26), {
         AnchorPoint = Vector2.new(0, 0.5),
         Position = UDim2.new(0, tech and 10 or 9, 0.5, 0),
-        Size = UDim2.fromOffset(tech and 22 or 26, tech and 22 or 26),
-        Shine = false,
-        Bob = not tech,
         ZIndex = 47,
     })
     isl.IdleX = tech and 42 or 45
@@ -369,11 +316,9 @@ function UI.Island(W)
         Bind(isl.LiveDot, { BackgroundColor3 = "A" })
         Loop(isl.LiveDot, 0.9, { BackgroundTransparency = 0.6 })
     else
-        UI.Mascot(L.live, {
+        UI.Logo(L.live, W, UDim2.fromOffset(26, 26), {
             AnchorPoint = Vector2.new(0, 0.5),
             Position = UDim2.new(0, 9, 0.5, 0),
-            Size = UDim2.fromOffset(26, 26),
-            Shine = false,
             ZIndex = 47,
         })
     end

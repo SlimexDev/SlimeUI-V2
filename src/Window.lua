@@ -346,18 +346,7 @@ function Window:_buildSidebar()
         Parent = side,
     })
     local logoSize = S.Tech and 34 or 42
-    if self.Opts.Logo then
-        self.Logo = New("ImageLabel", {
-            Name = "Logo",
-            Size = UDim2.fromOffset(logoSize, logoSize),
-            BackgroundTransparency = 1,
-            Image = tostring(self.Opts.Logo),
-            ScaleType = Enum.ScaleType.Fit,
-            Parent = brand,
-        })
-    else
-        self.Logo = UI.Mascot(brand, { Size = UDim2.fromOffset(logoSize, logoSize), Bob = not S.Tech, Shine = not S.Tech }).Root
-    end
+    self.Logo = UI.Logo(brand, self, UDim2.fromOffset(logoSize, logoSize))
     local tx = logoSize + 11
     self.TitleLabel = Bind(Text({
         Name = "Title",
@@ -490,33 +479,6 @@ function Window:_buildSidebar()
         self._indStroke, self._indBar = st, bar
     else
         AccentGradient(ind, 0)
-        -- a lagging trail and two drips: slime dripping between tabs
-        local function drip(name, x, w, h, key)
-            local f = New("Frame", {
-                Name = name,
-                Position = UDim2.fromOffset(x, 0),
-                Size = UDim2.fromOffset(w, h),
-                BackgroundColor3 = WHITE,
-                BackgroundTransparency = 1,
-                BorderSizePixel = 0,
-                ZIndex = 0,
-                Parent = list,
-            }, { Corner("full") })
-            Bind(f, { BackgroundColor3 = key })
-            return f
-        end
-        local trail = New("Frame", {
-            Name = "Trail",
-            Position = UDim2.fromOffset(10, 4),
-            Size = UDim2.new(1, -20, 0, S.TabH - 8),
-            BackgroundColor3 = WHITE,
-            BackgroundTransparency = 1,
-            BorderSizePixel = 0,
-            ZIndex = 0,
-            Parent = list,
-        }, { Corner("full") })
-        AccentGradient(trail, 0)
-        self.Drips = { trail, drip("Drip1", 32, 16, 18, "A"), drip("Drip2", 148, 11, 13, "B") }
     end
 
     -- key card at the bottom

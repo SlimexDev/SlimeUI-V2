@@ -391,7 +391,7 @@ function Tab:Task(o)
             }),
             Parent = wave,
         })
-        Scroll(wave, 2.4, { Position = UDim2.new(-1, 0, 0, 0) })
+        wave.Visible = false
     end
 
     local chips = New("Frame", {
@@ -608,89 +608,47 @@ function Tab:Session(o)
         FontFace = tech and S.Mono or S.Title,
         Parent = card,
     }), { TextColor3 = "Text" })
-    local CH = tech and 60 or 66
+    -- activity as rounded bars (a smooth line can't be drawn cleanly with frames)
+    local CH = tech and 52 or 58
     local chart = New("Frame", {
         Name = "Chart",
         AnchorPoint = Vector2.new(0, 1),
-        Position = UDim2.new(0, tech and 18 or 0, 1, tech and -10 or 0),
-        Size = UDim2.new(1, tech and -36 or 0, 0, CH),
+        Position = UDim2.new(0, 18, 1, -14),
+        Size = UDim2.new(1, -36, 0, CH),
         BackgroundTransparency = 1,
         Parent = card,
     })
-    local N, SAMPLES = 16, 96
+    local N = 24
     local values = {}
     for i = 1, N do
-        values[i] = (o.Values and tonumber(o.Values[i])) or 8
+        values[i] = (o.Values and tonumber(o.Values[i])) or 6
     end
-    local lines, areas = {}, {}
-    for s = 1, SAMPLES do
-        areas[s] = New("Frame", {
-            Position = UDim2.new((s - 1) / SAMPLES, 0, 0, CH),
-            Size = UDim2.new(1 / SAMPLES, 1, 0, 0),
+    local bars = {}
+    for i = 1, N do
+        bars[i] = New("Frame", {
+            Name = "Bar",
+            AnchorPoint = Vector2.new(0, 1),
+            Position = UDim2.new((i - 1) / N, 0, 1, 0),
+            Size = UDim2.new(1 / N, -4, 0, 4),
             BackgroundColor3 = WHITE,
             BorderSizePixel = 0,
             Parent = chart,
-        }, { New("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(tech and 0.72 or 0.55, tech and 1 or 0.98) }) })
-        lines[s] = New("Frame", {
-            Position = UDim2.new((s - 1) / SAMPLES, 0, 0, CH),
-            Size = UDim2.new(1 / SAMPLES, 1, 0, tech and 2 or 3),
-            BackgroundColor3 = WHITE,
-            BorderSizePixel = 0,
-            ZIndex = 2,
-            Parent = chart,
-        })
-    end
-    local endDot
-    if tech then
-        endDot = New("Frame", {
-            Name = "End",
-            AnchorPoint = Vector2.new(0.5, 0.5),
-            Position = UDim2.new(1, 0, 0, CH),
-            Size = UDim2.fromOffset(8, 8),
-            BorderSizePixel = 0,
-            ZIndex = 3,
-            Parent = chart,
-        }, { Corner("full") })
-        Bind(endDot, { BackgroundColor3 = "A" })
-    end
-    local thick = tech and 2 or 3
-    local function yOf(v)
-        return CH - 4 - math.clamp(v, 0, 100) / 100 * (CH - 10)
-    end
-    local function sample(t)
-        local k = math.floor(t) + 1
-        local f = t - math.floor(t)
-        local a, b = values[math.min(k, N)], values[math.min(k + 1, N)]
-        if tech then
-            return a + (b - a) * f
-        end
-        f = (1 - math.cos(f * math.pi)) / 2
-        return a + (b - a) * f
+        }, { Corner(tech and 2 or 3), New("UIGradient", { Rotation = 90 }) })
     end
     local api = { Values = values }
     local function render(animated)
         local T = Theme.T
-        local prev = yOf(sample(0))
-        for s = 1, SAMPLES do
-            local y = yOf(sample(s / SAMPLES * (N - 1)))
-            local top = math.min(prev, y) - thick / 2
-            local hh = math.abs(y - prev) + thick
-            local col = T.A:Lerp(T.B, (s - 1) / SAMPLES)
-            lines[s].BackgroundColor3 = col
-            areas[s].BackgroundColor3 = tech and T.A or col
-            local lp, ls = UDim2.new((s - 1) / SAMPLES, 0, 0, top), UDim2.new(1 / SAMPLES, 1, 0, hh)
-            local ap, as = UDim2.new((s - 1) / SAMPLES, 0, 0, y), UDim2.new(1 / SAMPLES, 1, 0, CH - y)
+        for i, b in ipairs(bars) do
+            local h = math.max(4, math.clamp(values[i], 0, 100) / 100 * CH)
+            local col = T.A:Lerp(T.B, (i - 1) / (N - 1))
+            b.UIGradient.Color = ColorSequence.new(col, col:Lerp(T.Card, 0.35))
+            b.BackgroundTransparency = i == N and 0 or (0.15 + 0.5 * (1 - i / N))
+            local size = UDim2.new(1 / N, -4, 0, h)
             if animated then
-                Tween(lines[s], 0.6, { Position = lp, Size = ls })
-                Tween(areas[s], 0.6, { Position = ap, Size = as })
+                Tween(b, 0.5, { Size = size }, Enum.EasingStyle.Back)
             else
-                lines[s].Position, lines[s].Size = lp, ls
-                areas[s].Position, areas[s].Size = ap, as
+                b.Size = size
             end
-            prev = y
-        end
-        if endDot then
-            Tween(endDot, animated and 0.5 or 0, { Position = UDim2.new(1, 0, 0, yOf(values[N])) }, Enum.EasingStyle.Back)
         end
     end
     function api:Push(v)
@@ -704,9 +662,6 @@ function Tab:Session(o)
     Hook(function()
         render(false)
     end)
-    if not tech then
-        UI.Bubbles(chart, 3, 0.65, 40)
-    end
     task.spawn(function()
         local tick = 0
         while card.Parent do
@@ -1320,5 +1275,123 @@ function Tab:Places(o)
     Hook(function()
         paint()
     end)
+    return api
+end
+
+---------------------------------------------------------------------
+-- Discord card: server name, a line about it, the invite and a Join button.
+-- Join copies the invite and asks the Discord app (if it's open) to show it.
+-- Tab:Discord({ Invite = "https://discord.gg/xxxx", Name = "Slime Hub", Text = "Updates, keys and giveaways" })
+---------------------------------------------------------------------
+function Tab:Discord(o)
+    o = o or {}
+    local S, W = Theme.Style, self.Window
+    local tech = S.Tech
+    local BLURPLE = RGB(88, 101, 242)
+    local invite = tostring(o.Invite or "")
+    local code = string.match(invite, "discord%.gg/([%w%-]+)") or string.match(invite, "invite/([%w%-]+)") or invite
+    local card = UI.Card(self:_host(), { Name = "Discord", Height = 86, LayoutOrder = self:_next(), Clip = true })
+    local glow = New("Frame", {
+        Size = UDim2.fromScale(1, 1),
+        BackgroundColor3 = BLURPLE,
+        BorderSizePixel = 0,
+        Parent = card,
+    }, { Corner(S.R.Card), New("UIGradient", { Transparency = NumberSequence.new(0.82, 1) }) })
+    local _ = glow
+    local tile = New("Frame", {
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 18, 0.5, 0),
+        Size = UDim2.fromOffset(46, 46),
+        BackgroundColor3 = BLURPLE,
+        Parent = card,
+    }, { Corner(tech and 11 or 14) })
+    Icon("message-circle", {
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.5),
+        Size = UDim2.fromOffset(22, 22),
+        ImageColor3 = WHITE,
+        Parent = tile,
+    })
+    Bind(Text({
+        Position = UDim2.fromOffset(78, 17),
+        Size = UDim2.new(1, -230, 0, 20),
+        Text = o.Name or (W.Title .. " Discord"),
+        TextSize = tech and 15 or 17,
+        FontFace = tech and F(W_SEMI) or S.Title,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Parent = card,
+    }), { TextColor3 = "Text" })
+    Bind(Text({
+        Position = UDim2.fromOffset(78, 38),
+        Size = UDim2.new(1, -230, 0, 16),
+        Text = o.Text or "Updates, keys and help from the community",
+        TextSize = 12,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Parent = card,
+    }), { TextColor3 = "Sub" })
+    Text({
+        Position = UDim2.fromOffset(78, 56),
+        Size = UDim2.new(1, -230, 0, 14),
+        Text = "discord.gg/" .. code,
+        TextSize = 11,
+        FontFace = S.Mono,
+        TextColor3 = RGB(184, 191, 255),
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Parent = card,
+    })
+    local btn = New("TextButton", {
+        Name = "Join",
+        AnchorPoint = Vector2.new(1, 0.5),
+        Position = UDim2.new(1, -18, 0.5, 0),
+        Size = UDim2.fromOffset(tech and 124 or 132, tech and 34 or 38),
+        BackgroundColor3 = BLURPLE,
+        AutoButtonColor = false,
+        Text = "",
+        Parent = card,
+    }, { Corner(tech and S.R.Button or "full") })
+    Text({
+        Size = UDim2.fromScale(1, 1),
+        Text = tech and "JOIN DISCORD" or "Join Discord",
+        TextSize = tech and 11 or 15,
+        FontFace = tech and Font.new(FONT_MONO, W_SEMI) or S.Title,
+        TextColor3 = WHITE,
+        TextXAlignment = Enum.TextXAlignment.Center,
+        Parent = btn,
+    })
+    UI.Press(btn)
+    UI.Hover(btn, btn, 0, 0.12)
+    local api = { Invite = invite }
+    function api:Join()
+        local copied = type(setclipboard) == "function" and pcall(setclipboard, "https://discord.gg/" .. code)
+        -- ask a running Discord app to open the invite (does nothing if Discord is closed)
+        task.spawn(function()
+            local req = (syn and syn.request) or (http and http.request) or http_request or request
+            if type(req) == "function" then
+                pcall(req, {
+                    Url = "http://127.0.0.1:6463/rpc?v=1",
+                    Method = "POST",
+                    Headers = { ["Content-Type"] = "application/json", Origin = "https://discord.com" },
+                    Body = HttpService:JSONEncode({ cmd = "INVITE_BROWSER", nonce = HttpService:GenerateGUID(false), args = { code = code } }),
+                })
+            end
+        end)
+        W:Notify({
+            Title = copied and "Discord invite copied" or "Join our Discord",
+            Content = copied and "Paste it in your browser to join" or ("discord.gg/" .. code),
+            Icon = "message-circle",
+            Ok = true,
+        })
+        if o.Callback then
+            task.spawn(o.Callback)
+        end
+    end
+    W:_on(btn.MouseButton1Click, function()
+        api:Join()
+    end)
+    table.insert(W._cmds, { Title = "Join Discord", Group = self.Name, Rank = 2, Right = function()
+        return "Join"
+    end, Run = function()
+        api:Join()
+    end })
     return api
 end

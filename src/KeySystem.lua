@@ -318,7 +318,7 @@ function UI.KeySlime(screen)
     New("UIGradient", { Rotation = 45, Color = ColorSequence.new(T.A, T.B), Parent = vfill })
     local vwave = New("Frame", { Size = UDim2.new(2, 0, 1, 0), BackgroundColor3 = WHITE, BackgroundTransparency = 0.7, BorderSizePixel = 0, Parent = vfill })
     New("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NSK(0, 1), NSK(0.2, 0.3), NSK(1, 1) }), Parent = vwave })
-    Scroll(vwave, 2.4, { Position = UDim2.new(-1, 0, 0, 0) })
+    vwave.Visible = false
     local vtext = Text({ Size = UDim2.fromScale(1, 1), Text = "Verify", TextSize = 16, FontFace = S.Title, TextColor3 = T.Ink, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 2, Parent = verify })
     UI.Press(verify)
 
@@ -353,7 +353,7 @@ function UI.KeySlime(screen)
     New("UIGradient", { Color = ColorSequence.new(T.A, T.B), Parent = loadFill })
     local lw = New("Frame", { Size = UDim2.new(2, 0, 1, 0), BackgroundColor3 = WHITE, BackgroundTransparency = 0.7, BorderSizePixel = 0, Parent = loadFill })
     New("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NSK(0, 1), NSK(0.25, 0.35), NSK(1, 1) }), Parent = lw })
-    Scroll(lw, 2.4, { Position = UDim2.new(-1, 0, 0, 0) })
+    lw.Visible = false
 
     -- footer
     local foot = New("Frame", { Name = "Footer", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 30, 1, -20), Size = UDim2.new(1, -60, 0, 31), BackgroundTransparency = 1, Parent = card })
@@ -972,7 +972,7 @@ function UI.KeyTech(screen)
     local lmsg = Text({ Position = UDim2.fromOffset(0, 46), Size = UDim2.new(1, -50, 0, 14), Text = "STARTING", TextSize = 11, FontFace = S.Mono, TextColor3 = T.Sub, ZIndex = 21, Parent = loader })
     local lpct = Text({ AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 46), Size = UDim2.fromOffset(50, 14), Text = "0%", TextSize = 11, FontFace = S.Mono, TextColor3 = T.Sub, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 21, Parent = loader })
     Tween(loader, 0.45, { GroupTransparency = 0, Position = UDim2.new(0.5, 0, 0.5, 20) })
-    local logo = UI.Mascot(gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, -30), Size = UDim2.fromOffset(72, 72), Bob = false, Shine = false, ZIndex = 22 })
+    local logo = { Root = UI.Logo(gui, { Opts = o }, UDim2.fromOffset(72, 72), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, -30), ZIndex = 22 }) }
     task.spawn(function()
         local p = 0
         local msgs = { "STARTING", "READING SAVED KEY", "CONNECTING", "READY" }

@@ -703,6 +703,10 @@ end
 
 -- Small bubbles that rise inside a frame (slime liquids, charts)
 function UI.Bubbles(frame, count, transparency, rise)
+    -- turned off: the bubbles spilled out of their frames in game
+    if true then
+        return
+    end
     for i = 1, count do
         local size = 3 + (i % 3)
         local x = (i - 0.5) / count + (i % 2 == 0 and 0.06 or -0.05)
@@ -905,6 +909,93 @@ function UI.Mascot(parent, props)
         end
     end)
     return m
+end
+
+---------------------------------------------------------------------
+-- The hub logo: a still image. opts.Logo = rbxassetid / number / workspace file;
+-- by default the Slime Hub logo is downloaded once into <Folder>/logo.png.
+---------------------------------------------------------------------
+local LOGO_URL = "https://raw.githubusercontent.com/SlimexDev/SlimeUI/main/assets/logo.png"
+
+local function IsImageData(data)
+    return type(data) == "string" and #data > 8
+        and (string.sub(data, 1, 8) == "\137PNG\r\n\26\n" or string.sub(data, 1, 3) == "\255\216\255")
+end
+
+function UI.LogoImage(opts)
+    opts = opts or {}
+    local src = opts.Logo
+    if type(src) == "number" then
+        return "rbxassetid://" .. src
+    end
+    if type(src) == "string" and string.find(src, "rbxasset", 1, true) then
+        return src
+    end
+    local path = type(src) == "string" and src or (SlimeUI.Folder .. "/logo.png")
+    if typeof(isfile) ~= "function" or typeof(getcustomasset) ~= "function" then
+        return nil
+    end
+    local ok, data = pcall(function()
+        return isfile(path) and readfile(path) or nil
+    end)
+    if not (ok and IsImageData(data)) and src == nil and typeof(writefile) == "function" then
+        local got, body = pcall(function()
+            return game:HttpGet(opts.LogoUrl or LOGO_URL)
+        end)
+        if got and IsImageData(body) then
+            EnsureFolder(SlimeUI.Folder)
+            pcall(writefile, path, body)
+            data = body
+        end
+    end
+    if not IsImageData(data) then
+        return nil
+    end
+    local ok2, asset = pcall(getcustomasset, path)
+    return ok2 and asset or nil
+end
+
+-- props: Size, Position, AnchorPoint, ZIndex. W can be a window or { Opts = keySystemOptions }
+function UI.Logo(parent, W, size, props)
+    props = props or {}
+    if W._logoImage == nil then
+        W._logoImage = UI.LogoImage(W.Opts) or false
+    end
+    local img = W._logoImage
+    if img then
+        return New("ImageLabel", {
+            Name = "Logo",
+            AnchorPoint = props.AnchorPoint,
+            Position = props.Position,
+            Size = size,
+            BackgroundTransparency = 1,
+            Image = img,
+            ScaleType = Enum.ScaleType.Fit,
+            ZIndex = props.ZIndex or 1,
+            Parent = parent,
+        })
+    end
+    -- no image available: a rounded tile with the first letter
+    local f = New("Frame", {
+        Name = "Logo",
+        AnchorPoint = props.AnchorPoint,
+        Position = props.Position,
+        Size = size,
+        BackgroundColor3 = WHITE,
+        ZIndex = props.ZIndex or 1,
+        Parent = parent,
+    }, { Corner(0.3, true) })
+    AccentGradient(f, 45)
+    Bind(Text({
+        Size = UDim2.fromScale(1, 1),
+        Text = string.upper(string.sub(tostring(W.Opts and W.Opts.Title or "S"), 1, 1)),
+        TextScaled = true,
+        FontFace = Theme.Style.Title,
+        TextXAlignment = Enum.TextXAlignment.Center,
+        ZIndex = (props.ZIndex or 1) + 1,
+        Parent = f,
+    }, { Pad(4, 4, 4, 4) }), { TextColor3 = "Ink" })
+    return f
 end
 
 -- >>> Window.lua
@@ -1256,18 +1347,7 @@ function Window:_buildSidebar()
         Parent = side,
     })
     local logoSize = S.Tech and 34 or 42
-    if self.Opts.Logo then
-        self.Logo = New("ImageLabel", {
-            Name = "Logo",
-            Size = UDim2.fromOffset(logoSize, logoSize),
-            BackgroundTransparency = 1,
-            Image = tostring(self.Opts.Logo),
-            ScaleType = Enum.ScaleType.Fit,
-            Parent = brand,
-        })
-    else
-        self.Logo = UI.Mascot(brand, { Size = UDim2.fromOffset(logoSize, logoSize), Bob = not S.Tech, Shine = not S.Tech }).Root
-    end
+    self.Logo = UI.Logo(brand, self, UDim2.fromOffset(logoSize, logoSize))
     local tx = logoSize + 11
     self.TitleLabel = Bind(Text({
         Name = "Title",
@@ -1400,33 +1480,6 @@ function Window:_buildSidebar()
         self._indStroke, self._indBar = st, bar
     else
         AccentGradient(ind, 0)
-        -- a lagging trail and two drips: slime dripping between tabs
-        local function drip(name, x, w, h, key)
-            local f = New("Frame", {
-                Name = name,
-                Position = UDim2.fromOffset(x, 0),
-                Size = UDim2.fromOffset(w, h),
-                BackgroundColor3 = WHITE,
-                BackgroundTransparency = 1,
-                BorderSizePixel = 0,
-                ZIndex = 0,
-                Parent = list,
-            }, { Corner("full") })
-            Bind(f, { BackgroundColor3 = key })
-            return f
-        end
-        local trail = New("Frame", {
-            Name = "Trail",
-            Position = UDim2.fromOffset(10, 4),
-            Size = UDim2.new(1, -20, 0, S.TabH - 8),
-            BackgroundColor3 = WHITE,
-            BackgroundTransparency = 1,
-            BorderSizePixel = 0,
-            ZIndex = 0,
-            Parent = list,
-        }, { Corner("full") })
-        AccentGradient(trail, 0)
-        self.Drips = { trail, drip("Drip1", 32, 16, 18, "A"), drip("Drip2", 148, 11, 13, "B") }
     end
 
     -- key card at the bottom
@@ -3441,93 +3494,43 @@ function UI.KeyCard(side, W)
         return card
     end
 
-    local update
-    if S.Tech then
-        -- battery: 6 cells filling from the bottom, a little cap on top
-        local bat = New("Frame", {
-            Name = "Battery",
-            AnchorPoint = Vector2.new(0, 0.5),
-            Position = UDim2.new(0, 12, 0.5, 2),
-            Size = UDim2.fromOffset(30, 40),
-            BackgroundTransparency = 1,
-            Parent = card,
-        }, { Corner(6), Pad(3, 3, 3, 3), List(2, Enum.FillDirection.Vertical, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Bottom) })
-        Stroke(WHITE, 0.86, 1.5, bat)
-        New("Frame", {
-            Name = "Cap",
-            Position = UDim2.fromOffset(7, -9),
-            Size = UDim2.fromOffset(10, 3),
-            BackgroundColor3 = WHITE,
-            BackgroundTransparency = 0.86,
-            BorderSizePixel = 0,
-            Parent = bat,
-        }, { Corner(1) })
-        local cells = {}
-        for i = 1, 6 do
-            cells[i] = New("Frame", {
-                Name = "Cell",
-                Size = UDim2.new(1, 0, 0, 3),
-                BorderSizePixel = 0,
-                LayoutOrder = 7 - i,
-                Parent = bat,
-            }, { Corner(2) })
-        end
-        update = function(frac)
-            local lit = math.clamp(math.ceil(frac * 6 - 0.01), 0, 6)
-            local T = Theme.T
-            for i, c in ipairs(cells) do
-                local on = i <= lit
-                c.BackgroundColor3 = i > 4 and T.B or T.A
-                c.BackgroundTransparency = on and 0 or 1
-                if on and not c:GetAttribute("In") then
-                    c:SetAttribute("In", true)
-                    c.Size = UDim2.new(1, 0, 0, 1)
-                    task.delay(i * 0.08, function()
-                        Tween(c, 0.4, { Size = UDim2.new(1, 0, 0, 3) }, Enum.EasingStyle.Back)
-                    end)
-                end
-            end
-        end
-    else
-        -- tank: liquid with a moving wave on top and bubbles inside
-        local tank = New("CanvasGroup", {
-            Name = "Tank",
-            AnchorPoint = Vector2.new(0, 0.5),
-            Position = UDim2.new(0, 12, 0.5, 0),
-            Size = UDim2.fromOffset(34, 44),
-            Parent = card,
-        }, { Corner(11) })
-        Bind(tank, { BackgroundColor3 = "Track" })
-        local fill = New("Frame", {
-            Name = "Liquid",
-            AnchorPoint = Vector2.new(0, 1),
-            Position = UDim2.fromScale(0, 1),
-            Size = UDim2.fromScale(1, 0),
-            BackgroundColor3 = WHITE,
-            BorderSizePixel = 0,
-            Parent = tank,
-        })
-        AccentGradient(fill, 45)
-        local wave = New("Frame", {
-            Name = "Wave",
-            Position = UDim2.new(0, 0, 0, -4),
-            Size = UDim2.new(2, 0, 0, 8),
-            BackgroundTransparency = 1,
-            Parent = fill,
-        })
-        for i = 0, 3 do
-            Bind(New("Frame", {
-                Position = UDim2.fromScale(i * 0.25, 0),
-                Size = UDim2.fromScale(0.25, 1),
-                BorderSizePixel = 0,
-                Parent = wave,
-            }, { Corner(0.5, true) }), { BackgroundColor3 = "A" })
-        end
-        Scroll(wave, 2.4, { Position = UDim2.new(-1, 0, 0, -4) })
-        UI.Bubbles(fill, 2, 0.45, 30)
-        update = function(frac)
-            Tween(fill, 0.9, { Size = UDim2.fromScale(1, frac) }, Enum.EasingStyle.Back)
-        end
+    -- key icon on a soft accent tile, and a thin bar for the time left under the text
+    local tile = New("Frame", {
+        Name = "Icon",
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 12, 0.5, 0),
+        Size = UDim2.fromOffset(38, 38),
+        BackgroundTransparency = 0.86,
+        Parent = card,
+    }, { Corner(S.Tech and 9 or 12) })
+    Bind(tile, { BackgroundColor3 = "A" })
+    Bind(Stroke(WHITE, 0.66, 1, tile), { Color = "A" })
+    Bind(Icon("key", {
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.5),
+        Size = UDim2.fromOffset(18, 18),
+        Parent = tile,
+    }), { ImageColor3 = "AText" })
+    local x = 62
+    titleL.Position = UDim2.fromOffset(x, S.Tech and 11 or 10)
+    leftL.Position = UDim2.fromOffset(x, S.Tech and 30 or 29)
+    local track = New("Frame", {
+        Name = "Time",
+        Position = UDim2.fromOffset(x, S.Tech and 49 or 48),
+        Size = UDim2.new(1, -x - 14, 0, S.Tech and 3 or 4),
+        BorderSizePixel = 0,
+        Parent = card,
+    }, { Corner(2) })
+    Bind(track, { BackgroundColor3 = "Track" })
+    local fill = New("Frame", {
+        Size = UDim2.fromScale(0, 1),
+        BackgroundColor3 = WHITE,
+        BorderSizePixel = 0,
+        Parent = track,
+    }, { Corner(2) })
+    AccentGradient(fill, 0)
+    local function update(frac)
+        Tween(fill, 0.8, { Size = UDim2.fromScale(frac, 1) }, Enum.EasingStyle.Quint)
     end
     task.spawn(function()
         while card.Parent do
@@ -3657,12 +3660,9 @@ function UI.Island(W)
     local L = isl.Layers
 
     -- idle: mascot + title + "4 running"
-    UI.Mascot(L.idle, {
+    UI.Logo(L.idle, W, UDim2.fromOffset(tech and 22 or 26, tech and 22 or 26), {
         AnchorPoint = Vector2.new(0, 0.5),
         Position = UDim2.new(0, tech and 10 or 9, 0.5, 0),
-        Size = UDim2.fromOffset(tech and 22 or 26, tech and 22 or 26),
-        Shine = false,
-        Bob = not tech,
         ZIndex = 47,
     })
     isl.IdleX = tech and 42 or 45
@@ -3703,11 +3703,9 @@ function UI.Island(W)
         Bind(isl.LiveDot, { BackgroundColor3 = "A" })
         Loop(isl.LiveDot, 0.9, { BackgroundTransparency = 0.6 })
     else
-        UI.Mascot(L.live, {
+        UI.Logo(L.live, W, UDim2.fromOffset(26, 26), {
             AnchorPoint = Vector2.new(0, 0.5),
             Position = UDim2.new(0, 9, 0.5, 0),
-            Size = UDim2.fromOffset(26, 26),
-            Shine = false,
             ZIndex = 47,
         })
     end
@@ -4532,7 +4530,7 @@ function Tab:Task(o)
             }),
             Parent = wave,
         })
-        Scroll(wave, 2.4, { Position = UDim2.new(-1, 0, 0, 0) })
+        wave.Visible = false
     end
 
     local chips = New("Frame", {
@@ -4749,89 +4747,47 @@ function Tab:Session(o)
         FontFace = tech and S.Mono or S.Title,
         Parent = card,
     }), { TextColor3 = "Text" })
-    local CH = tech and 60 or 66
+    -- activity as rounded bars (a smooth line can't be drawn cleanly with frames)
+    local CH = tech and 52 or 58
     local chart = New("Frame", {
         Name = "Chart",
         AnchorPoint = Vector2.new(0, 1),
-        Position = UDim2.new(0, tech and 18 or 0, 1, tech and -10 or 0),
-        Size = UDim2.new(1, tech and -36 or 0, 0, CH),
+        Position = UDim2.new(0, 18, 1, -14),
+        Size = UDim2.new(1, -36, 0, CH),
         BackgroundTransparency = 1,
         Parent = card,
     })
-    local N, SAMPLES = 16, 96
+    local N = 24
     local values = {}
     for i = 1, N do
-        values[i] = (o.Values and tonumber(o.Values[i])) or 8
+        values[i] = (o.Values and tonumber(o.Values[i])) or 6
     end
-    local lines, areas = {}, {}
-    for s = 1, SAMPLES do
-        areas[s] = New("Frame", {
-            Position = UDim2.new((s - 1) / SAMPLES, 0, 0, CH),
-            Size = UDim2.new(1 / SAMPLES, 1, 0, 0),
+    local bars = {}
+    for i = 1, N do
+        bars[i] = New("Frame", {
+            Name = "Bar",
+            AnchorPoint = Vector2.new(0, 1),
+            Position = UDim2.new((i - 1) / N, 0, 1, 0),
+            Size = UDim2.new(1 / N, -4, 0, 4),
             BackgroundColor3 = WHITE,
             BorderSizePixel = 0,
             Parent = chart,
-        }, { New("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(tech and 0.72 or 0.55, tech and 1 or 0.98) }) })
-        lines[s] = New("Frame", {
-            Position = UDim2.new((s - 1) / SAMPLES, 0, 0, CH),
-            Size = UDim2.new(1 / SAMPLES, 1, 0, tech and 2 or 3),
-            BackgroundColor3 = WHITE,
-            BorderSizePixel = 0,
-            ZIndex = 2,
-            Parent = chart,
-        })
-    end
-    local endDot
-    if tech then
-        endDot = New("Frame", {
-            Name = "End",
-            AnchorPoint = Vector2.new(0.5, 0.5),
-            Position = UDim2.new(1, 0, 0, CH),
-            Size = UDim2.fromOffset(8, 8),
-            BorderSizePixel = 0,
-            ZIndex = 3,
-            Parent = chart,
-        }, { Corner("full") })
-        Bind(endDot, { BackgroundColor3 = "A" })
-    end
-    local thick = tech and 2 or 3
-    local function yOf(v)
-        return CH - 4 - math.clamp(v, 0, 100) / 100 * (CH - 10)
-    end
-    local function sample(t)
-        local k = math.floor(t) + 1
-        local f = t - math.floor(t)
-        local a, b = values[math.min(k, N)], values[math.min(k + 1, N)]
-        if tech then
-            return a + (b - a) * f
-        end
-        f = (1 - math.cos(f * math.pi)) / 2
-        return a + (b - a) * f
+        }, { Corner(tech and 2 or 3), New("UIGradient", { Rotation = 90 }) })
     end
     local api = { Values = values }
     local function render(animated)
         local T = Theme.T
-        local prev = yOf(sample(0))
-        for s = 1, SAMPLES do
-            local y = yOf(sample(s / SAMPLES * (N - 1)))
-            local top = math.min(prev, y) - thick / 2
-            local hh = math.abs(y - prev) + thick
-            local col = T.A:Lerp(T.B, (s - 1) / SAMPLES)
-            lines[s].BackgroundColor3 = col
-            areas[s].BackgroundColor3 = tech and T.A or col
-            local lp, ls = UDim2.new((s - 1) / SAMPLES, 0, 0, top), UDim2.new(1 / SAMPLES, 1, 0, hh)
-            local ap, as = UDim2.new((s - 1) / SAMPLES, 0, 0, y), UDim2.new(1 / SAMPLES, 1, 0, CH - y)
+        for i, b in ipairs(bars) do
+            local h = math.max(4, math.clamp(values[i], 0, 100) / 100 * CH)
+            local col = T.A:Lerp(T.B, (i - 1) / (N - 1))
+            b.UIGradient.Color = ColorSequence.new(col, col:Lerp(T.Card, 0.35))
+            b.BackgroundTransparency = i == N and 0 or (0.15 + 0.5 * (1 - i / N))
+            local size = UDim2.new(1 / N, -4, 0, h)
             if animated then
-                Tween(lines[s], 0.6, { Position = lp, Size = ls })
-                Tween(areas[s], 0.6, { Position = ap, Size = as })
+                Tween(b, 0.5, { Size = size }, Enum.EasingStyle.Back)
             else
-                lines[s].Position, lines[s].Size = lp, ls
-                areas[s].Position, areas[s].Size = ap, as
+                b.Size = size
             end
-            prev = y
-        end
-        if endDot then
-            Tween(endDot, animated and 0.5 or 0, { Position = UDim2.new(1, 0, 0, yOf(values[N])) }, Enum.EasingStyle.Back)
         end
     end
     function api:Push(v)
@@ -4845,9 +4801,6 @@ function Tab:Session(o)
     Hook(function()
         render(false)
     end)
-    if not tech then
-        UI.Bubbles(chart, 3, 0.65, 40)
-    end
     task.spawn(function()
         local tick = 0
         while card.Parent do
@@ -5461,6 +5414,124 @@ function Tab:Places(o)
     Hook(function()
         paint()
     end)
+    return api
+end
+
+---------------------------------------------------------------------
+-- Discord card: server name, a line about it, the invite and a Join button.
+-- Join copies the invite and asks the Discord app (if it's open) to show it.
+-- Tab:Discord({ Invite = "https://discord.gg/xxxx", Name = "Slime Hub", Text = "Updates, keys and giveaways" })
+---------------------------------------------------------------------
+function Tab:Discord(o)
+    o = o or {}
+    local S, W = Theme.Style, self.Window
+    local tech = S.Tech
+    local BLURPLE = RGB(88, 101, 242)
+    local invite = tostring(o.Invite or "")
+    local code = string.match(invite, "discord%.gg/([%w%-]+)") or string.match(invite, "invite/([%w%-]+)") or invite
+    local card = UI.Card(self:_host(), { Name = "Discord", Height = 86, LayoutOrder = self:_next(), Clip = true })
+    local glow = New("Frame", {
+        Size = UDim2.fromScale(1, 1),
+        BackgroundColor3 = BLURPLE,
+        BorderSizePixel = 0,
+        Parent = card,
+    }, { Corner(S.R.Card), New("UIGradient", { Transparency = NumberSequence.new(0.82, 1) }) })
+    local _ = glow
+    local tile = New("Frame", {
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 18, 0.5, 0),
+        Size = UDim2.fromOffset(46, 46),
+        BackgroundColor3 = BLURPLE,
+        Parent = card,
+    }, { Corner(tech and 11 or 14) })
+    Icon("message-circle", {
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.fromScale(0.5, 0.5),
+        Size = UDim2.fromOffset(22, 22),
+        ImageColor3 = WHITE,
+        Parent = tile,
+    })
+    Bind(Text({
+        Position = UDim2.fromOffset(78, 17),
+        Size = UDim2.new(1, -230, 0, 20),
+        Text = o.Name or (W.Title .. " Discord"),
+        TextSize = tech and 15 or 17,
+        FontFace = tech and F(W_SEMI) or S.Title,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Parent = card,
+    }), { TextColor3 = "Text" })
+    Bind(Text({
+        Position = UDim2.fromOffset(78, 38),
+        Size = UDim2.new(1, -230, 0, 16),
+        Text = o.Text or "Updates, keys and help from the community",
+        TextSize = 12,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Parent = card,
+    }), { TextColor3 = "Sub" })
+    Text({
+        Position = UDim2.fromOffset(78, 56),
+        Size = UDim2.new(1, -230, 0, 14),
+        Text = "discord.gg/" .. code,
+        TextSize = 11,
+        FontFace = S.Mono,
+        TextColor3 = RGB(184, 191, 255),
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Parent = card,
+    })
+    local btn = New("TextButton", {
+        Name = "Join",
+        AnchorPoint = Vector2.new(1, 0.5),
+        Position = UDim2.new(1, -18, 0.5, 0),
+        Size = UDim2.fromOffset(tech and 124 or 132, tech and 34 or 38),
+        BackgroundColor3 = BLURPLE,
+        AutoButtonColor = false,
+        Text = "",
+        Parent = card,
+    }, { Corner(tech and S.R.Button or "full") })
+    Text({
+        Size = UDim2.fromScale(1, 1),
+        Text = tech and "JOIN DISCORD" or "Join Discord",
+        TextSize = tech and 11 or 15,
+        FontFace = tech and Font.new(FONT_MONO, W_SEMI) or S.Title,
+        TextColor3 = WHITE,
+        TextXAlignment = Enum.TextXAlignment.Center,
+        Parent = btn,
+    })
+    UI.Press(btn)
+    UI.Hover(btn, btn, 0, 0.12)
+    local api = { Invite = invite }
+    function api:Join()
+        local copied = type(setclipboard) == "function" and pcall(setclipboard, "https://discord.gg/" .. code)
+        -- ask a running Discord app to open the invite (does nothing if Discord is closed)
+        task.spawn(function()
+            local req = (syn and syn.request) or (http and http.request) or http_request or request
+            if type(req) == "function" then
+                pcall(req, {
+                    Url = "http://127.0.0.1:6463/rpc?v=1",
+                    Method = "POST",
+                    Headers = { ["Content-Type"] = "application/json", Origin = "https://discord.com" },
+                    Body = HttpService:JSONEncode({ cmd = "INVITE_BROWSER", nonce = HttpService:GenerateGUID(false), args = { code = code } }),
+                })
+            end
+        end)
+        W:Notify({
+            Title = copied and "Discord invite copied" or "Join our Discord",
+            Content = copied and "Paste it in your browser to join" or ("discord.gg/" .. code),
+            Icon = "message-circle",
+            Ok = true,
+        })
+        if o.Callback then
+            task.spawn(o.Callback)
+        end
+    end
+    W:_on(btn.MouseButton1Click, function()
+        api:Join()
+    end)
+    table.insert(W._cmds, { Title = "Join Discord", Group = self.Name, Rank = 2, Right = function()
+        return "Join"
+    end, Run = function()
+        api:Join()
+    end })
     return api
 end
 
@@ -6224,13 +6295,6 @@ function Window:_afterOpen()
             UI.Pop(self.Current.Page)
         end
     end)
-    if not S.Tech and not self.Compact then
-        task.delay(0.65, function()
-            if self.Visible and not self.Destroyed then
-                UI.Hi(self.Brand, UDim2.fromOffset(32, -16), "Hi there!")
-            end
-        end)
-    end
     if self.Island then
         task.delay(S.Tech and 0.7 or 0.75, function()
             if self.Destroyed then
@@ -6364,7 +6428,7 @@ function Window:_introTech()
     loader.Position = UDim2.fromOffset(cx, cy + 28)
     Tween(loader, 0.45, { GroupTransparency = 0, Position = UDim2.fromOffset(cx, cy + 20) })
     -- the logo above the loader
-    local logo = UI.Mascot(root, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy - 30), Size = UDim2.fromOffset(72, 72), Bob = false, Shine = false, ZIndex = 63 })
+    local logo = { Root = UI.Logo(root, self, UDim2.fromOffset(72, 72), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy - 30), ZIndex = 63 }) }
     local msgs = { "RESOLVING GAME", "CHECKING KEY", "LOADING MODULES", "READY" }
     task.spawn(function()
         local p = 0
@@ -6760,7 +6824,7 @@ function UI.KeySlime(screen)
     New("UIGradient", { Rotation = 45, Color = ColorSequence.new(T.A, T.B), Parent = vfill })
     local vwave = New("Frame", { Size = UDim2.new(2, 0, 1, 0), BackgroundColor3 = WHITE, BackgroundTransparency = 0.7, BorderSizePixel = 0, Parent = vfill })
     New("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NSK(0, 1), NSK(0.2, 0.3), NSK(1, 1) }), Parent = vwave })
-    Scroll(vwave, 2.4, { Position = UDim2.new(-1, 0, 0, 0) })
+    vwave.Visible = false
     local vtext = Text({ Size = UDim2.fromScale(1, 1), Text = "Verify", TextSize = 16, FontFace = S.Title, TextColor3 = T.Ink, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 2, Parent = verify })
     UI.Press(verify)
 
@@ -6795,7 +6859,7 @@ function UI.KeySlime(screen)
     New("UIGradient", { Color = ColorSequence.new(T.A, T.B), Parent = loadFill })
     local lw = New("Frame", { Size = UDim2.new(2, 0, 1, 0), BackgroundColor3 = WHITE, BackgroundTransparency = 0.7, BorderSizePixel = 0, Parent = loadFill })
     New("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NSK(0, 1), NSK(0.25, 0.35), NSK(1, 1) }), Parent = lw })
-    Scroll(lw, 2.4, { Position = UDim2.new(-1, 0, 0, 0) })
+    lw.Visible = false
 
     -- footer
     local foot = New("Frame", { Name = "Footer", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 30, 1, -20), Size = UDim2.new(1, -60, 0, 31), BackgroundTransparency = 1, Parent = card })
@@ -7414,7 +7478,7 @@ function UI.KeyTech(screen)
     local lmsg = Text({ Position = UDim2.fromOffset(0, 46), Size = UDim2.new(1, -50, 0, 14), Text = "STARTING", TextSize = 11, FontFace = S.Mono, TextColor3 = T.Sub, ZIndex = 21, Parent = loader })
     local lpct = Text({ AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 46), Size = UDim2.fromOffset(50, 14), Text = "0%", TextSize = 11, FontFace = S.Mono, TextColor3 = T.Sub, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 21, Parent = loader })
     Tween(loader, 0.45, { GroupTransparency = 0, Position = UDim2.new(0.5, 0, 0.5, 20) })
-    local logo = UI.Mascot(gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, -30), Size = UDim2.fromOffset(72, 72), Bob = false, Shine = false, ZIndex = 22 })
+    local logo = { Root = UI.Logo(gui, { Opts = o }, UDim2.fromOffset(72, 72), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, -30), ZIndex = 22 }) }
     task.spawn(function()
         local p = 0
         local msgs = { "STARTING", "READING SAVED KEY", "CONNECTING", "READY" }

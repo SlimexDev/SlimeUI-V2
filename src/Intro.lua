@@ -62,13 +62,6 @@ function Window:_afterOpen()
             UI.Pop(self.Current.Page)
         end
     end)
-    if not S.Tech and not self.Compact then
-        task.delay(0.65, function()
-            if self.Visible and not self.Destroyed then
-                UI.Hi(self.Brand, UDim2.fromOffset(32, -16), "Hi there!")
-            end
-        end)
-    end
     if self.Island then
         task.delay(S.Tech and 0.7 or 0.75, function()
             if self.Destroyed then
@@ -202,7 +195,7 @@ function Window:_introTech()
     loader.Position = UDim2.fromOffset(cx, cy + 28)
     Tween(loader, 0.45, { GroupTransparency = 0, Position = UDim2.fromOffset(cx, cy + 20) })
     -- the logo above the loader
-    local logo = UI.Mascot(root, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy - 30), Size = UDim2.fromOffset(72, 72), Bob = false, Shine = false, ZIndex = 63 })
+    local logo = { Root = UI.Logo(root, self, UDim2.fromOffset(72, 72), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy - 30), ZIndex = 63 }) }
     local msgs = { "RESOLVING GAME", "CHECKING KEY", "LOADING MODULES", "READY" }
     task.spawn(function()
         local p = 0

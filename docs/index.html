@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en" class="lang-en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlimeUI 2 · UI library for Roblox scripts</title>
+<meta name="description" content="SlimeUI 2: a UI library for Roblox scripts with two looks, Slime and Tech. Thư viện UI cho script Roblox với hai giao diện Slime và Tech.">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <linearGradient id="mgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ddc97"></stop><stop offset="1" stop-color="#22d3ee"></stop></linearGradient>
+        <symbol id="slime" viewBox="0 0 24 24"><path class="mascot-fill" d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="url(#mgrad)"></path><ellipse class="mascot-eye" cx="9.4" cy="10.6" rx="1.35" ry="1.5" fill="#03140e"></ellipse><ellipse class="mascot-eye" cx="14.6" cy="10.6" rx="1.35" ry="1.5" fill="#03140e"></ellipse></symbol>
+    </defs>
+</svg>
+
+<header class="topbar">
+    <button class="icon-btn menu-btn" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a class="brand" href="#top"><svg><use href="#slime"></use></svg>SlimeUI <span class="badge">v2.0.0</span></a>
+    <div class="spacer"></div>
+    <div class="switch" role="group" aria-label="Look">
+        <button type="button" data-look="Slime">Slime</button>
+        <button type="button" data-look="Tech">Tech</button>
+    </div>
+    <div class="switch" role="group" aria-label="Language">
+        <button type="button" data-lang="vi">VI</button>
+        <button type="button" data-lang="en">EN</button>
+    </div>
+    <a class="icon-btn" href="https://github.com/SlimexDev/SlimeUI-V2" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+        <span class="gh-text">GitHub</span>
+    </a>
+</header>
+
+<div class="layout" id="top">
+<nav class="sidenav" aria-label="Docs">
+    <h6><span class="vi">Bắt đầu</span><span class="en">Getting started</span></h6>
+    <a href="#install"><span class="vi">Cài đặt</span><span class="en">Installation</span></a>
+    <a href="#quick-start"><span class="vi">Bắt đầu nhanh</span><span class="en">Quick start</span></a>
+    <a href="#migrate"><span class="vi">Chuyển từ v1</span><span class="en">Coming from v1</span></a>
+    <h6><span class="vi">Cửa sổ</span><span class="en">Window</span></h6>
+    <a href="#window"><span class="vi">Tuỳ chọn cửa sổ</span><span class="en">Window options</span></a>
+    <a href="#window-methods"><span class="vi">Hàm của Window</span><span class="en">Window methods</span></a>
+    <a href="#tabs"><span class="vi">Tab, Section, cột</span><span class="en">Tabs, sections, columns</span></a>
+    <h6>Elements</h6>
+    <a href="#toggle">Toggle</a>
+    <a href="#slider">Slider</a>
+    <a href="#button">Button</a>
+    <a href="#dropdown">Dropdown</a>
+    <a href="#segmented">Segmented</a>
+    <a href="#keybind">Keybind</a>
+    <a href="#input">Input</a>
+    <a href="#text">Label &amp; Paragraph</a>
+    <a href="#keystatus">KeyStatus</a>
+    <h6>Widgets</h6>
+    <a href="#stats">Stats</a>
+    <a href="#task">Task</a>
+    <a href="#session">Session</a>
+    <a href="#counters">Counters</a>
+    <a href="#goal">Goal</a>
+    <a href="#activity">Activity</a>
+    <a href="#places">Places</a>
+    <h6><span class="vi">Tính năng</span><span class="en">Features</span></h6>
+    <a href="#island"><span class="vi">Island &amp; thông báo</span><span class="en">Island &amp; notifications</span></a>
+    <a href="#key-system">Key System</a>
+    <a href="#palettes"><span class="vi">Màu &amp; nền</span><span class="en">Colours &amp; background</span></a>
+    <a href="#search"><span class="vi">Tìm kiếm (Ctrl K)</span><span class="en">Search (Ctrl K)</span></a>
+    <a href="#flags"><span class="vi">Flag &amp; config</span><span class="en">Flags &amp; configs</span></a>
+    <a href="#mobile"><span class="vi">Màn hình nhỏ</span><span class="en">Small screens</span></a>
+    <h6><span class="vi">Dự án</span><span class="en">Project</span></h6>
+    <a href="#build"><span class="vi">Build &amp; test</span><span class="en">Build &amp; test</span></a>
+</nav>
+
+<main class="content">
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+    <div>
+        <h1>SlimeUI <span>2</span></h1>
+        <p class="lead">
+            <span class="vi">Thư viện UI cho script Roblox với hai giao diện: <b>Slime</b> tròn, mềm, có linh vật slime, và <b>Tech</b> sắc nét, viền mảnh, chữ mono. Có dynamic island, thông báo, màn Get Key, các thẻ thống kê và vẫn giữ cách gọi của v1.</span>
+            <span class="en">A UI library for Roblox scripts with two looks: <b>Slime</b>, round and bubbly with a slime mascot, and <b>Tech</b>, sharp with hairlines and mono labels. It comes with a dynamic island, notifications, a Get Key screen and stat cards, and keeps the v1 calls.</span>
+        </p>
+        <div class="actions">
+            <a class="btn btn-primary" href="#install"><span class="vi">Bắt đầu</span><span class="en">Get started</span></a>
+            <a class="btn btn-ghost" href="#migrate"><span class="vi">Đang dùng v1?</span><span class="en">Using v1?</span></a>
+        </div>
+        <div class="facts">
+            <div><b>2</b><span class="vi">giao diện</span><span class="en">looks</span></div>
+            <div><b>8</b><span class="vi">bảng màu</span><span class="en">palettes</span></div>
+            <div><b>10</b>elements</div>
+            <div><b>7</b>widgets</div>
+        </div>
+    </div>
+    <div class="preview" style="flex-direction:column;align-items:stretch">
+        <div class="isl-stage">
+            <div class="island"><svg class="mascot"><use href="#slime"></use></svg><b>Slime Hub</b><small>Auto farm · Work</small><span class="bar"><i></i></span><span class="count">×37</span></div>
+        </div>
+        <div class="pv-card">
+            <div class="pv-row"><div><b>Auto farm</b><small class="vi">Đánh quái gần nhất</small><small class="en">Attack the nearest target</small></div><button class="tg on" aria-pressed="true" aria-label="Auto farm"><i></i></button></div>
+            <div class="pv-row"><div><b>Auto quest</b><small class="vi">Nhận và trả nhiệm vụ</small><small class="en">Take and turn in quests</small></div><button class="tg" aria-pressed="false" aria-label="Auto quest"><i></i></button></div>
+        </div>
+        <div class="keycard"><span class="tank"><i></i></span><div><b>Premium key</b><small>23 days left</small></div></div>
+    </div>
+</div>
+
+<!-- ================= INSTALL ================= -->
+<section class="doc" id="install">
+    <h2><span class="vi">Cài đặt</span><span class="en">Installation</span><a class="anchor" href="#install">#</a></h2>
+    <div class="vi"><p>Tải thư viện bằng <code>loadstring</code>. Toàn bộ thư viện là một file: <code>dist/SlimeUI2.lua</code>.</p></div>
+    <div class="en"><p>Load the library with <code>loadstring</code>. The whole library is one file: <code>dist/SlimeUI2.lua</code>.</p></div>
+<pre><code class="lua">local SlimeUI = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/SlimexDev/SlimeUI-V2/main/dist/SlimeUI2.lua"
+))()</code></pre>
+</section>
+
+<!-- ================= QUICK START ================= -->
+<section class="doc" id="quick-start">
+    <h2><span class="vi">Bắt đầu nhanh</span><span class="en">Quick start</span><a class="anchor" href="#quick-start">#</a></h2>
+    <div class="vi"><p>Chọn giao diện bằng <code>Style</code>. Ngay sau <code>CreateWindow</code> luôn có dòng kiểm tra: nếu người chơi đóng màn Get Key, thư viện trả về một object rỗng và script nên dừng ở đó.</p></div>
+    <div class="en"><p>Pick a look with <code>Style</code>. Always keep the check right after <code>CreateWindow</code>: when the player closes the Get Key screen, the library returns an empty object and the script should stop there.</p></div>
+<pre><code class="lua">local Window = SlimeUI:CreateWindow({
+    Title = "Slime Hub",
+    Subtitle = "Vox Seas",
+    Style = "Slime",      -- or "Tech"
+    Folder = "SlimeHub",  -- key, look and configs are saved here
+})
+if type(Window) ~= "table" or not rawget(Window, "Gui") then return end
+
+local Home = Window:Tab({ Name = "Home", Icon = "home", Description = "How your session is going" })
+Home:Stats()
+
+local Main = Home:Section("Main")
+Main:Toggle({
+    Name = "Auto farm",
+    Description = "Attack the nearest target",
+    Flag = "AutoFarm",
+    Callback = function(on) end,
+})
+Main:Slider({ Name = "Tween speed", Min = 50, Max = 350, Default = 180, Suffix = "studs/s", Flag = "Speed" })
+
+Window:Notify({ Title = "Loaded", Content = "Have fun!" })</code></pre>
+    <div class="callout"><span>⌨</span><div><span class="vi"><b>RightShift</b> ẩn/hiện cửa sổ. Khi ẩn, cửa sổ thu vào island ở giữa trên cùng; bấm island để mở lại.</span><span class="en"><b>RightShift</b> hides and shows the window. Hidden, it shrinks into the island at the top center; click the island to open it again.</span></div></div>
+</section>
+
+<!-- ================= MIGRATE ================= -->
+<section class="doc" id="migrate">
+    <h2><span class="vi">Chuyển từ v1</span><span class="en">Coming from v1</span><a class="anchor" href="#migrate">#</a></h2>
+    <div class="vi">
+        <p>Cách gọi giữ như v1 (<code>Window:Tab("Home", "home", "Info")</code>, <code>Tab:Toggle("Auto", false, fn)</code>, <code>Window:Notify({ Type = "Success" })</code>…). Để chuyển một script:</p>
+        <ul>
+            <li>Đổi link sang <code>SlimeUI2.lua</code> và thêm <code>Style = "Slime"</code> hoặc <code>"Tech"</code>.</li>
+            <li><code>Theme</code>, <code>Opacity</code>, <code>Accent</code> không còn: màu chọn bằng <code>Palette</code> hoặc trong Settings.</li>
+            <li><code>Icon</code> trên từng dòng element không còn hiện (mẫu v2 không có icon dòng); icon tab vẫn giữ.</li>
+            <li>Chưa có <code>Layout = "Column"</code>; trên màn nhỏ sidebar tự thu thành thanh icon.</li>
+            <li>Thông báo hiện trong island thay cho toast góc phải.</li>
+        </ul>
+    </div>
+    <div class="en">
+        <p>Calls stay the same as v1 (<code>Window:Tab("Home", "home", "Info")</code>, <code>Tab:Toggle("Auto", false, fn)</code>, <code>Window:Notify({ Type = "Success" })</code>…). To move a script over:</p>
+        <ul>
+            <li>Point the link at <code>SlimeUI2.lua</code> and add <code>Style = "Slime"</code> or <code>"Tech"</code>.</li>
+            <li><code>Theme</code>, <code>Opacity</code> and <code>Accent</code> are gone: pick colours with <code>Palette</code> or in Settings.</li>
+            <li><code>Icon</code> on element rows no longer shows (the v2 design has no row icons); tab icons stay.</li>
+            <li><code>Layout = "Column"</code> is not there yet; on small screens the sidebar turns into an icon rail instead.</li>
+            <li>Notifications show in the island instead of a toast in the corner.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ================= WINDOW ================= -->
+<section class="doc" id="window">
+    <h2><span class="vi">Tuỳ chọn cửa sổ</span><span class="en">Window options</span><a class="anchor" href="#window">#</a></h2>
+    <table class="tbl">
+        <thead><tr><th><span class="vi">Tuỳ chọn</span><span class="en">Option</span></th><th><span class="vi">Mặc định</span><span class="en">Default</span></th><th><span class="vi">Ý nghĩa</span><span class="en">What it does</span></th></tr></thead>
+        <tbody>
+            <tr><td><code>Title</code></td><td><code>"Slime Hub"</code></td><td><span class="vi">Tên ở sidebar và island.</span><span class="en">Name in the sidebar and the island.</span></td></tr>
+            <tr><td><code>Subtitle</code></td><td><code>"by SlimexDev"</code></td><td><span class="vi">Dòng dưới tên (thường là tên game).</span><span class="en">Line under the name (usually the game).</span></td></tr>
+            <tr><td><code>Style</code></td><td><code>"Slime"</code></td><td><code>"Slime"</code> / <code>"Tech"</code></td></tr>
+            <tr><td><code>Palette</code></td><td><span class="vi">màu đầu tiên</span><span class="en">first one</span></td><td><span class="vi">Màu mặc định, xem <a href="#palettes">Màu</a>. Màu người chơi chọn trong Settings được ưu tiên.</span><span class="en">Default colours, see <a href="#palettes">Colours</a>. The player's pick in Settings wins.</span></td></tr>
+            <tr><td><code>Folder</code></td><td><code>"SlimeUI"</code></td><td><span class="vi">Thư mục lưu <code>key.txt</code>, <code>look.json</code>, <code>configs/</code>.</span><span class="en">Folder for <code>key.txt</code>, <code>look.json</code> and <code>configs/</code>.</span></td></tr>
+            <tr><td><code>KeySystem</code></td><td>—</td><td><span class="vi">Bảng tuỳ chọn của <a href="#key-system">Key System</a>; cửa sổ chỉ mở khi key đúng.</span><span class="en">Options for the <a href="#key-system">Key System</a>; the window opens only with a good key.</span></td></tr>
+            <tr><td><code>KeyInfo</code></td><td>—</td><td><span class="vi">Thông tin key cho thẻ key ở sidebar (tự lấy từ key server hoặc <code>SlimeKey</code>).</span><span class="en">Key info for the sidebar key card (filled in from the key server or <code>SlimeKey</code>).</span></td></tr>
+            <tr><td><code>ToggleKey</code></td><td><code>RightShift</code></td><td><span class="vi">Phím ẩn/hiện.</span><span class="en">Show / hide key.</span></td></tr>
+            <tr><td><code>Size</code></td><td><code>960×620</code></td><td><span class="vi">Kích thước gốc (Vector2); cửa sổ tự thu nhỏ cho vừa màn hình.</span><span class="en">Base size (Vector2); the window scales down to fit the screen.</span></td></tr>
+            <tr><td><code>Island</code></td><td><code>true</code></td><td><span class="vi"><code>false</code> = không có island, thông báo dạng toast.</span><span class="en"><code>false</code> = no island; notifications become toasts.</span></td></tr>
+            <tr><td><code>Intro</code></td><td><code>true</code></td><td><span class="vi"><code>false</code> = mở thẳng, không có intro.</span><span class="en"><code>false</code> = open straight away, no intro.</span></td></tr>
+            <tr><td><code>SettingsTab</code></td><td><code>true</code></td><td><span class="vi">Tab Settings có sẵn.</span><span class="en">The built-in Settings tab.</span></td></tr>
+            <tr><td><code>Logo</code></td><td><span class="vi">linh vật</span><span class="en">mascot</span></td><td><span class="vi">Ảnh logo riêng (<code>rbxassetid://…</code>).</span><span class="en">Your own logo image (<code>rbxassetid://…</code>).</span></td></tr>
+            <tr><td><code>Blur</code>, <code>Resizable</code>, <code>Compact</code></td><td><code>false</code>, <code>true</code>, <span class="vi">tự động</span><span class="en">auto</span></td><td><span class="vi">Làm mờ game phía sau, cho kéo góc đổi cỡ, ép bố cục thu gọn.</span><span class="en">Blur the game behind, allow resizing from the corner, force the compact layout.</span></td></tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="doc" id="window-methods">
+    <h2><span class="vi">Hàm của Window</span><span class="en">Window methods</span><a class="anchor" href="#window-methods">#</a></h2>
+    <table class="tbl">
+        <thead><tr><th><span class="vi">Hàm</span><span class="en">Method</span></th><th><span class="vi">Ý nghĩa</span><span class="en">What it does</span></th></tr></thead>
+        <tbody>
+            <tr><td><code>Window:Tab(opts)</code></td><td><span class="vi">Thêm tab.</span><span class="en">Adds a tab.</span></td></tr>
+            <tr><td><code>Window:Notify(opts)</code></td><td><span class="vi">Thông báo trong island, xem <a href="#island">Island</a>.</span><span class="en">Notification in the island, see <a href="#island">Island</a>.</span></td></tr>
+            <tr><td><code>Window:SetVisible(bool)</code>, <code>Window:Toggle()</code></td><td><span class="vi">Ẩn vào island / hiện lại.</span><span class="en">Hide into the island / show again.</span></td></tr>
+            <tr><td><code>Window:SelectTab(tab or name)</code></td><td><span class="vi">Mở một tab.</span><span class="en">Opens a tab.</span></td></tr>
+            <tr><td><code>Window:SetPalette(name)</code></td><td><span class="vi">Đổi màu.</span><span class="en">Changes the colours.</span></td></tr>
+            <tr><td><code>Window:SetBackdrop(bool)</code></td><td><span class="vi">Bật/tắt bong bóng (Slime) hoặc sàn lưới (Tech) sau cửa sổ.</span><span class="en">Bubbles (Slime) or the grid floor (Tech) behind the window.</span></td></tr>
+            <tr><td><code>Window:SetScale(n)</code>, <code>Window:SetBlur(bool)</code>, <code>Window:Zoom()</code></td><td><span class="vi">Cỡ chữ/cửa sổ, làm mờ nền, phóng to.</span><span class="en">UI scale, background blur, zoom.</span></td></tr>
+            <tr><td><code>Window:OpenSearch()</code></td><td><span class="vi">Mở bảng tìm kiếm (Ctrl K).</span><span class="en">Opens search (Ctrl K).</span></td></tr>
+            <tr><td><code>Window:SaveConfig(name)</code>, <code>Window:LoadConfig(name)</code></td><td><span class="vi">Lưu / nạp mọi element có <code>Flag</code>.</span><span class="en">Save / load every element with a <code>Flag</code>.</span></td></tr>
+            <tr><td><code>Window:ReplayIntro()</code></td><td><span class="vi">Chạy lại intro.</span><span class="en">Plays the intro again.</span></td></tr>
+            <tr><td><code>Window:Destroy()</code></td><td><span class="vi">Gỡ cửa sổ và mọi kết nối.</span><span class="en">Removes the window and its connections.</span></td></tr>
+        </tbody>
+    </table>
+    <div class="vi"><p>Thuộc tính hay dùng: <code>Window.Flags</code>, <code>Window.Options</code>, <code>Window.Visible</code>, <code>Window.Style</code>, <code>Window.Palette</code>.</p></div>
+    <div class="en"><p>Useful fields: <code>Window.Flags</code>, <code>Window.Options</code>, <code>Window.Visible</code>, <code>Window.Style</code>, <code>Window.Palette</code>.</p></div>
+</section>
+
+<section class="doc" id="tabs">
+    <h2><span class="vi">Tab, Section, cột</span><span class="en">Tabs, sections, columns</span><a class="anchor" href="#tabs">#</a></h2>
+    <div class="vi"><p>Section là một thẻ chứa các dòng element. <code>Section(nil)</code> là thẻ không có tiêu đề. Gọi element thẳng trên tab cũng được (thư viện tự tạo section). <code>Tab:Columns(2)</code> chia trang thành các cột; mỗi cột nhận mọi lệnh như một tab.</p></div>
+    <div class="en"><p>A section is a card that holds element rows. <code>Section(nil)</code> is a card without a title. You can also call elements on the tab itself (a section is made for you). <code>Tab:Columns(2)</code> splits the page into columns; each column takes every call a tab takes.</p></div>
+<pre><code class="lua">local Farm = Window:Tab({ Name = "Auto farm", Icon = "crosshair", Description = "Combat and loot" })
+Farm:Task({ Title = "Auto farm", Steps = { "Find", "Move", "Work", "Collect" } })
+
+local left, right = Farm:Columns(2)
+local combat = left:Section(nil)
+combat:Toggle({ Name = "Auto chest", Flag = "AutoChest" })
+right:Section("Targeting"):Segmented({ Name = "Target priority", Options = { "Nearest", "Strongest", "Quest" } })</code></pre>
+</section>
+
+<!-- ================= ELEMENTS ================= -->
+<section class="doc" id="toggle">
+    <h2>Toggle<a class="anchor" href="#toggle">#</a></h2>
+    <div class="preview">
+        <div class="pv-card">
+            <div class="pv-row"><div><b>Auto farm</b><small class="state on">Running</small></div><button class="tg on" aria-pressed="true" aria-label="Auto farm"><i></i></button></div>
+            <div class="pv-row"><div><b>Stand above</b><small class="state">Off</small></div><button class="tg" aria-pressed="false" aria-label="Stand above"><i></i></button></div>
+        </div>
+    </div>
+    <div class="vi"><p>Bật thì núm tối trên nền màu; Slime bắn 3 giọt khi bật. Ở Tech, toggle không có <code>Description</code> sẽ hiện RUNNING / OFF ở dòng thứ hai. Người chơi tự bật/tắt thì island báo (tắt được trong Settings).</p></div>
+    <div class="en"><p>On, the knob turns dark on the accent track; Slime throws three drops. In Tech, a toggle without a <code>Description</code> shows RUNNING / OFF on its second line. When the player flips one, the island says so (can be turned off in Settings).</p></div>
+<pre><code class="lua">local toggle = Tab:Toggle({
+    Name = "Auto farm",
+    Description = "Attack the nearest target",
+    Default = false,
+    Flag = "AutoFarm",
+    Callback = function(on) end,
+})
+toggle:Set(true)          -- change it from code (toggle:Set(true, true) skips the callback)
+print(toggle.Value)</code></pre>
+</section>
+
+<section class="doc" id="slider">
+    <h2>Slider<a class="anchor" href="#slider">#</a></h2>
+    <div class="preview">
+        <div class="sl"><div class="sl-head"><b>Tween speed</b><span class="sl-val"><span id="sl-val">182</span> <small>studs/s</small></span></div><div class="sl-track" data-min="50" data-max="350"><div class="sl-fill"></div><div class="sl-thumb"></div></div></div>
+    </div>
+    <div class="vi"><p>Tên và giá trị ở trên, thanh kéo ở dưới. Bấm vào số để gõ giá trị.</p></div>
+    <div class="en"><p>Name and value on top, the track underneath. Click the number to type a value.</p></div>
+<pre><code class="lua">local slider = Tab:Slider({
+    Name = "Tween speed",
+    Min = 50, Max = 350, Default = 180,
+    Increment = 1,
+    Suffix = "studs/s",
+    Flag = "Speed",
+    Callback = function(v) end,
+})
+slider:Set(250)</code></pre>
+</section>
+
+<section class="doc" id="button">
+    <h2>Button<a class="anchor" href="#button">#</a></h2>
+    <div class="preview">
+        <button class="bt">Replay</button>
+        <button class="bt primary">Go</button>
+        <button class="bt danger">Unload</button>
+    </div>
+<pre><code class="lua">local button = Tab:Button({
+    Name = "Copy Discord link",
+    Description = "Copies the invite to your clipboard",
+    ButtonText = "Copy",
+    ButtonIcon = "copy",
+    Style = "Primary",      -- "Default", "Primary" or "Danger"
+    Callback = function() end,
+})
+button:SetText("Copied")</code></pre>
+</section>
+
+<section class="doc" id="dropdown">
+    <h2>Dropdown<a class="anchor" href="#dropdown">#</a></h2>
+    <div class="vi"><p>Bấm để mở menu. <code>Multi = true</code> cho chọn nhiều; khi đó giá trị là một danh sách.</p></div>
+    <div class="en"><p>Click to open the menu. <code>Multi = true</code> allows several picks; the value is then a list.</p></div>
+<pre><code class="lua">local weapon = Tab:Dropdown({
+    Name = "Weapon",
+    Options = { "Sword", "Gun", "Fruit" },
+    Default = "Sword",
+    Flag = "Weapon",
+    Callback = function(v) end,
+})
+weapon:Set("Gun")
+weapon:Refresh({ "Sword", "Gun", "Fruit", "Fighting style" }, true)  -- true keeps the current value
+
+Tab:Dropdown({ Name = "Loot", Options = { "Chests", "Fruits", "Bones" }, Multi = true, Default = { "Chests" } })</code></pre>
+</section>
+
+<section class="doc" id="segmented">
+    <h2>Segmented<a class="anchor" href="#segmented">#</a></h2>
+    <div class="preview">
+        <div class="seg"><i></i><button type="button" class="on">Nearest</button><button type="button">Strongest</button><button type="button">Quest</button></div>
+    </div>
+<pre><code class="lua">Tab:Segmented({
+    Name = "Target priority",
+    Options = { "Nearest", "Strongest", "Quest" },
+    Default = "Quest",
+    Flag = "Target",
+    Callback = function(v) end,
+})</code></pre>
+</section>
+
+<section class="doc" id="keybind">
+    <h2>Keybind<a class="anchor" href="#keybind">#</a></h2>
+    <div class="vi"><p><code>Callback</code> chạy khi người chơi bấm phím; <code>Changed</code> chạy khi đổi phím. Bấm vào ô phím rồi nhấn phím mới; Esc huỷ, Backspace bỏ phím.</p></div>
+    <div class="en"><p><code>Callback</code> runs when the key is pressed; <code>Changed</code> runs when the key changes. Click the key chip and press a new key; Esc cancels, Backspace clears.</p></div>
+<pre><code class="lua">Tab:Keybind({
+    Name = "Fly",
+    Default = Enum.KeyCode.F,
+    Flag = "FlyKey",
+    Callback = function() end,
+    Changed = function(key) end,
+})</code></pre>
+</section>
+
+<section class="doc" id="input">
+    <h2>Input<a class="anchor" href="#input">#</a></h2>
+<pre><code class="lua">Tab:Input({
+    Name = "Player name",
+    Placeholder = "Who to follow",
+    Numeric = false,       -- true keeps only numbers
+    Flag = "Follow",
+    Callback = function(text, enterPressed) end,
+})</code></pre>
+</section>
+
+<section class="doc" id="text">
+    <h2>Label &amp; Paragraph<a class="anchor" href="#text">#</a></h2>
+<pre><code class="lua">local label = Tab:Label("Version 2.0.0")
+label:Set("Version 2.0.1")
+
+local p = Tab:Paragraph("Welcome to Slime Hub", "Turn on Auto farm to start.")
+p:Set("New title", "New text")</code></pre>
+</section>
+
+<section class="doc" id="keystatus">
+    <h2>KeyStatus<a class="anchor" href="#keystatus">#</a></h2>
+    <div class="vi"><p>Hiện loại key, thời gian còn lại, ngày hết hạn, key đã che và nút chép key.</p></div>
+    <div class="en"><p>Shows the key type, time left, expiry date, the masked key and a copy button.</p></div>
+<pre><code class="lua">Tab:Section("Key Status")
+Tab:KeyStatus({ Info = SlimeUI.KeyInfo, ShowKey = true, CopyButton = true })</code></pre>
+</section>
+
+<!-- ================= WIDGETS ================= -->
+<section class="doc" id="stats">
+    <h2>Stats<a class="anchor" href="#stats">#</a></h2>
+    <div class="preview">
+        <div class="tiles">
+            <div class="tile"><span>FPS</span><b>60</b><em>Smooth</em><i style="width:100%"></i></div>
+            <div class="tile"><span>Ping</span><b>49<small>ms</small></b><em>Stable</em><i style="width:55%"></i></div>
+            <div class="tile"><span>Key</span><b>23<small>days</small></b><em>Premium</em><i style="width:77%"></i></div>
+            <div class="tile"><span>Executor</span><b>Ready</b><em>Potassium</em><i style="width:100%"></i></div>
+        </div>
+    </div>
+    <div class="vi"><p>Không truyền gì: 4 ô FPS, Ping, Key, Executor tự cập nhật mỗi giây. Truyền danh sách để làm ô riêng.</p></div>
+    <div class="en"><p>With no arguments: FPS, Ping, Key and Executor tiles that update every second. Pass a list to make your own tiles.</p></div>
+<pre><code class="lua">Home:Stats()
+
+local s = Home:Stats({
+    { Name = "Coins", Value = "1.2M", Sub = "+20K / min", Bar = 0.6 },
+    { Name = "Level", Value = "57" },
+})
+s:Set("Coins", { Value = "1.3M", Bar = 0.7 })</code></pre>
+</section>
+
+<section class="doc" id="task">
+    <h2>Task<a class="anchor" href="#task">#</a></h2>
+    <div class="vi"><p>Thẻ "Now doing": bước hiện tại, thanh tiến độ, thời gian và nút Pause. Task đầu tiên cũng hiện trên island lúc đang chạy.</p></div>
+    <div class="en"><p>The "Now doing" card: current step, progress, elapsed time and a Pause button. The first task also shows in the island while it runs.</p></div>
+<pre><code class="lua">local job = Farm:Task({
+    Title = "Auto farm",
+    Steps = { "Find", "Move", "Work", "Collect" },
+    OnPause = function(paused, running) end,
+})
+job:SetStep(2, "Moving there")
+job:SetProgress(0.4)
+job:Done()               -- one cycle finished (+1)
+job:SetRunning(false)    -- shows "Nothing running" and a Start button</code></pre>
+</section>
+
+<section class="doc" id="session">
+    <h2>Session<a class="anchor" href="#session">#</a></h2>
+    <div class="vi"><p>Thời gian đã vào game và biểu đồ hoạt động (tự đo theo toggle đang bật, counter, goal, task). Tự đẩy số liệu bằng <code>Push(0..100)</code>.</p></div>
+    <div class="en"><p>Time in the game and an activity chart (measured from running toggles, counters, goals and tasks). Push your own numbers with <code>Push(0..100)</code>.</p></div>
+<pre><code class="lua">local session = Home:Session({ Note = "since you joined" })
+session:Push(80)</code></pre>
+</section>
+
+<section class="doc" id="counters">
+    <h2>Counters<a class="anchor" href="#counters">#</a></h2>
+    <div class="vi"><p>Các thẻ số đặt cạnh nhau; dòng dưới tự tính tốc độ mỗi phút.</p></div>
+    <div class="en"><p>Number cards side by side; the line underneath works out the rate per minute.</p></div>
+<pre><code class="lua">local c = Home:Counters({
+    { Name = "Tasks done" },
+    { Name = "Money earned", Format = "short" },   -- 2540000 -> 2.54M
+})
+c[1]:Add(1)
+c[2]:Set(2540000)</code></pre>
+</section>
+
+<section class="doc" id="goal">
+    <h2>Goal<a class="anchor" href="#goal">#</a></h2>
+    <div class="vi"><p>Mục tiêu phiên chơi: Slime là thanh chất lỏng, Tech là vòng 40 vạch. Đạt mục tiêu thì island báo "Goal reached".</p></div>
+    <div class="en"><p>Session goal: a liquid bar in Slime, a ring of 40 ticks in Tech. Reaching it shows "Goal reached" in the island.</p></div>
+<pre><code class="lua">local goal = Home:Goal({ Title = "Finish 10 tasks", Max = 10, Repeat = true })
+goal:Add(1)</code></pre>
+</section>
+
+<section class="doc" id="activity">
+    <h2>Activity<a class="anchor" href="#activity">#</a></h2>
+<pre><code class="lua">local log = Home:Activity()
+log:Log("Teleport to Pirate Cove")   -- toggles the player flips are logged by themselves</code></pre>
+</section>
+
+<section class="doc" id="places">
+    <h2>Places<a class="anchor" href="#places">#</a></h2>
+    <div class="vi"><p>Danh sách nơi để teleport: Slime là thẻ có hình đảo, Tech có thêm hải đồ với đường đi.</p></div>
+    <div class="en"><p>Teleport places: picture cards in Slime; Tech adds a sea chart with the route.</p></div>
+<pre><code class="lua">local places = Tele:Places({
+    Items = {
+        { Name = "Starter Island", Sub = "Lv 1" },
+        { Name = "Pirate Cove", Sub = "Lv 15" },
+    },
+    Current = 1,
+    Callback = function(item, index) end,
+})
+places:Set("Pirate Cove")</code></pre>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="doc" id="island">
+    <h2><span class="vi">Island &amp; thông báo</span><span class="en">Island &amp; notifications</span><a class="anchor" href="#island">#</a></h2>
+    <div class="preview" style="justify-content:center">
+        <div class="isl-stage">
+            <div class="island" id="island">
+                <svg class="mascot"><use href="#slime"></use></svg>
+                <span data-mode="idle"><b>Slime Hub</b> <small>4 running</small></span>
+                <span data-mode="live"><b>Auto farm</b><small>Work</small><span class="bar"><i></i></span><span class="count">×37</span></span>
+                <span data-mode="note"><span class="ic">✓</span><span class="col"><b>Auto farm on</b><small>Attack the nearest target</small></span><span class="drain"><i></i></span></span>
+            </div>
+            <div class="switch" role="group" aria-label="Island">
+                <button type="button" data-island="idle">idle</button>
+                <button type="button" data-island="live">live</button>
+                <button type="button" data-island="note">note</button>
+            </div>
+        </div>
+    </div>
+    <div class="vi"><p>Island luôn ở giữa trên cùng: bình thường hiện tên + số tính năng đang chạy, lúc task chạy hiện bước và tiến độ, có thông báo thì nở rộng. Bấm island để ẩn/hiện cửa sổ.</p></div>
+    <div class="en"><p>The island always sits at the top center: normally the name and how many features run, the task step and progress while a task runs, and it grows for notifications. Click it to hide or show the window.</p></div>
+<pre><code class="lua">Window:Notify({
+    Title = "Teleporting",
+    Content = "Pirate Cove · 180 studs/s",
+    Type = "Success",      -- "Error" and "Warning" turn the icon red / amber
+    Icon = "map-pin",      -- any Lucide icon name
+    Duration = 3,
+})</code></pre>
+</section>
+
+<section class="doc" id="key-system">
+    <h2>Key System<a class="anchor" href="#key-system">#</a></h2>
+    <div class="vi"><p>Mỗi giao diện có màn Get Key riêng. <b>Slime</b> có linh vật phản ứng theo key (vui, buồn, nhảy, confetti) và nút Verify đổ đầy. <b>Tech</b> có loader, ô đếm 19 ký tự, 3 bước kiểm tra và ACCESS GRANTED. Key đúng được lưu; lần sau không hỏi lại. Sai 3 lần liên tiếp thì khoá Verify 5 giây.</p></div>
+    <div class="en"><p>Each look has its own Get Key screen. <b>Slime</b> has a mascot that reacts to the key (happy, sad, a hop, confetti) and a Verify button that fills up. <b>Tech</b> has a loader, a 19-cell length meter, three check steps and ACCESS GRANTED. A good key is saved, so it isn't asked again. Three wrong keys in a row lock Verify for 5 seconds.</p></div>
+<pre><code class="lua">local Window = SlimeUI:CreateWindow({
+    Title = "Slime Hub",
+    Style = "Tech",
+    Folder = "SlimeHub",
+    KeySystem = {
+        Api = "https://your-worker.workers.dev/api",   -- or Key = { "KEY-1", "KEY-2" }
+        Link = "https://your-worker.workers.dev",      -- Get key button copies this
+        Discord = "https://discord.gg/…",
+        Premium = "https://your-worker.workers.dev/#premium",
+        SaveKey = true,
+        FileName = "SlimeHub/key.txt",
+    },
+})
+if type(Window) ~= "table" or not rawget(Window, "Gui") then return end</code></pre>
+    <table class="tbl">
+        <thead><tr><th><span class="vi">Tuỳ chọn</span><span class="en">Option</span></th><th><span class="vi">Ý nghĩa</span><span class="en">What it does</span></th></tr></thead>
+        <tbody>
+            <tr><td><code>Key</code> / <code>Keys</code></td><td><span class="vi">Danh sách key cố định.</span><span class="en">A fixed list of keys.</span></td></tr>
+            <tr><td><code>Api</code></td><td><span class="vi">Key server: gọi <code>GET {Api}/verify?key=…&amp;hwid=…</code>, nhận <code>{ valid, tier, expiresAt, remaining, message }</code>. Có thể là <code>{ Url, Hwid = function, Timeout }</code>.</span><span class="en">Key server: calls <code>GET {Api}/verify?key=…&amp;hwid=…</code> and reads <code>{ valid, tier, expiresAt, remaining, message }</code>. Can also be <code>{ Url, Hwid = function, Timeout }</code>.</span></td></tr>
+            <tr><td><code>Validate</code></td><td><span class="vi">Hàm tự kiểm tra: <code>function(key) return ok, message end</code>.</span><span class="en">Your own check: <code>function(key) return ok, message end</code>.</span></td></tr>
+            <tr><td><code>Link</code>, <code>Discord</code>, <code>Premium</code></td><td><span class="vi">Các nút chép link.</span><span class="en">Buttons that copy a link.</span></td></tr>
+            <tr><td><code>SaveKey</code>, <code>FileName</code></td><td><span class="vi">Lưu key (mặc định <code>{Folder}/key.txt</code>).</span><span class="en">Save the key (default <code>{Folder}/key.txt</code>).</span></td></tr>
+            <tr><td><code>Title</code>, <code>Subtitle</code>, <code>Game</code>, <code>Note</code>, <code>Placeholder</code></td><td><span class="vi">Chữ trên màn key.</span><span class="en">Text on the key screen.</span></td></tr>
+        </tbody>
+    </table>
+    <div class="vi"><p>Gọi riêng: <code>local ok, info = SlimeUI:KeySystem({ … })</code>. Sau khi key đúng, <code>SlimeUI.KeyInfo</code> chứa <code>{ Key, Tier, ExpiresAt, Remaining }</code> (khi dùng key server).</p></div>
+    <div class="en"><p>On its own: <code>local ok, info = SlimeUI:KeySystem({ … })</code>. After a good key, <code>SlimeUI.KeyInfo</code> holds <code>{ Key, Tier, ExpiresAt, Remaining }</code> (with a key server).</p></div>
+</section>
+
+<section class="doc" id="palettes">
+    <h2><span class="vi">Màu &amp; nền</span><span class="en">Colours &amp; background</span><a class="anchor" href="#palettes">#</a></h2>
+    <div class="preview"><div class="swatches" id="swatches"></div></div>
+    <div class="vi"><p>Mỗi giao diện có 4 bảng màu; bấm thử ở trên (đổi Slime/Tech ở thanh trên cùng). Người chơi đổi trong Settings, lựa chọn được lưu vào <code>look.json</code> cùng với nền và thông báo island.</p></div>
+    <div class="en"><p>Each look has four palettes; try them above (switch Slime / Tech in the top bar). Players change them in Settings; the choice is saved to <code>look.json</code> with the background and island settings.</p></div>
+<pre><code class="lua-live">SlimeUI:CreateWindow({ Style = "<span class="style-code t-s">Slime</span>", Palette = "<span id="palette-code" class="t-s">Slime</span>" })
+Window:SetPalette("Honey")    -- Slime: Slime, Berry, Honey, Ocean · Tech: Matrix, Ember, Neon, Ice
+Window:SetBackdrop(false)     -- bubbles (Slime) / grid floor (Tech) behind the window</code></pre>
+</section>
+
+<section class="doc" id="search">
+    <h2><span class="vi">Tìm kiếm (Ctrl K)</span><span class="en">Search (Ctrl K)</span><a class="anchor" href="#search">#</a></h2>
+    <div class="vi"><p>Bấm ô Search ở sidebar hoặc Ctrl K: gõ để tìm toggle, nút, tab; Enter để chạy, ↑/↓ để chọn, Esc để đóng. Mọi toggle, button và tab tự có trong danh sách.</p></div>
+    <div class="en"><p>Click Search in the sidebar or press Ctrl K: type to find toggles, buttons and tabs; Enter runs it, ↑/↓ moves, Esc closes. Every toggle, button and tab is listed automatically.</p></div>
+</section>
+
+<section class="doc" id="flags">
+    <h2><span class="vi">Flag &amp; config</span><span class="en">Flags &amp; configs</span><a class="anchor" href="#flags">#</a></h2>
+<pre><code class="lua">Tab:Toggle({ Name = "Auto farm", Flag = "AutoFarm" })
+
+print(SlimeUI.Flags.AutoFarm)              -- current value
+SlimeUI.Options.AutoFarm:Set(true)         -- change it (the UI follows)
+
+Window:SaveConfig("main")                  -- {Folder}/configs/main.json
+Window:LoadConfig("main")</code></pre>
+    <div class="vi"><p>Tab Settings có sẵn ô tên config và nút Save / Load.</p></div>
+    <div class="en"><p>The Settings tab has a config name box with Save / Load buttons.</p></div>
+</section>
+
+<section class="doc" id="mobile">
+    <h2><span class="vi">Màn hình nhỏ</span><span class="en">Small screens</span><a class="anchor" href="#mobile">#</a></h2>
+    <div class="vi"><p>Trên điện thoại hoặc màn hình hẹp, sidebar thu thành thanh icon và cửa sổ tự thu nhỏ cho vừa. Bố cục đổi lại ngay khi kích thước màn hình thay đổi. Ép bằng <code>Compact = true</code> / <code>false</code>.</p></div>
+    <div class="en"><p>On phones and narrow screens the sidebar becomes an icon rail and the window scales to fit. The layout updates as soon as the screen size changes. Force it with <code>Compact = true</code> / <code>false</code>.</p></div>
+</section>
+
+<section class="doc" id="build">
+    <h2><span class="vi">Build &amp; test</span><span class="en">Build &amp; test</span><a class="anchor" href="#build">#</a></h2>
+    <div class="vi"><p>Source nằm trong <code>src/</code>, ghép theo <code>src/order.txt</code> thành <code>dist/SlimeUI2.lua</code>. Mẫu thiết kế gốc nằm trong <code>mockups/</code>.</p></div>
+    <div class="en"><p>Source lives in <code>src/</code> and is joined in the order of <code>src/order.txt</code> into <code>dist/SlimeUI2.lua</code>. The original designs are in <code>mockups/</code>.</p></div>
+<pre><code class="lua">-- in a terminal
+python build/build.py</code></pre>
+    <div class="vi"><p>Bản 2.0.0 đã chạy thử trong game trên cả hai giao diện: 52 mục cho cửa sổ (element, widget, island, ẩn/hiện, màu, tìm kiếm, config, màn nhỏ, intro) và 12 mục cho màn Get Key.</p></div>
+    <div class="en"><p>Version 2.0.0 was tested in game on both looks: 52 checks for the window (elements, widgets, island, hide / show, colours, search, configs, small screens, intro) and 12 for the Get Key screen.</p></div>
+    <p class="foot">SlimeUI 2 · by SlimexDev</p>
+</section>
+
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

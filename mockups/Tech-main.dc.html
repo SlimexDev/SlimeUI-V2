@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SlimeUI Tech style, main window</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050607}
+a{color:#a1a7b3}a:hover{color:#f2f4f7}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:2px solid rgba(255,255,255,.35);outline-offset:2px}
+input{font:inherit;color:inherit}
+.mono{font-family:'Geist Mono',monospace}
+.lbl{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7a818d}
+.floor{position:absolute;left:0;right:0;bottom:0;height:360px;perspective:520px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 20%,transparent 90%);mask-image:linear-gradient(to top,#000 20%,transparent 90%)}
+.plane{position:absolute;left:-60%;width:220%;top:0;height:1000px;transform:rotateX(70deg);transform-origin:50% 0;background-size:64px 64px;animation:floor 4s linear infinite}
+@keyframes floor{from{background-position:0 0}to{background-position:0 64px}}
+.hov:hover{background:rgba(255,255,255,.045)}
+.navb:hover{color:#f2f4f7}
+.lift{transition:border-color .25s}
+.lift:hover{border-color:rgba(255,255,255,.13) !important}
+.range{position:absolute;inset:-9px 0;width:100%;height:24px;opacity:0;cursor:pointer;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stg>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.stg>*:nth-child(2){animation-delay:calc(var(--d,0s) + .04s)}
+.stg>*:nth-child(3){animation-delay:calc(var(--d,0s) + .08s)}
+.stg>*:nth-child(4){animation-delay:calc(var(--d,0s) + .12s)}
+.stg>*:nth-child(5){animation-delay:calc(var(--d,0s) + .16s)}
+.stg>*:nth-child(6){animation-delay:calc(var(--d,0s) + .20s)}
+.stg>*:nth-child(7){animation-delay:calc(var(--d,0s) + .24s)}
+.stg>*:nth-child(8){animation-delay:calc(var(--d,0s) + .28s)}
+.stg>*:nth-child(9){animation-delay:calc(var(--d,0s) + .32s)}
+@keyframes ldIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ldOut{to{opacity:0;transform:translateY(-6px)}}
+.ldIn{animation:ldIn .45s cubic-bezier(.2,.8,.2,1) both}.ldOut{animation:ldOut .3s ease-in forwards}
+@keyframes tileIn{0%{opacity:0;transform:scale(.5);background:var(--fl)}55%{opacity:1;transform:scale(1);background:var(--fl2)}100%{opacity:1;transform:none;background:#0a0c10}}
+.tile{position:absolute;box-sizing:border-box;border-right:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);opacity:0;animation:tileIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes isExt{0%{transform:scale(.06,.4);opacity:0}40%{opacity:1}100%{transform:none;opacity:1}}
+.isExt{animation:isExt .55s cubic-bezier(.7,0,.2,1) both}
+@keyframes bumpA{0%{transform:none}40%{transform:scale(1.08,.88)}70%{transform:scale(.98,1.03)}100%{transform:none}}
+@keyframes bumpB{0%{transform:none}40%{transform:scale(1.08,.88)}70%{transform:scale(.98,1.03)}100%{transform:none}}
+.bumpA{animation:bumpA .5s .55s ease-out}.bumpB{animation:bumpB .5s .55s ease-out}
+@keyframes crtOff{0%{transform:none;opacity:1}12%{transform:scale(1.01,.98)}38%{transform:scale(1,.008)}62%{transform:translateY(-150px) scale(.42,.006);opacity:1}86%{opacity:1}100%{transform:translateY(-367px) scale(.06,.006);opacity:0}}
+@keyframes crtOn{0%{transform:translateY(-367px) scale(.06,.006);opacity:0}12%{opacity:1}40%{transform:translateY(-150px) scale(.42,.006)}65%{transform:scale(1,.008)}85%{transform:scale(1,1.015)}100%{transform:none;opacity:1}}
+.crtOff{animation:crtOff .62s cubic-bezier(.6,0,.4,1) forwards}.crtOn{animation:crtOn .7s cubic-bezier(.4,0,.2,1) both}
+@keyframes flOff{0%,30%{opacity:0}42%,100%{opacity:1}}
+@keyframes flOn{0%,58%{opacity:1}78%,100%{opacity:0}}
+.flOff{animation:flOff .62s linear forwards}.flOn{animation:flOn .7s linear both}
+@keyframes logIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.logIn{animation:logIn .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drA{from{width:100%}to{width:0}}
+@keyframes drB{from{width:100%}to{width:0}}
+.drA{animation:drA 2.6s linear forwards}.drB{animation:drB 2.6s linear forwards}
+@keyframes draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+.drawL{stroke-dasharray:1200;animation:draw 1.3s cubic-bezier(.6,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes dmgA{0%{opacity:0;transform:translateY(6px) scale(.7)}20%{opacity:1;transform:translateY(-4px) scale(1.1)}100%{opacity:0;transform:translateY(-28px)}}
+@keyframes dmgB{0%{opacity:0;transform:translateY(6px) scale(.7)}20%{opacity:1;transform:translateY(-4px) scale(1.1)}100%{opacity:0;transform:translateY(-28px)}}
+.dmgA{animation:dmgA .9s ease-out both}.dmgB{animation:dmgB .9s ease-out both}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin10{animation:spin 10s linear infinite}
+@keyframes cellIn{from{transform:scaleY(.2);opacity:.3}to{transform:none;opacity:1}}
+.cellIn{animation:cellIn .4s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade{animation:fadeIn .35s ease}
+@keyframes popIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.pop{animation:popIn .3s cubic-bezier(.2,.9,.3,1.2)}
+</style>
+</helmet>
+<div style="position:relative;width:1280px;height:820px;overflow:hidden;background:#050607;font-family:Geist,Inter,system-ui,sans-serif;color:#f2f4f7;font-size:14px">
+
+<sc-if value="{{ fx }}" hint-placeholder-val="{{ true }}"><div class="floor" aria-hidden="true"><div class="plane" style="{{ planeStyle }}"></div></div></sc-if>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ P.a }}"></stop><stop offset="1" stop-color="{{ P.b }}"></stop></linearGradient>
+<linearGradient id="accV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ P.a }}" stop-opacity=".28"></stop><stop offset="1" stop-color="{{ P.a }}" stop-opacity="0"></stop></linearGradient>
+</defs>
+</svg>
+
+<div class="lbl" style="position:absolute;left:28px;top:24px;color:#3d424b">SlimeUI 2.0 / Tech</div>
+
+<sc-if value="{{ showLoader }}" hint-placeholder-val="{{ false }}">
+<div class="{{ ldClass }}" style="position:absolute;z-index:12;left:490px;top:440px;width:300px;display:flex;flex-direction:column;align-items:center;gap:12px">
+<span style="font-size:20px;font-weight:600;letter-spacing:-.01em">Slime Hub</span>
+<div style="width:100%;display:flex;flex-direction:column;gap:8px">
+<div style="height:2px;border-radius:1px;background:#16181d;overflow:hidden"><div style="{{ ldBar }}"></div></div>
+<div class="lbl" style="display:flex;justify-content:space-between"><span>{{ ldMsg }}</span><span style="{{ ldPctStyle }}">{{ ldPct }}</span></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ flyOn }}" hint-placeholder-val="{{ false }}">
+<svg style="{{ flyStyle }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="url(#acc)"></path><circle cx="9.4" cy="10.6" r="1.35" fill="{{ P.ink }}"></circle><circle cx="14.6" cy="10.6" r="1.35" fill="{{ P.ink }}"></circle></svg>
+</sc-if>
+
+<sc-if value="{{ islandOn }}" hint-placeholder-val="{{ true }}">
+<button class="{{ islandClass }}" style="{{ islandStyle }}" onClick="{{ toggleHidden }}" aria-label="{{ islandAria }}">
+<sc-if value="{{ islandOpen }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display:flex;align-items:center;gap:14px;width:100%;padding:0 16px 0 12px;box-sizing:border-box">
+<div style="{{ islandIconStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ islandIconPath }}"></path></svg></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600;white-space:nowrap">{{ island.title }}</span><span class="mono" style="font-size:11px;color:#a1a7b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ island.sub }}</span></div>
+<div style="width:52px;height:3px;border-radius:2px;background:#1a1d22;overflow:hidden;flex:none"><div class="{{ drainClass }}" style="{{ drainStyle }}"></div></div>
+</div>
+</sc-if>
+<sc-if value="{{ islandLive }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display:flex;align-items:center;gap:10px;width:100%;padding:0 16px 0 14px;box-sizing:border-box;white-space:nowrap">
+<span style="{{ liveDotS }}"></span>
+<span style="font-size:13px;font-weight:600">Auto farm</span>
+<span class="mono" style="font-size:11px;color:#7a818d">{{ taskShort }}</span>
+<div style="flex:1;display:flex;gap:2px;justify-content:flex-end"><sc-for list="{{ taskMini }}" as="h" hint-placeholder-count="12"><span style="{{ h.style }}"></span></sc-for></div>
+<span style="{{ liveCount }}">{{ cycleText }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ islandIdle }}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="display:flex;align-items:center;gap:10px;padding:0 16px 0 10px;white-space:nowrap">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="url(#acc)"></path><circle cx="9.4" cy="10.6" r="1.35" fill="{{ P.ink }}"></circle><circle cx="14.6" cy="10.6" r="1.35" fill="{{ P.ink }}"></circle></svg>
+<span style="font-weight:600;font-size:14px">Slime Hub</span>
+<span class="lbl" style="color:#a1a7b3">{{ islandLabel }}</span>
+</div>
+</sc-if>
+</button>
+</sc-if>
+
+<div class="{{ winClass }}" style="{{ wrapStyle }}">
+<div style="{{ frameStyle }}">
+<div style="position:absolute;inset:1px;border-radius:17px;background:#07080b;overflow:hidden">
+<sc-if value="{{ contentOn }}" hint-placeholder-val="{{ true }}">
+<div style="{{ contentStyle }}">
+
+<div style="background:#090a0d;border-right:1px solid rgba(255,255,255,.06);padding:18px 14px 14px;display:flex;flex-direction:column;gap:18px;min-height:0">
+<div class="stg" style="display:flex;align-items:center;gap:11px;padding:0 4px">
+<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="url(#acc)"></path><circle cx="9.4" cy="10.6" r="1.35" fill="{{ P.ink }}"></circle><circle cx="14.6" cy="10.6" r="1.35" fill="{{ P.ink }}"></circle></svg>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600;letter-spacing:-.01em">Slime Hub</span><span class="mono" style="font-size:11px;color:#7a818d">Vox Seas · 2.0</span></div>
+</div>
+<button class="hov" onClick="{{ openPalette }}" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 8px 0 11px;border-radius:10px;background:#0d0f13;border:1px solid rgba(255,255,255,.07);color:#7a818d;font-size:13px">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<span style="flex:1">Search</span>
+<span class="mono" style="font-size:11px;padding:2px 6px;border-radius:5px;background:#16181d;color:#a1a7b3">Ctrl K</span>
+</button>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="lbl" style="color:#4f5560;padding-left:10px">Modules</span>
+<div class="stg" style="position:relative;display:flex;flex-direction:column;gap:4px">
+<div style="{{ navInd }}" aria-hidden="true"><span style="{{ navBar }}"></span></div>
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<button class="navb" style="{{ t.style }}" onClick="{{ t.pick }}" aria-current="{{ t.current }}">
+<span style="{{ t.iconStyle }}">
+<sc-if value="{{ t.isHome }}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg></sc-if>
+<sc-if value="{{ t.isFarm }}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"></path></svg></sc-if>
+<sc-if value="{{ t.isTeleport }}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></sc-if>
+<sc-if value="{{ t.isPlayer }}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></sc-if>
+<sc-if value="{{ t.isSettings }}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg></sc-if>
+</span>
+<span style="flex:1">{{ t.name }}</span>
+<span style="{{ t.idxStyle }}">{{ t.idx }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div class="lift" style="margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#0d0f13;border:1px solid rgba(255,255,255,.06)">
+<div style="position:relative;width:30px;height:40px;flex:none;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.14);border-radius:6px;padding:3px;display:flex;flex-direction:column-reverse;gap:2px">
+<sc-for list="{{ keyCells }}" as="k" hint-placeholder-count="6"><span class="{{ k.cls }}" style="{{ k.style }}"></span></sc-for>
+<span style="position:absolute;left:8px;top:-4px;width:10px;height:3px;border-radius:1px 1px 0 0;background:rgba(255,255,255,.14)"></span>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:14px;font-weight:600">Premium key</span><span class="mono" style="{{ keyDaysStyle }}">23 days left</span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;min-height:0;position:relative">
+<div style="display:flex;align-items:flex-end;gap:12px;padding:18px 20px 14px 24px">
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0">
+<span class="lbl" style="color:#4f5560">Vox Seas / {{ tabName }}</span>
+<span style="font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1;white-space:nowrap">{{ title }}</span>
+</div>
+<div style="{{ statusStyle }}"><span style="{{ statusDot }}"></span>{{ statusText }}</div>
+<button class="hov" onClick="{{ toggleHidden }}" aria-label="Hide window, RightShift" style="height:32px;padding:0 10px 0 9px;border-radius:9px;display:flex;align-items:center;gap:8px;color:#a1a7b3;border:1px solid rgba(255,255,255,.09)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg><span class="mono" style="font-size:11px;letter-spacing:.06em">Hide</span></button>
+</div>
+
+<div style="flex:1;min-height:0;overflow:auto;padding:2px 20px 20px 24px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div class="stg" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<sc-for list="{{ statusTiles }}" as="s" hint-placeholder-count="4">
+<div class="lift" style="background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">{{ s.label }}</span><span style="{{ s.dot }}"></span></div>
+<div style="display:flex;align-items:baseline;gap:4px;white-space:nowrap"><span class="mono" style="font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1">{{ s.value }}</span><span class="mono" style="font-size:11px;color:#7a818d">{{ s.unit }}</span></div>
+<div style="height:3px;border-radius:2px;background:#16181d;overflow:hidden"><div style="{{ s.bar }}"></div></div>
+</div>
+</sc-for>
+
+<div style="grid-column:span 2;background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px 18px 12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Session</span><span class="mono" style="font-size:11px;color:#4f5560">14 / 20 players</span></div>
+<span class="mono" style="font-size:34px;font-weight:500;letter-spacing:-.02em;line-height:1">{{ timeText }}</span>
+<div style="position:relative;height:60px">
+<svg width="100%" height="60" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" style="display:block;overflow:visible"><path d="{{ chartArea }}" fill="url(#accV)"></path><path class="drawL" d="{{ chartLine }}" fill="none" stroke="url(#acc)" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></svg>
+<span style="{{ chartDot }}"></span>
+</div>
+</div>
+<div style="background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+<span class="lbl">Tasks done</span>
+<span class="sr">{{ mobsText }}</span>
+<div aria-hidden="true" class="mono" style="margin-top:auto;display:flex;height:1em;line-height:1em;overflow:hidden;font-size:30px;font-weight:500">
+<sc-for list="{{ mobsRoll }}" as="d" hint-placeholder-count="3">
+<sc-if value="{{ d.isDigit }}" hint-placeholder-val="{{ true }}"><span style="display:block;height:1em;overflow:hidden"><span style="{{ d.stackStyle }}">{{ d.stack }}</span></span></sc-if>
+<sc-if value="{{ d.isChar }}" hint-placeholder-val="{{ false }}"><span style="display:block">{{ d.char }}</span></sc-if>
+</sc-for>
+</div>
+<span style="{{ deltaStyle }}">{{ mobRate }}</span>
+</div>
+<div style="background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+<span class="lbl">Money</span>
+<span class="sr">{{ moneyText }}</span>
+<div aria-hidden="true" class="mono" style="margin-top:auto;display:flex;height:1em;line-height:1em;overflow:hidden;font-size:30px;font-weight:500">
+<sc-for list="{{ moneyRoll }}" as="d" hint-placeholder-count="5">
+<sc-if value="{{ d.isDigit }}" hint-placeholder-val="{{ true }}"><span style="display:block;height:1em;overflow:hidden"><span style="{{ d.stackStyle }}">{{ d.stack }}</span></span></sc-if>
+<sc-if value="{{ d.isChar }}" hint-placeholder-val="{{ false }}"><span style="display:block">{{ d.char }}</span></sc-if>
+</sc-for>
+</div>
+<span style="{{ deltaStyle }}">{{ moneyRate }}</span>
+</div>
+
+<div style="grid-column:span 2;background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:18px">
+<svg width="80" height="80" viewBox="0 0 88 88" role="img" aria-label="{{ questAria }}" style="flex:none">
+<sc-for list="{{ ticks }}" as="k" hint-placeholder-count="40"><line x1="{{ k.x1 }}" y1="{{ k.y1 }}" x2="{{ k.x2 }}" y2="{{ k.y2 }}" stroke="{{ k.c }}" stroke-width="2" stroke-linecap="round" style="transition:stroke .3s"></line></sc-for>
+<text x="44" y="49" text-anchor="middle" fill="#f2f4f7" font-family="Geist Mono, monospace" font-size="15" font-weight="500">{{ questText }}</text>
+</svg>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0">
+<span class="lbl">Session goal</span>
+<span style="font-size:15px;font-weight:600">Finish 10 tasks</span>
+<span class="mono" style="font-size:11.5px;color:#7a818d">Each game decides what a task is</span>
+</div>
+</div>
+
+<div style="grid-column:span 2;background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:10px;min-width:0">
+<span class="lbl">Activity</span>
+<div style="height:84px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);mask-image:linear-gradient(180deg,transparent,#000 45%)">
+<sc-for list="{{ logs }}" as="l" hint-placeholder-count="4"><div class="logIn mono" style="display:flex;align-items:center;gap:10px;font-size:11.5px;white-space:nowrap;min-width:0"><span style="color:#4f5560;flex:none">{{ l.t }}</span><span style="color:#c7ccd4;overflow:hidden;text-overflow:ellipsis">{{ l.text }}</span></div></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isFarm }}" hint-placeholder-val="{{ false }}">
+<div class="stg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start">
+<div style="grid-column:span 2;background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:16px">
+<div style="position:relative;width:52px;height:52px;flex:none">
+<svg class="{{ ringSpin }}" width="52" height="52" viewBox="0 0 52 52" style="position:absolute;inset:0" aria-hidden="true"><circle cx="26" cy="26" r="24.5" fill="none" stroke="{{ P.line }}" stroke-width="1.5" stroke-dasharray="12 9"></circle></svg>
+<div style="{{ stepBadge }}">{{ stepNum }}</div>
+<sc-if value="{{ doneOn }}" hint-placeholder-val="{{ false }}"><span class="{{ doneClass }} mono" style="{{ doneStyle }}">+1</span></sc-if>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:9px;min-width:0">
+<div style="display:flex;align-items:baseline;gap:10px"><span class="lbl">Now running</span><span style="font-size:15px;font-weight:600;white-space:nowrap">{{ taskText }}</span><span class="mono" style="margin-left:auto;font-size:12px;color:#a1a7b3">{{ taskTime }}</span></div>
+<div style="display:flex;gap:3px"><sc-for list="{{ taskSeg }}" as="h" hint-placeholder-count="24"><span style="{{ h.style }}"></span></sc-for></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ taskSteps }}" as="ts" hint-placeholder-count="4"><span style="{{ ts.style }}">{{ ts.name }}</span></sc-for></div>
+</div>
+<button class="hov" onClick="{{ pauseTask }}" style="{{ targetPill }}">{{ targetText }}</button>
+</div>
+<div style="background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px">
+<sc-for list="{{ combat }}" as="item" hint-placeholder-count="3">
+<div style="{{ item.rowStyle }}">
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:14px;font-weight:500">{{ item.label }}</span><span style="{{ item.stateStyle }}">{{ item.stateText }}</span></div>
+<button onClick="{{ item.onClick }}" aria-pressed="{{ item.pressed }}" aria-label="{{ item.label }}" style="{{ item.trackStyle }}"><span style="{{ item.knobStyle }}"></span></button>
+</div>
+</sc-for>
+<div style="padding:13px 16px 15px;border-top:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;font-weight:500">Target priority</span>
+<div style="position:relative;display:flex;padding:3px;border-radius:10px;background:#07080b;border:1px solid rgba(255,255,255,.06)">
+<div style="{{ segIndicator }}"></div>
+<sc-for list="{{ segs }}" as="sg" hint-placeholder-count="3"><button onClick="{{ sg.pick }}" aria-pressed="{{ sg.active }}" style="{{ sg.style }}">{{ sg.name }}</button></sc-for>
+</div>
+</div>
+</div>
+<div style="background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px">
+<sc-for list="{{ farmSliders }}" as="item" hint-placeholder-count="1">
+<div style="{{ item.boxStyle }}">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">{{ item.label }}</span><span style="font-size:12px;color:#7a818d">{{ item.sub }}</span></div><span style="{{ item.valStyle }}">{{ item.display }}</span></div>
+<div style="position:relative;height:4px;border-radius:2px;background:#1a1d22"><div style="{{ item.fillStyle }}"></div><div style="{{ item.thumbStyle }}"></div><input class="range" type="range" aria-label="{{ item.label }}" min="{{ item.min }}" max="{{ item.max }}" value="{{ item.value }}" onChange="{{ item.onChange }}"></div>
+</div>
+</sc-for>
+<sc-for list="{{ loot }}" as="item" hint-placeholder-count="1">
+<div style="{{ item.rowStyle }}">
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:14px;font-weight:500">{{ item.label }}</span><span style="{{ item.stateStyle }}">{{ item.stateText }}</span></div>
+<button onClick="{{ item.onClick }}" aria-pressed="{{ item.pressed }}" aria-label="{{ item.label }}" style="{{ item.trackStyle }}"><span style="{{ item.knobStyle }}"></span></button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTeleport }}" hint-placeholder-val="{{ false }}">
+<div class="stg" style="display:flex;flex-direction:column;gap:12px">
+<div style="position:relative;height:176px;background:#0a0c0f;border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden">
+<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px"></div>
+<svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0" aria-hidden="true"><path d="{{ mapPath }}" fill="none" stroke="{{ P.line }}" stroke-width="1.2" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"></path></svg>
+<sc-for list="{{ mapDots }}" as="m" hint-placeholder-count="6"><div style="{{ m.style }}"><span style="{{ m.dot }}"></span><span class="mono" style="font-size:11px;color:#a1a7b3;white-space:nowrap">{{ m.name }}</span></div></sc-for>
+<div style="{{ marker }}"><span style="{{ markerDot }}"></span></div>
+<span class="lbl" style="position:absolute;left:14px;top:12px">Sea chart</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<sc-for list="{{ islands }}" as="isl" hint-placeholder-count="6">
+<div class="lift" style="background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:10px">
+<div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:14px;font-weight:600;white-space:nowrap">{{ isl.name }}</span><span class="mono" style="font-size:11px;color:#7a818d">{{ isl.lv }}</span></div>
+<button class="hov" onClick="{{ isl.go }}" aria-label="{{ isl.aria }}" style="{{ isl.btn }}">{{ isl.btnText }}</button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPlayer }}" hint-placeholder-val="{{ false }}">
+<div class="stg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start">
+<div style="background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px">
+<sc-for list="{{ playerSliders }}" as="item" hint-placeholder-count="2">
+<div style="{{ item.boxStyle }}">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">{{ item.label }}</span><span style="font-size:12px;color:#7a818d">{{ item.sub }}</span></div><span style="{{ item.valStyle }}">{{ item.display }}</span></div>
+<div style="position:relative;height:4px;border-radius:2px;background:#1a1d22"><div style="{{ item.fillStyle }}"></div><div style="{{ item.thumbStyle }}"></div><input class="range" type="range" aria-label="{{ item.label }}" min="{{ item.min }}" max="{{ item.max }}" value="{{ item.value }}" onChange="{{ item.onChange }}"></div>
+</div>
+</sc-for>
+</div>
+<div style="background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px">
+<sc-for list="{{ playerToggles }}" as="item" hint-placeholder-count="2">
+<div style="{{ item.rowStyle }}">
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:14px;font-weight:500">{{ item.label }}</span><span style="{{ item.stateStyle }}">{{ item.stateText }}</span></div>
+<button onClick="{{ item.onClick }}" aria-pressed="{{ item.pressed }}" aria-label="{{ item.label }}" style="{{ item.trackStyle }}"><span style="{{ item.knobStyle }}"></span></button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+<div class="stg" style="display:flex;flex-direction:column;gap:12px">
+<div style="background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:15px 16px;display:flex;flex-direction:column;gap:13px">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Accent</span><span style="font-size:12px;color:#7a818d">Tints bars, toggles and the island</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="4"><button onClick="{{ sw.pick }}" aria-pressed="{{ sw.active }}" style="{{ sw.box }}"><span style="{{ sw.chip }}"></span><span style="font-size:13px;font-weight:500">{{ sw.name }}</span></button></sc-for>
+</div>
+</div>
+<div style="background:#0c0e12;border:1px solid rgba(255,255,255,.06);border-radius:14px">
+<sc-for list="{{ settingsRows }}" as="item" hint-placeholder-count="2">
+<div style="{{ item.rowStyle }}">
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:14px;font-weight:500">{{ item.label }}</span><span style="font-size:12px;color:#7a818d">{{ item.desc }}</span></div>
+<button onClick="{{ item.onClick }}" aria-pressed="{{ item.pressed }}" aria-label="{{ item.label }}" style="{{ item.trackStyle }}"><span style="{{ item.knobStyle }}"></span></button>
+</div>
+</sc-for>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;border-top:1px solid rgba(255,255,255,.05)">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Intro</span><span style="font-size:12px;color:#7a818d">Logo loads, then the window builds itself from tiles</span></div>
+<button class="hov" onClick="{{ replay }}" style="height:32px;padding:0 14px;border-radius:9px;border:1px solid rgba(255,255,255,.1);font-size:13px;font-weight:500">Replay</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ palette }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="position:absolute;inset:0;z-index:6;background:rgba(5,6,7,.78)">
+<button onClick="{{ closePalette }}" aria-label="Close search" style="position:absolute;inset:0;cursor:default"></button>
+<div class="pop" style="position:absolute;left:50%;top:34px;margin-left:-240px;width:480px;background:#0c0e12;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden">
+<div style="display:flex;align-items:center;gap:12px;padding:0 16px;height:52px;border-bottom:1px solid rgba(255,255,255,.06)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a818d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input value="{{ query }}" onChange="{{ onQuery }}" onKeyDown="{{ onKey }}" autoFocus="{{ true }}" placeholder="Search features, tabs, islands" aria-label="Search commands" style="flex:1;height:100%;background:none;border:0;outline:none;font-size:15px;color:#f2f4f7">
+<span class="mono" style="font-size:11px;padding:2px 6px;border-radius:5px;background:#16181d;color:#a1a7b3">Esc</span>
+</div>
+<div style="padding:6px;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="5"><button onClick="{{ r.run }}" style="{{ r.style }}"><span style="flex:1;font-size:14px">{{ r.title }}</span><span class="lbl" style="color:#4f5560">{{ r.group }}</span><span style="{{ r.rightStyle }}">{{ r.right }}</span></button></sc-for>
+<sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 12px;font-size:13px;color:#7a818d">Nothing matches that. Try farm or chest.</div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+<sc-if value="{{ tilesOn }}" hint-placeholder-val="{{ false }}">
+<div style="{{ tileLayer }}" aria-hidden="true"><sc-for list="{{ tiles }}" as="tl" hint-placeholder-count="96"><span class="tile" style="{{ tl.style }}"></span></sc-for></div>
+</sc-if>
+<div class="{{ flashClass }}" style="{{ flashStyle }}" aria-hidden="true"></div>
+<div style="{{ moveBar }}" aria-hidden="true"></div>
+</div>
+
+<div style="position:absolute;left:28px;bottom:20px">
+<button class="hov" onClick="{{ replay }}" style="display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.08);font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a1a7b3"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>Replay intro</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"enum","options":["Matrix","Ember","Neon","Ice"],"default":"Matrix"},"$preview":{"width":1280,"height":820}}'>
+var PAL = {
+  Matrix: { name: 'Matrix', a: '#3ddc97', b: '#22d3ee', ink: '#03140e', soft: 'rgba(61,220,151,.10)', line: 'rgba(61,220,151,.32)', text: '#74f0bd', grid: 'rgba(61,220,151,.09)', flash: 'rgba(61,220,151,.55)', flash2: 'rgba(61,220,151,.14)' },
+  Ember: { name: 'Ember', a: '#ff8a3d', b: '#ffcf5a', ink: '#1c0c02', soft: 'rgba(255,138,61,.10)', line: 'rgba(255,138,61,.34)', text: '#ffb27f', grid: 'rgba(255,138,61,.09)', flash: 'rgba(255,138,61,.55)', flash2: 'rgba(255,138,61,.14)' },
+  Neon: { name: 'Neon', a: '#ff5fb0', b: '#a77bff', ink: '#1d0613', soft: 'rgba(255,95,176,.10)', line: 'rgba(255,95,176,.34)', text: '#ff9fd0', grid: 'rgba(255,95,176,.09)', flash: 'rgba(255,95,176,.55)', flash2: 'rgba(255,95,176,.14)' },
+  Ice: { name: 'Ice', a: '#6cc6ff', b: '#a5f3fc', ink: '#03121f', soft: 'rgba(108,198,255,.10)', line: 'rgba(108,198,255,.34)', text: '#a9d8ff', grid: 'rgba(108,198,255,.09)', flash: 'rgba(108,198,255,.55)', flash2: 'rgba(108,198,255,.14)' }
+};
+var FEAT = { autoFarm: ['Auto farm', 'Attack the nearest quest mob'], autoQuest: ['Auto quest', 'Take and turn in quests'], standAbove: ['Stand above', 'Hover over the target'], autoChest: ['Auto chest', 'Collect chests on this island'], infJump: ['Infinite jump', 'Jump again in mid-air'], antiAfk: ['Anti AFK', 'Stay connected while idle'] };
+var ORDER = ['autoFarm', 'autoQuest', 'standAbove', 'autoChest', 'infJump', 'antiAfk'];
+var TABS = [['home', 'Home', 'Overview'], ['farm', 'Auto farm', 'Combat'], ['teleport', 'Teleport', 'Islands'], ['player', 'Player', 'Movement'], ['settings', 'Settings', 'Interface']];
+var ISLANDS = [['Starter Island', 'Level 1 and up', 12, 72], ['Pirate Cove', 'Level 15 and up', 28, 42], ['Desert Ruins', 'Level 40 and up', 47, 66], ['Frost Peak', 'Level 75 and up', 63, 26], ['Sky Temple', 'Level 120 and up', 79, 52], ['Volcano Rim', 'Level 180 and up', 90, 80]];
+var MOBS = [['Bandit', 'LV 12', 'BN'], ['Bandit Scout', 'LV 13', 'BS'], ['Bandit', 'LV 12', 'BN'], ['Bandit Brute', 'LV 15', 'BB']];
+var SPARK = [28, 40, 34, 48, 44, 56, 50, 62, 58, 70, 64, 76, 72, 84, 80, 92];
+var SEGS = ['Nearest', 'Strongest', 'Quest'];
+var STEPS = [['Find', 'Finding a target'], ['Move', 'Moving there'], ['Work', 'Working on it'], ['Collect', 'Collecting rewards']];
+var SPRING = 'cubic-bezier(.34,1.56,.64,1)', SNAP = 'cubic-bezier(.7,0,.2,1)';
+var STACK = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9';
+var GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>#_';
+var MSGS = ['Resolving game', 'Checking key', 'Loading modules', 'Ready'];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.scr = {}; this.tm = [];
+    this.state = {
+      tab: 'home', title: 'Home', indTop: 0, indH: 38, accent: null,
+      on: { autoFarm: true, autoQuest: true, standAbove: true, autoChest: false, infJump: false, antiAfk: true },
+      speed: 180, walk: 16, jump: 50, target: 'Quest', cur: 1,
+      secs: 5047, mobs: 317, money: 2412000, hp: 100, mobI: 0, hist: SPARK.slice(), dmg: 0, dmgN: 0, fps: 60, ping: 48, step: 0, prog: 0, cycles: 37, cycleN: 0, taskSecs: 72, paused: false,
+      log: [{ t: '01:23:44', text: 'Bandit defeated  +3,750' }, { t: '01:23:47', text: 'Bandit Scout defeated  +3,750' }, { t: '01:23:52', text: 'Quest accepted' }, { t: '01:23:55', text: 'Bandit defeated  +3,750' }],
+      island: null, nid: 0, hidden: false, hideN: 0, notify: true, fx: true,
+      stage: 0, introN: 0, ldP: 0, nums: false,
+      palette: false, query: '', sel: 0
+    };
+  }
+  componentDidMount() { this.iv = setInterval(() => this.tick(), 1000); this.intro(); }
+  componentWillUnmount() { clearInterval(this.iv); clearInterval(this.lp); clearTimeout(this.it); clearTimeout(this.indT); this.tm.forEach(clearTimeout); Object.keys(this.scr).forEach((k) => clearInterval(this.scr[k])); }
+  scramble(key, text, frames, ms) {
+    clearInterval(this.scr[key]); var f = 0;
+    this.scr[key] = setInterval(() => { f++; var done = Math.floor(f / frames * text.length); var out = text.split('').map((c, i) => (c === ' ' || i < done) ? c : GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length))).join(''); var o = {}; o[key] = f >= frames ? text : out; this.setState(o); if (f >= frames) clearInterval(this.scr[key]); }, ms);
+  }
+  intro() {
+    this.tm.forEach(clearTimeout); this.tm = []; clearInterval(this.lp);
+    this.setState({ stage: 0, introN: this.state.introN + 1, ldP: 0, nums: false, hidden: false, hideN: 0, palette: false, island: null });
+    this.lp = setInterval(() => { var p = Math.min(100, this.state.ldP + 2 + Math.floor(Math.random() * 3)); this.setState({ ldP: p }); if (p >= 100) clearInterval(this.lp); }, 22);
+    var at = (ms, fn) => this.tm.push(setTimeout(fn, ms));
+    at(1150, () => this.setState({ stage: 1 }));
+    at(2080, () => { this.setState({ stage: 2, nums: true }); var t = TABS.find((x) => x[0] === this.state.tab) || TABS[0]; this.scramble('title', t[1], 14, 30); });
+    at(2800, () => this.setState({ stage: 3 }));
+    at(3400, () => this.setState({ stage: 4 }));
+  }
+  tick() {
+    var s = this.state, n = { secs: s.secs + 1, fps: 57 + Math.floor(Math.random() * 4), ping: 42 + Math.floor(Math.random() * 14) };
+    if (s.on.autoFarm && !s.paused && s.stage >= 2) {
+      var pr = s.prog + 22 + Math.floor(Math.random() * 18); n.taskSecs = s.taskSecs + 1;
+      if (pr >= 100) { n.prog = 0; n.step = (s.step + 1) % 4; if (n.step === 0) { n.cycles = s.cycles + 1; n.cycleN = s.cycleN + 1; n.mobs = s.mobs + 1; n.money = s.money + 3750; n.log = s.log.concat([{ t: this.fmtTime(s.secs), text: 'Task done · run ' + (s.cycles + 1) }]); if (n.log.length > 400) n.log = n.log.slice(-40); } } else n.prog = pr;
+    }
+    if (s.secs % 3 === 0) { var h = s.hist.slice(1); h.push(s.on.autoFarm ? 55 + Math.floor(Math.random() * 42) : 8 + Math.floor(Math.random() * 14)); n.hist = h; }
+    this.setState(n);
+  }
+  pal() { return PAL[this.state.accent || this.props.accent || 'Matrix'] || PAL.Matrix; }
+  addLog(text, extra) { var l = this.state.log.concat([{ t: this.fmtTime(this.state.secs), text: text }]); if (l.length > 400) l = l.slice(-40); this.setState(Object.assign({ log: l }, extra || {})); }
+  notify(title, sub, ok, force) { if (!this.state.notify && !force) return; clearTimeout(this.it); this.setState({ island: { title: title, sub: sub, ok: ok }, nid: this.state.nid + 1 }); this.it = setTimeout(() => this.setState({ island: null }), 2600); }
+  toggle(k) { var on = Object.assign({}, this.state.on); on[k] = !on[k]; this.addLog(FEAT[k][0] + (on[k] ? ' enabled' : ' disabled'), { on: on }); this.notify(FEAT[k][0] + (on[k] ? ' on' : ' off'), on[k] ? FEAT[k][1] : 'Stopped', on[k]); }
+  teleport(i) { this.addLog('Teleport to ' + ISLANDS[i][0], { cur: i }); this.notify('Teleporting', ISLANDS[i][0] + ' · ' + this.state.speed + ' studs/s', true); }
+  setAccent(n) { this.setState({ accent: n }); this.notify('Accent: ' + n, 'Applied to every control', true); }
+  setTab(key) {
+    var from = TABS.findIndex((t) => t[0] === this.state.tab), to = TABS.findIndex((t) => t[0] === key);
+    if (from === to || to < 0) return;
+    var y1 = from * 42, y2 = to * 42;
+    clearTimeout(this.indT);
+    this.setState({ tab: key, indTop: Math.min(y1, y2), indH: Math.abs(y1 - y2) + 38 });
+    this.indT = setTimeout(() => this.setState({ indTop: y2, indH: 38 }), 150);
+    this.scramble('title', TABS[to][1], 12, 28);
+  }
+  cmds() {
+    var s = this.state, out = [];
+    ORDER.forEach((k) => out.push({ title: FEAT[k][0], group: 'Toggle', right: s.on[k] ? 'On' : 'Off', hot: !!s.on[k], run: () => this.toggle(k) }));
+    TABS.forEach((t) => out.push({ title: 'Open ' + t[1], group: 'Tab', right: '', hot: false, run: () => this.setTab(t[0]) }));
+    ISLANDS.forEach((x, i) => out.push({ title: 'Teleport to ' + x[0], group: 'Teleport', right: 'Go', hot: false, run: () => this.teleport(i) }));
+    out.push({ title: 'Replay intro', group: 'Look', right: '', hot: false, run: () => this.intro() });
+    var q = s.query.trim().toLowerCase();
+    return (q ? out.filter((c) => c.title.toLowerCase().indexOf(q) >= 0) : out.slice(0, 6)).slice(0, 7);
+  }
+  runCmd(c) { this.setState({ palette: false, query: '', sel: 0 }); c.run(); }
+  fmtTime(t) { var h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, x = t % 60, p = (v) => (v < 10 ? '0' : '') + v; return p(h) + ':' + p(m) + ':' + p(x); }
+  roll(str, zero) { return str.split('').map((c) => { var d = '0123456789'.indexOf(c); if (d >= 0 && zero) d = 0; return d >= 0 ? { isDigit: true, isChar: false, char: '', stack: STACK, stackStyle: 'display:block;white-space:pre;line-height:1em;transform:translateY(-' + d + 'em);transition:transform .9s ' + SPRING } : { isDigit: false, isChar: true, char: c, stack: '', stackStyle: '' }; }); }
+  renderVals() {
+    var s = this.state, P = this.pal(), st = s.stage;
+    var grad = 'linear-gradient(135deg,' + P.a + ',' + P.b + ')';
+    var idx = Math.max(0, TABS.findIndex((t) => t[0] === s.tab));
+    var par = (n, a, b) => (n % 2 ? b : a);
+    var mono = "font-family:'Geist Mono',monospace;";
+    var mkT = (key, label, desc, on, fn, i) => ({ label: label, desc: desc, pressed: on, onClick: fn,
+      stateText: on ? 'Running' : 'Off', stateStyle: mono + 'font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:' + (on ? P.text : '#4f5560') + ';transition:color .3s',
+      rowStyle: 'display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;' + (i ? 'border-top:1px solid rgba(255,255,255,.05);' : ''),
+      trackStyle: 'position:relative;flex:none;width:40px;height:22px;border-radius:7px;box-sizing:border-box;border:1px solid ' + (on ? 'transparent' : 'rgba(255,255,255,.08)') + ';background:' + (on ? grad : '#13151a') + ';transition:background .3s,border-color .3s',
+      knobStyle: 'position:absolute;top:2px;left:' + (on ? 20 : 2) + 'px;width:16px;height:16px;border-radius:5px;background:' + (on ? P.ink : '#8b919c') + ';transition:left .42s ' + SPRING + ',background .3s' });
+    var rows = (keys) => keys.map((k, i) => mkT(k, FEAT[k][0], FEAT[k][1], !!s.on[k], () => this.toggle(k), i));
+    var mkS = (key, label, sub, min, max, i) => { var v = s[key], pct = Math.round((v - min) / (max - min) * 100); return { label: label, sub: sub, min: min, max: max, value: v, display: v,
+      valStyle: mono + 'font-size:13px;padding:3px 8px;border-radius:6px;background:' + P.soft + ';color:' + P.text,
+      boxStyle: 'padding:15px 16px;display:flex;flex-direction:column;gap:14px;' + (i ? 'border-top:1px solid rgba(255,255,255,.05);' : ''),
+      fillStyle: 'position:absolute;left:0;top:0;bottom:0;width:' + pct + '%;border-radius:2px;background:' + grad,
+      thumbStyle: 'position:absolute;top:-6px;left:calc(' + pct + '% - 3px);width:6px;height:16px;border-radius:3px;background:#f2f4f7;pointer-events:none',
+      onChange: (e) => { var o = {}; o[key] = +e.target.value; this.setState(o); } }; };
+    var farming = !!s.on.autoFarm, count = ORDER.filter((k) => s.on[k]).length, mob = MOBS[s.mobI], q = s.mobs % 10, hp = Math.max(0, s.hp);
+    var seg = (n, w, h) => { var out = []; for (var i = 0; i < n; i++) { var lit = i < Math.ceil(hp / 100 * n); out.push({ style: 'flex:' + (w ? 'none;width:' + w + 'px' : '1') + ';height:' + h + 'px;border-radius:2px;background:' + (lit ? P.a : '#1a1d22') + ';transition:background .25s' }); } return out; };
+    var ticks = []; for (var i = 0; i < 40; i++) { var a = i / 40 * Math.PI * 2 - Math.PI / 2, cs = Math.cos(a), sn = Math.sin(a); ticks.push({ x1: (44 + cs * 31).toFixed(2), y1: (44 + sn * 31).toFixed(2), x2: (44 + cs * 39).toFixed(2), y2: (44 + sn * 39).toFixed(2), c: i < q * 4 ? P.a : '#1e2127' }); }
+    var pts = s.hist.map((v, i) => [i * 20, 58 - v * 0.52]);
+    var line = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1].toFixed(1)).join(' ');
+    var lastY = pts[pts.length - 1][1];
+    var isl = s.island, live = !isl && !s.hidden && farming;
+    var iw = isl ? 392 : (s.hidden ? 280 : (live ? 350 : 250)), ih = isl ? 64 : 42;
+    var cmds = s.palette ? this.cmds() : [], sel = Math.min(s.sel, Math.max(0, cmds.length - 1));
+    var segIdx = Math.max(0, SEGS.indexOf(s.target));
+    var moneyText = (s.money / 1e6).toFixed(2) + 'M', mobsText = s.mobs.toLocaleString('en-US');
+    var dot = (c) => 'width:6px;height:6px;border-radius:50%;background:' + c;
+    var barS = (pct) => 'height:100%;width:' + pct + '%;border-radius:2px;background:' + grad + ';transition:width .5s ' + SPRING;
+    var cur = ISLANDS[s.cur];
+    var segP = (n, w, h) => { var out = [], litN = farming ? Math.ceil(s.prog / 100 * n) : 0; for (var i = 0; i < n; i++) out.push({ style: 'flex:' + (w ? 'none;width:' + w + 'px' : '1') + ';height:' + h + 'px;border-radius:2px;background:' + (i < litN ? P.a : '#1a1d22') + ';transition:background .25s' }); return out; };
+    var tiles = [];
+    if (st === 1) { for (var r = 0; r < 8; r++) for (var c = 0; c < 12; c++) tiles.push({ style: 'left:' + (c * 80) + 'px;top:' + (r * 77.5) + 'px;width:80px;height:77.5px;animation-delay:' + ((c + r) * 32) + 'ms' }); }
+    var ldi = Math.min(3, Math.floor(s.ldP / 26));
+    var flyAt = st === 0 ? [604, 356, 72] : [178, 123, 34];
+
+    return {
+      P: P, fx: s.fx,
+      planeStyle: 'background-image:linear-gradient(' + P.grid + ' 1px,transparent 1px),linear-gradient(90deg,' + P.grid + ' 1px,transparent 1px)',
+      showLoader: st === 0 || st === 1, ldClass: st === 0 ? 'ldIn' : 'ldOut',
+      ldBar: 'height:100%;width:' + s.ldP + '%;background:' + grad + ';transition:width .1s linear',
+      ldMsg: MSGS[ldi], ldPct: s.ldP + '%', ldPctStyle: 'color:' + (s.ldP >= 100 ? P.text : '#7a818d'),
+      flyOn: st <= 1,
+      flyStyle: 'position:absolute;z-index:13;left:' + flyAt[0] + 'px;top:' + flyAt[1] + 'px;width:' + flyAt[2] + 'px;height:' + flyAt[2] + 'px;transition:left .75s ' + SNAP + ',top .75s ' + SNAP + ',width .75s ' + SNAP + ',height .75s ' + SNAP,
+      tilesOn: st === 1 || st === 2,
+      tileLayer: 'position:absolute;inset:0;border-radius:18px;overflow:hidden;pointer-events:none;--fl:' + P.flash + ';--fl2:' + P.flash2 + ';transition:opacity .45s ease;opacity:' + (st === 1 ? 1 : 0),
+      tiles: tiles,
+
+      winClass: st === 4 && s.hideN ? (s.hidden ? 'crtOff' : 'crtOn') : '',
+      wrapStyle: 'position:absolute;left:160px;top:104px;width:960px;height:620px;transform-origin:50% 50%;' + (st < 1 ? 'opacity:0;pointer-events:none;' : '') + (st === 4 && s.hidden ? 'pointer-events:none;' : '') + (st === 4 ? 'will-change:transform,opacity;' : ''),
+      flashClass: st === 4 && s.hideN ? (s.hidden ? 'flOff' : 'flOn') : '',
+      flashStyle: 'position:absolute;inset:0;border-radius:18px;pointer-events:none;opacity:0;background:linear-gradient(90deg,' + P.b + ',' + P.a + ',' + P.b + ')',
+      frameStyle: 'position:absolute;inset:0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 34%,rgba(255,255,255,.07));transition:opacity .35s ease;opacity:' + (st >= 2 ? 1 : 0),
+      contentOn: st >= 2,
+      contentStyle: 'position:absolute;inset:0;display:grid;grid-template-columns:232px minmax(0,1fr);--d:' + (st <= 2 ? '.15s' : '0s'),
+      moveBar: 'position:absolute;left:50%;bottom:-18px;margin-left:-60px;width:120px;height:4px;border-radius:2px;background:#22252b;transition:opacity .3s;opacity:' + (st >= 3 && !s.hidden ? 1 : 0),
+      replay: () => this.intro(),
+
+      tabs: TABS.map((t, i) => ({ name: t[1], idx: '0' + (i + 1), current: i === idx ? 'page' : 'false', isHome: t[0] === 'home', isFarm: t[0] === 'farm', isTeleport: t[0] === 'teleport', isPlayer: t[0] === 'player', isSettings: t[0] === 'settings', pick: () => this.setTab(t[0]),
+        style: 'position:relative;z-index:1;display:flex;align-items:center;gap:11px;height:38px;width:100%;padding:0 10px;border-radius:10px;font-size:13.5px;font-weight:500;color:' + (i === idx ? '#f2f4f7' : '#8b919c') + ';transition:color .25s',
+        iconStyle: 'display:flex;color:' + (i === idx ? P.text : 'inherit') + ';transition:color .25s', idxStyle: mono + 'font-size:11px;color:' + (i === idx ? P.text : '#3d424b') })),
+      navInd: 'position:absolute;left:0;right:0;top:' + s.indTop + 'px;height:' + s.indH + 'px;border-radius:10px;box-sizing:border-box;background:' + P.soft + ';border:1px solid ' + P.line + ';transition:top .32s ' + SNAP + ',height .32s ' + SNAP,
+      navBar: 'position:absolute;left:-15px;top:50%;margin-top:-8px;width:3px;height:16px;border-radius:0 3px 3px 0;background:' + grad,
+      keyCells: Array.from({ length: 6 }, (_, i) => ({ cls: i < 5 ? 'cellIn' : '', style: 'flex:1;border-radius:2px;transform-origin:50% 100%;animation-delay:' + (i * 80) + 'ms;background:' + (i < 5 ? (i > 3 ? P.b : P.a) : 'transparent') })),
+      keyDaysStyle: 'font-size:11.5px;color:' + P.text,
+
+      tabName: TABS[idx][2], title: s.title,
+      isHome: s.tab === 'home', isFarm: s.tab === 'farm', isTeleport: s.tab === 'teleport', isPlayer: s.tab === 'player', isSettings: s.tab === 'settings',
+      statusStyle: mono + 'display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;' + (count ? 'background:' + P.soft + ';border:1px solid ' + P.line + ';color:' + P.text : 'background:#0d0f13;border:1px solid rgba(255,255,255,.08);color:#a1a7b3'),
+      statusDot: dot(count ? P.a : '#4f5560'), statusText: count ? count + ' running' : 'Idle',
+
+      statusTiles: [
+        { label: 'FPS', value: String(s.fps), unit: '', dot: dot(s.fps >= 55 ? P.a : '#ffd27a'), bar: barS(Math.round(s.fps / 60 * 100)) },
+        { label: 'Ping', value: String(s.ping), unit: 'ms', dot: dot(s.ping < 80 ? P.a : '#ffd27a'), bar: barS(Math.max(10, 100 - s.ping)) },
+        { label: 'Key', value: '23', unit: 'days', dot: dot('#ffd27a'), bar: barS(77) },
+        { label: 'Executor', value: 'Ready', unit: '', dot: dot(P.a), bar: barS(100) }
+      ],
+      timeText: this.fmtTime(s.secs), chartLine: line, chartArea: line + ' L300 60 L0 60 Z',
+      chartDot: 'position:absolute;right:-4px;top:' + (lastY - 4).toFixed(1) + 'px;width:8px;height:8px;border-radius:50%;background:' + P.a + ';transition:top .5s ' + SPRING,
+      mobsText: mobsText, moneyText: moneyText, mobsRoll: this.roll(mobsText, !s.nums), moneyRoll: this.roll(moneyText, !s.nums),
+      mobRate: farming ? '+20 / min' : 'Paused', moneyRate: farming ? '+75K / min' : 'Paused',
+      deltaStyle: mono + 'font-size:11.5px;color:' + (farming ? P.text : '#4f5560'),
+      ticks: ticks, questText: q + '/10', questAria: 'Quest progress ' + q + ' of 10',
+      hpBig: seg(24, 0, 10), hpMini: seg(12, 4, 9), hpText: hp + '% HP',
+      logs: s.log.map((l) => ({ t: l.t, text: l.text })),
+
+      taskText: !farming ? 'Nothing running' : (s.paused ? 'Paused' : STEPS[s.step][1]),
+      taskShort: !farming ? 'OFF' : (s.paused ? 'PAUSED' : STEPS[s.step][0].toUpperCase()),
+      taskTime: this.fmtTime(s.taskSecs),
+      ringSpin: farming && !s.paused ? 'spin10' : '',
+      stepNum: '0' + (s.step + 1),
+      stepBadge: mono + 'position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:' + P.soft + ';border:1px solid ' + P.line + ';color:' + P.text,
+      taskSeg: segP(24, 0, 10), taskMini: segP(12, 4, 9),
+      taskSteps: STEPS.map((x, i) => ({ name: '0' + (i + 1) + ' ' + x[0], style: mono + 'height:24px;padding:0 9px;border-radius:6px;display:flex;align-items:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;transition:background .3s,color .3s;' + (farming && i === s.step ? 'background:' + P.soft + ';border:1px solid ' + P.line + ';color:' + P.text : 'border:1px solid rgba(255,255,255,.06);color:' + (farming && i < s.step ? '#a1a7b3' : '#4f5560')) })),
+      doneOn: s.cycleN > 0 && farming, doneClass: par(s.cycleN, 'dmgA', 'dmgB'), doneStyle: 'position:absolute;left:38px;top:-10px;font-size:12px;font-weight:600;color:' + P.text,
+      cycleText: 'x' + s.cycles,
+      pauseTask: () => { if (!farming) { this.setState({ paused: false }); this.toggle('autoFarm'); } else this.setState({ paused: !s.paused }); },
+      targetPill: mono + 'flex:none;height:30px;padding:0 12px;border-radius:8px;display:flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;' + (farming && !s.paused ? 'border:1px solid rgba(255,255,255,.12);color:#c7ccd4' : 'background:' + grad + ';color:' + P.ink),
+      targetText: !farming ? 'Start' : (s.paused ? 'Resume' : 'Pause'),
+      combat: rows(['autoFarm', 'autoQuest', 'standAbove']),
+      segs: SEGS.map((n, i) => ({ name: n, active: i === segIdx, pick: () => this.setState({ target: n }), style: 'position:relative;z-index:1;flex:1;height:30px;border-radius:7px;text-align:center;font-size:13px;font-weight:500;color:' + (i === segIdx ? P.ink : '#8b919c') + ';transition:color .25s' })),
+      segIndicator: 'position:absolute;top:3px;left:3px;height:30px;width:calc((100% - 6px) / 3);border-radius:7px;background:' + grad + ';transform:translateX(' + (segIdx * 100) + '%);transition:transform .45s ' + SPRING,
+      farmSliders: [mkS('speed', 'Tween speed', 'Studs per second', 50, 350, 0)],
+      loot: rows(['autoChest']).map((r) => Object.assign(r, { rowStyle: r.rowStyle + 'border-top:1px solid rgba(255,255,255,.05);' })),
+
+      mapPath: ISLANDS.map((x, i) => (i ? 'L' : 'M') + x[2] + ' ' + x[3]).join(' '),
+      mapDots: ISLANDS.map((x, i) => ({ name: x[0], style: 'position:absolute;left:calc(' + x[2] + '% - 4px);top:calc(' + x[3] + '% - 4px);display:flex;align-items:center;gap:6px;pointer-events:none', dot: 'width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:' + (i === s.cur ? P.a : '#3d424b') + ';transition:background .4s' })),
+      marker: 'position:absolute;left:calc(' + cur[2] + '% - 9px);top:calc(' + cur[3] + '% - 9px);width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:1.5px solid ' + P.a + ';transition:left 1.1s ' + SNAP + ',top 1.1s ' + SNAP,
+      markerDot: 'position:absolute;left:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#f2f4f7',
+      islands: ISLANDS.map((x, i) => ({ name: x[0], lv: x[1], aria: 'Teleport to ' + x[0], go: () => { if (i !== s.cur) this.teleport(i); }, btnText: i === s.cur ? 'Here' : 'Go',
+        btn: mono + 'flex:none;height:28px;padding:0 11px;border-radius:7px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;' + (i === s.cur ? 'background:' + P.soft + ';color:' + P.text + ';border:1px solid ' + P.line : 'border:1px solid rgba(255,255,255,.1);color:#c7ccd4') })),
+      playerSliders: [mkS('walk', 'Walk speed', 'Default is 16', 16, 100, 0), mkS('jump', 'Jump power', 'Default is 50', 50, 200, 1)],
+      playerToggles: rows(['infJump', 'antiAfk']),
+      swatches: Object.keys(PAL).map((n) => { var c = PAL[n], on = c === P; return { name: n, active: on, pick: () => this.setAccent(n), box: 'display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;border-radius:10px;background:' + (on ? c.soft : '#090a0d') + ';border:1px solid ' + (on ? c.line : 'rgba(255,255,255,.07)') + ';transition:background .25s,border-color .25s', chip: 'flex:none;width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,' + c.a + ',' + c.b + ')' }; }),
+      settingsRows: [
+        mkT('fx', 'Background grid', 'The moving floor behind the window', s.fx, () => this.setState({ fx: !s.fx }), 0),
+        mkT('notify', 'Island notifications', 'Show feature changes in the top pill', s.notify, () => { var v = !s.notify; this.setState({ notify: v }); if (v) this.notify('Notifications on', 'Changes show up here', true, true); }, 1)
+      ],
+
+      islandOn: st >= 3, island: isl || { title: '', sub: '', ok: true },
+      islandOpen: !!isl, islandLive: live, islandIdle: !isl && !live,
+      islandClass: st === 3 ? 'isExt' : (s.hideN ? par(s.hideN, 'bumpA', 'bumpB') : ''),
+      islandStyle: 'position:absolute;z-index:10;top:26px;left:' + (640 - iw / 2) + 'px;width:' + iw + 'px;height:' + ih + 'px;border-radius:' + (ih / 2) + 'px;background:#07080b;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:width .55s ' + SPRING + ',height .55s ' + SPRING + ',left .55s ' + SPRING + ',border-radius .4s',
+      islandIconStyle: 'flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;' + (isl && isl.ok ? 'background:' + grad + ';color:' + P.ink : 'background:#1a1d22;color:#c7ccd4'),
+      islandIconPath: isl && !isl.ok ? 'M6 12h12' : 'M5 12.5l4.5 4.5L19 7.5',
+      liveDotS: 'flex:none;width:7px;height:7px;border-radius:50%;background:' + P.a,
+      liveCount: mono + 'font-size:12px;font-weight:500;color:' + P.text,
+      drainClass: par(s.nid, 'drB', 'drA'), drainStyle: 'height:100%;border-radius:2px;background:' + grad,
+      islandLabel: s.hidden ? 'Tap to open' : count + ' running', islandAria: s.hidden ? 'Open Slime Hub' : 'Hide Slime Hub',
+      toggleHidden: () => { if (s.stage >= 3) this.setState({ stage: 4, hidden: !s.hidden, hideN: s.hideN + 1, palette: false }); },
+
+      palette: s.palette, query: s.query, noResults: s.palette && cmds.length === 0,
+      results: cmds.map((c, i) => ({ title: c.title, group: c.group, right: c.right, run: () => this.runCmd(c), style: 'display:flex;align-items:center;gap:12px;width:100%;height:40px;padding:0 10px;border-radius:9px;box-sizing:border-box;' + (i === sel ? 'background:#15171c;' : ''), rightStyle: mono + 'min-width:28px;text-align:right;font-size:11px;font-weight:500;color:' + (c.hot ? P.text : '#4f5560') })),
+      openPalette: () => this.setState({ palette: true, query: '', sel: 0 }), closePalette: () => this.setState({ palette: false }),
+      onQuery: (e) => this.setState({ query: e.target.value, sel: 0 }),
+      onKey: (e) => { if (e.key === 'Escape') { this.setState({ palette: false }); return; } if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ sel: Math.min(sel + 1, cmds.length - 1) }); return; } if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ sel: Math.max(sel - 1, 0) }); return; } if (e.key === 'Enter' && cmds[sel]) this.runCmd(cmds[sel]); }
+    };
+  }
+}
+</script>
+</body>
+</html>

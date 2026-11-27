@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get Key screen, Tech style</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050607}
+a{color:#74f0bd}a:hover{color:#f2f4f7}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:2px solid rgba(116,240,189,.5);outline-offset:2px}
+input{font:inherit;color:inherit}
+input::placeholder{color:#3d424b}
+.mono{font-family:'Geist Mono',monospace}
+.lbl{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7a818d}
+.floor{position:absolute;left:0;right:0;bottom:0;height:360px;perspective:520px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 20%,transparent 90%);mask-image:linear-gradient(to top,#000 20%,transparent 90%)}
+.plane{position:absolute;left:-60%;width:220%;top:0;height:1000px;transform:rotateX(70deg);transform-origin:50% 0;background-image:linear-gradient(rgba(61,220,151,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(61,220,151,.09) 1px,transparent 1px);background-size:64px 64px;animation:floor 4s linear infinite}
+@keyframes floor{from{background-position:0 0}to{background-position:0 64px}}
+.hov:hover{background:rgba(255,255,255,.045)}
+.kin:focus{border-color:rgba(61,220,151,.55) !important}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stg>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.stg>*:nth-child(1){animation-delay:.05s}.stg>*:nth-child(2){animation-delay:.1s}.stg>*:nth-child(3){animation-delay:.15s}.stg>*:nth-child(4){animation-delay:.2s}.stg>*:nth-child(5){animation-delay:.25s}.stg>*:nth-child(6){animation-delay:.3s}
+@keyframes ldIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ldOut{to{opacity:0;transform:translateY(-6px)}}
+.ldIn{animation:ldIn .45s cubic-bezier(.2,.8,.2,1) both}.ldOut{animation:ldOut .3s ease-in forwards}
+@keyframes tileIn{0%{opacity:0;transform:scale(.5);background:rgba(61,220,151,.55)}55%{opacity:1;transform:scale(1);background:rgba(61,220,151,.14)}100%{opacity:1;transform:none;background:#0a0c10}}
+.tile{position:absolute;box-sizing:border-box;border-right:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);opacity:0;animation:tileIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes shA{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes shB{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.shA{animation:shA .4s ease}.shB{animation:shB .4s ease}
+@keyframes cellIn{from{transform:scaleY(.2)}to{transform:none}}
+.cellOn{animation:cellIn .25s cubic-bezier(.3,1.6,.5,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin .8s linear infinite}
+@keyframes rowIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.rowIn{animation:rowIn .3s ease-out both}
+@keyframes okIn{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.1);opacity:1}100%{transform:none}}
+.okIn{animation:okIn .45s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.drawCk{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .35s .25s ease-out forwards}
+@keyframes isExt{0%{transform:scale(.06,.4);opacity:0}40%{opacity:1}100%{transform:none;opacity:1}}
+.isExt{animation:isExt .55s cubic-bezier(.7,0,.2,1) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade{animation:fadeIn .3s ease}
+@keyframes drA{from{width:100%}to{width:0}}
+@keyframes drB{from{width:100%}to{width:0}}
+.drA{animation:drA 2.6s linear forwards}.drB{animation:drB 2.6s linear forwards}
+</style>
+</helmet>
+<div style="position:relative;width:1280px;height:820px;overflow:hidden;background:#050607;font-family:Geist,Inter,system-ui,sans-serif;color:#f2f4f7;font-size:14px">
+<div class="floor" aria-hidden="true"><div class="plane"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="kta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ddc97"></stop><stop offset="1" stop-color="#22d3ee"></stop></linearGradient></defs></svg>
+<div class="lbl" style="position:absolute;left:28px;top:24px;color:#3d424b">SlimeUI 2.0 / Tech / Get Key</div>
+
+<sc-if value="{{ showLoader }}" hint-placeholder-val="{{ false }}">
+<div class="{{ ldClass }}" style="position:absolute;z-index:12;left:490px;top:440px;width:300px;display:flex;flex-direction:column;align-items:center;gap:12px">
+<span style="font-size:20px;font-weight:600;letter-spacing:-.01em">Slime Hub</span>
+<div style="width:100%;display:flex;flex-direction:column;gap:8px">
+<div style="height:2px;border-radius:1px;background:#16181d;overflow:hidden"><div style="{{ ldBar }}"></div></div>
+<div class="lbl" style="display:flex;justify-content:space-between"><span>{{ ldMsg }}</span><span style="{{ ldPctStyle }}">{{ ldPct }}</span></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ flyOn }}" hint-placeholder-val="{{ false }}">
+<svg style="{{ flyStyle }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="url(#kta)"></path><circle cx="9.4" cy="10.6" r="1.35" fill="#03140e"></circle><circle cx="14.6" cy="10.6" r="1.35" fill="#03140e"></circle></svg>
+</sc-if>
+
+<sc-if value="{{ islandOn }}" hint-placeholder-val="{{ true }}">
+<div class="{{ islandClass }}" style="{{ islandStyle }}" role="status">
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display:flex;align-items:center;gap:14px;width:100%;padding:0 16px 0 12px;box-sizing:border-box">
+<div style="flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3ddc97,#22d3ee);color:#03140e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6M10 6.5l1.5-1.5a4 4 0 0 1 5.7 5.7L15.7 12M8.3 12L6.8 13.5a4 4 0 0 0 5.7 5.7l1.5-1.5"></path></svg></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600;white-space:nowrap">{{ toast.title }}</span><span class="mono" style="font-size:11px;color:#a1a7b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ toast.sub }}</span></div>
+<div style="width:52px;height:3px;border-radius:2px;background:#1a1d22;overflow:hidden;flex:none"><div class="{{ drainClass }}" style="height:100%;border-radius:2px;background:linear-gradient(90deg,#3ddc97,#22d3ee)"></div></div>
+</div>
+</sc-if>
+<sc-if value="{{ lockOn }}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;white-space:nowrap">
+<span style="{{ lockIconBox }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="{{ lockPath }}"></path></svg></span>
+<span style="font-weight:600;font-size:14px">Slime Hub</span>
+<span class="lbl" style="{{ lockLabelStyle }}">{{ lockLabel }}</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<div style="{{ cardWrap }}">
+<div class="{{ shakeClass }}" style="position:absolute;inset:0">
+<div style="{{ frameStyle }}">
+<div style="position:absolute;inset:1px;border-radius:17px;background:#07080b;overflow:hidden;padding:24px 26px 18px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+<sc-if value="{{ contentOn }}" hint-placeholder-val="{{ true }}">
+<div class="stg" style="display:flex;align-items:center;gap:14px">
+<svg width="40" height="40" viewBox="0 0 24 24" style="flex:none" aria-hidden="true"><path d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="url(#kta)"></path><circle cx="9.4" cy="10.6" r="1.35" fill="#03140e"></circle><circle cx="14.6" cy="10.6" r="1.35" fill="#03140e"></circle></svg>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0"><span class="lbl" style="color:#4f5560">Slime Hub / Vox Seas</span><span style="font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.1;white-space:nowrap">{{ title }}</span></div>
+</div>
+
+<sc-if value="{{ formOn }}" hint-placeholder-val="{{ true }}">
+<div class="stg" style="flex:1;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:9px">
+<label for="ktk" class="lbl" style="display:flex;justify-content:space-between"><span>Access key</span><span style="{{ lenStyle }}">{{ lenText }}</span></label>
+<div style="position:relative">
+<span class="mono" style="position:absolute;left:14px;top:13px;font-size:14px;color:#3ddc97">&gt;</span>
+<input id="ktk" class="kin" value="{{ key }}" onChange="{{ onKey }}" onKeyDown="{{ onEnter }}" placeholder="SLIME-XXXX-XXXX-XXX" style="{{ inputStyle }}">
+</div>
+<div style="display:flex;gap:3px;height:4px"><sc-for list="{{ keyCells }}" as="k" hint-placeholder-count="19"><span class="{{ k.cls }}" style="{{ k.style }}"></span></sc-for></div>
+<span style="{{ noteStyle }}">{{ noteText }}</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<button class="hov" onClick="{{ getKey }}" style="height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:500"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6M10 6.5l1.5-1.5a4 4 0 0 1 5.7 5.7L15.7 12M8.3 12L6.8 13.5a4 4 0 0 0 5.7 5.7l1.5-1.5"></path></svg>Get key</button>
+<button onClick="{{ verify }}" style="{{ verifyStyle }}">
+<sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"></path></svg></sc-if>
+<span>{{ verifyText }}</span>
+</button>
+</div>
+<sc-if value="{{ stepsOn }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ checkRows }}" as="r" hint-placeholder-count="3"><div class="rowIn mono" style="{{ r.box }}"><span style="{{ r.badge }}">{{ r.state }}</span><span style="flex:1;color:#c7ccd4">{{ r.label }}</span></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ linksOn }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<button class="hov" onClick="{{ discord }}" style="height:40px;border-radius:9px;border:1px solid rgba(88,101,242,.4);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:500;color:#b8bfff"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 20l1-4.4A8 8 0 1 1 21 12z"></path></svg>Discord</button>
+<button class="hov" onClick="{{ premium }}" style="height:40px;border-radius:9px;border:1px solid rgba(255,190,50,.4);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:500;color:#ffd27a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>Premium</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ okOn }}" hint-placeholder-val="{{ false }}">
+<div class="stg" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
+<div style="display:flex;align-items:center;gap:14px">
+<span class="okIn" style="flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3ddc97,#22d3ee);color:#03140e"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="drawCk" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span class="mono" style="font-size:24px;font-weight:600;letter-spacing:.06em;color:#74f0bd;white-space:nowrap">{{ grantText }}</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="padding:10px 12px;border-radius:10px;background:#0c0e12;border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:5px"><span class="lbl">Tier</span><span style="{{ tierStyle }}">{{ tierText }}</span></div>
+<div style="padding:10px 12px;border-radius:10px;background:#0c0e12;border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:5px"><span class="lbl">Expires</span><span class="mono" style="font-size:14px">{{ expText }}</span></div>
+<div style="padding:10px 12px;border-radius:10px;background:#0c0e12;border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:5px"><span class="lbl">Device</span><span class="mono" style="font-size:14px">Bound</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="lbl" style="display:flex;justify-content:space-between"><span>Loading Slime Hub</span><span>{{ loadPct }}</span></div>
+<div style="display:flex;gap:3px"><sc-for list="{{ loadSeg }}" as="g" hint-placeholder-count="24"><span style="{{ g.style }}"></span></sc-for></div>
+</div>
+<button class="hov" onClick="{{ reset }}" style="align-self:flex-start;height:32px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.1);font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a1a7b3">Try again</button>
+</div>
+</sc-if>
+
+<div class="lbl" style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.05);color:#4f5560"><span>by SlimexDev</span><button onClick="{{ demo }}" class="mono" style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#74f0bd">Fill demo key</button></div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{ tilesOn }}" hint-placeholder-val="{{ false }}"><div style="{{ tileLayer }}" aria-hidden="true"><sc-for list="{{ tiles }}" as="tl" hint-placeholder-count="72"><span class="tile" style="{{ tl.style }}"></span></sc-for></div></sc-if>
+</div>
+</div>
+
+<div style="position:absolute;left:28px;bottom:20px">
+<button class="hov" onClick="{{ replay }}" style="display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.08);font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a1a7b3"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>Replay intro</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+var GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>#_';
+var SNAP = 'cubic-bezier(.7,0,.2,1)', SPRING = 'cubic-bezier(.34,1.56,.64,1)';
+var CARD = [420, 140, 440, 540];
+var CHECKS = ['Contact key server', 'Match this device', 'Check expiry'];
+var MSGS = ['Starting', 'Reading saved key', 'Connecting', 'Ready'];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.scr = {}; this.tm = []; this.state = { stage: 0, introN: 0, ldP: 0, title: 'Key required', grant: 'Access granted', key: '', phase: 'idle', step: 0, failAt: -1, msg: '', tier: 'premium', load: 0, toast: null, toastN: 0, shakeN: 0 }; }
+  componentDidMount() { this.intro(); }
+  componentWillUnmount() { clearInterval(this.lp); clearInterval(this.st); clearInterval(this.ld); clearTimeout(this.t2); this.tm.forEach(clearTimeout); Object.keys(this.scr).forEach((k) => clearInterval(this.scr[k])); }
+  scramble(key, text, frames, ms) { clearInterval(this.scr[key]); var f = 0; this.scr[key] = setInterval(() => { f++; var done = Math.floor(f / frames * text.length); var out = text.split('').map((c, i) => (c === ' ' || i < done) ? c : GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length))).join(''); var o = {}; o[key] = f >= frames ? text : out; this.setState(o); if (f >= frames) clearInterval(this.scr[key]); }, ms); }
+  intro() {
+    this.tm.forEach(clearTimeout); this.tm = []; clearInterval(this.lp); clearInterval(this.st); clearInterval(this.ld);
+    this.setState({ stage: 0, introN: this.state.introN + 1, ldP: 0, key: '', phase: 'idle', step: 0, failAt: -1, toast: null, load: 0 });
+    this.lp = setInterval(() => { var p = Math.min(100, this.state.ldP + 2 + Math.floor(Math.random() * 3)); this.setState({ ldP: p }); if (p >= 100) clearInterval(this.lp); }, 22);
+    var at = (ms, fn) => this.tm.push(setTimeout(fn, ms));
+    at(1150, () => this.setState({ stage: 1 }));
+    at(2000, () => { this.setState({ stage: 2 }); this.scramble('title', 'Key required', 14, 30); });
+    at(2600, () => this.setState({ stage: 3 }));
+  }
+  toast(title, sub) { clearTimeout(this.t2); this.setState({ toast: { title: title, sub: sub }, toastN: this.state.toastN + 1 }); this.t2 = setTimeout(() => this.setState({ toast: null }), 2600); }
+  fail(at, msg) { this.setState({ phase: 'bad', failAt: at, msg: msg, shakeN: this.state.shakeN + 1 }); }
+  verify() {
+    var s = this.state, k = s.key.trim();
+    if (s.phase === 'checking' || s.stage < 2) return;
+    if (!k) { this.fail(-1, 'Paste a key first'); return; }
+    var good = /^SLIME-[A-Z0-9-]{6,}$/i.test(k);
+    this.setState({ phase: 'checking', step: 0, failAt: -1, msg: '' });
+    clearInterval(this.st);
+    this.st = setInterval(() => {
+      var n = this.state.step + 1;
+      if (!good && n === 2) { clearInterval(this.st); this.fail(2, 'This key is not valid or has expired'); return; }
+      if (n > 3) { clearInterval(this.st); this.setState({ phase: 'ok', tier: /PRM/i.test(k) ? 'premium' : 'free', load: 0 }); this.scramble('grant', 'Access granted', 14, 30); clearInterval(this.ld); this.ld = setInterval(() => { var l = Math.min(100, this.state.load + 4); this.setState({ load: l }); if (l >= 100) clearInterval(this.ld); }, 70); return; }
+      this.setState({ step: n });
+    }, 420);
+  }
+  renderVals() {
+    var s = this.state, st = s.stage, ph = s.phase, checking = ph === 'checking', bad = ph === 'bad', ok = ph === 'ok';
+    var mono = "font-family:'Geist Mono',monospace;";
+    var par = (n, a, b) => (n % 2 ? b : a);
+    var acc = '#3ddc97', red = '#ff6b6b';
+    var rowState = (i) => { if (ok) return 'ok'; if (bad) return i < s.failAt ? 'ok' : (i === s.failAt ? 'err' : 'idle'); if (checking) return i < s.step ? 'ok' : (i === s.step ? 'run' : 'idle'); return 'idle'; };
+    var badgeFor = (r) => 'flex:none;min-width:34px;text-align:center;padding:1px 5px;border-radius:4px;font-size:11px;' + (r === 'ok' ? 'background:rgba(61,220,151,.12);color:#74f0bd' : (r === 'err' ? 'background:rgba(255,107,107,.14);color:#ff8a8a' : (r === 'run' ? 'background:rgba(34,211,238,.12);color:#7fe7f7' : 'background:rgba(255,255,255,.04);color:#4f5560')));
+    var label = { ok: 'OK', err: 'ERR', run: '···', idle: '--' };
+    var klen = Math.min(19, s.key.length), loadLit = Math.round(s.load / 100 * 24);
+    var tiles = []; if (st === 1) { for (var r = 0; r < 9; r++) for (var c = 0; c < 8; c++) tiles.push({ style: 'left:' + (c * 55) + 'px;top:' + (r * 60) + 'px;width:55px;height:60px;animation-delay:' + ((c + r) * 34) + 'ms' }); }
+    var flyAt = st === 0 ? [604, 356, 72] : [CARD[0] + 27, CARD[1] + 25, 40];
+    var islandW = s.toast ? 400 : (ok ? 290 : 260), islandH = s.toast ? 62 : 42;
+    var ldi = Math.min(3, Math.floor(s.ldP / 26));
+    return {
+      showLoader: st <= 1, ldClass: st === 0 ? 'ldIn' : 'ldOut',
+      ldBar: 'height:100%;width:' + s.ldP + '%;background:linear-gradient(90deg,#3ddc97,#22d3ee);transition:width .1s linear',
+      ldMsg: MSGS[ldi], ldPct: s.ldP + '%', ldPctStyle: 'color:' + (s.ldP >= 100 ? '#74f0bd' : '#7a818d'),
+      flyOn: st <= 1,
+      flyStyle: 'position:absolute;z-index:13;left:' + flyAt[0] + 'px;top:' + flyAt[1] + 'px;width:' + flyAt[2] + 'px;height:' + flyAt[2] + 'px;transition:left .75s ' + SNAP + ',top .75s ' + SNAP + ',width .75s ' + SNAP + ',height .75s ' + SNAP,
+      cardWrap: 'position:absolute;left:' + CARD[0] + 'px;top:' + CARD[1] + 'px;width:' + CARD[2] + 'px;height:' + CARD[3] + 'px;' + (st < 1 ? 'opacity:0;' : ''),
+      frameStyle: 'position:absolute;inset:0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 34%,rgba(255,255,255,.07));transition:opacity .35s;opacity:' + (st >= 2 ? 1 : 0),
+      tilesOn: st === 1 || st === 2, tiles: tiles,
+      tileLayer: 'position:absolute;inset:0;border-radius:18px;overflow:hidden;pointer-events:none;transition:opacity .45s;opacity:' + (st === 1 ? 1 : 0),
+      contentOn: st >= 2, shakeClass: s.shakeN ? par(s.shakeN, 'shA', 'shB') : '',
+      title: s.title, formOn: !ok, okOn: ok, checking: checking,
+      stepsOn: checking || (bad && s.failAt >= 0), linksOn: !checking && !(bad && s.failAt >= 0),
+      key: s.key,
+      onKey: (e) => this.setState({ key: e.target.value.toUpperCase(), phase: bad ? 'idle' : ph, failAt: bad ? -1 : s.failAt }),
+      onEnter: (e) => { if (e.key === 'Enter') this.verify(); },
+      lenText: klen + ' / 19', lenStyle: 'color:' + (klen >= 15 ? '#74f0bd' : '#4f5560'),
+      keyCells: Array.from({ length: 19 }, (_, i) => ({ cls: i < klen ? 'cellOn' : '', style: 'flex:1;border-radius:1px;transform-origin:50% 100%;background:' + (i < klen ? (bad ? red : acc) : '#16181d') + ';transition:background .2s' })),
+      inputStyle: "width:100%;height:46px;box-sizing:border-box;padding:0 14px 0 32px;border-radius:9px;background:#0a0c10;border:1px solid " + (bad ? 'rgba(255,107,107,.7)' : 'rgba(255,255,255,.08)') + ";outline:none;font-family:'Geist Mono',monospace;font-size:15px;letter-spacing:.06em;color:#f2f4f7;transition:border-color .2s",
+      noteText: bad ? s.msg : 'Saved on this device after verifying',
+      noteStyle: mono + 'font-size:11.5px;color:' + (bad ? '#ff8a8a' : '#4f5560'),
+      verifyText: checking ? 'Verifying' : 'Verify',
+      verifyStyle: mono + 'height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;' + (checking ? 'background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.35);color:#74f0bd' : 'background:linear-gradient(135deg,#3ddc97,#22d3ee);color:#03140e'),
+      checkRows: CHECKS.map((c, i) => { var r = rowState(i); return { label: c, state: label[r], badge: badgeFor(r), box: 'display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:11.5px;background:#0c0e12;border:1px solid ' + (r === 'err' ? 'rgba(255,107,107,.4)' : (r === 'run' ? 'rgba(34,211,238,.35)' : 'rgba(255,255,255,.05)')) + ';transition:border-color .25s;animation-delay:' + (i * 60) + 'ms' }; }),
+      verify: () => this.verify(),
+      getKey: () => this.toast('Key link copied', 'Open it in your browser, finish the checkpoints'),
+      discord: () => this.toast('Discord invite copied', 'Paste it in your browser to join'),
+      premium: () => this.toast('Premium link copied', 'Premium keys never expire'),
+      demo: () => this.setState({ key: 'SLIME-7Q2M-K9XD-PRM', phase: 'idle', failAt: -1 }),
+      reset: () => this.setState({ key: '', phase: 'idle', step: 0, failAt: -1, load: 0 }),
+      replay: () => this.intro(),
+      grantText: s.grant,
+      tierText: s.tier === 'premium' ? 'Premium' : 'Free', tierStyle: mono + 'font-size:14px;color:' + (s.tier === 'premium' ? '#ffd27a' : '#74f0bd'),
+      expText: s.tier === 'premium' ? 'Never' : '23h 12m', loadPct: s.load + '%',
+      loadSeg: Array.from({ length: 24 }, (_, i) => ({ style: 'flex:1;height:8px;border-radius:2px;background:' + (i < loadLit ? acc : '#1a1d22') + ';transition:background .15s' })),
+      islandOn: st >= 3, islandClass: st === 3 && !s.toast ? 'isExt' : '',
+      islandStyle: 'position:absolute;z-index:10;top:28px;left:' + (640 - islandW / 2) + 'px;width:' + islandW + 'px;height:' + islandH + 'px;border-radius:' + (islandH / 2) + 'px;background:#07080b;border:1px solid ' + (ok ? 'rgba(61,220,151,.4)' : (bad ? 'rgba(255,107,107,.4)' : 'rgba(255,255,255,.12)')) + ';display:flex;align-items:center;justify-content:center;overflow:hidden;transition:width .55s ' + SPRING + ',height .55s ' + SPRING + ',left .55s ' + SPRING + ',border-color .3s',
+      toastOn: !!s.toast, lockOn: !s.toast, toast: s.toast || { title: '', sub: '' }, drainClass: par(s.toastN, 'drB', 'drA'),
+      lockIconBox: 'flex:none;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;transition:background .3s;' + (ok ? 'background:linear-gradient(135deg,#3ddc97,#22d3ee);color:#03140e' : (bad ? 'background:rgba(255,107,107,.15);color:#ff8a8a' : 'background:#16181d;color:#a1a7b3')),
+      lockPath: ok ? 'M8 11V8a4 4 0 0 1 7.5-2' : 'M8 11V8a4 4 0 0 1 8 0v3',
+      lockLabel: ok ? 'Unlocked' : (checking ? 'Verifying' : (bad ? 'Denied' : 'Locked')),
+      lockLabelStyle: 'color:' + (ok ? '#74f0bd' : (checking ? '#7fe7f7' : (bad ? '#ff8a8a' : '#a1a7b3')))
+    };
+  }
+}
+</script>
+</body>
+</html>

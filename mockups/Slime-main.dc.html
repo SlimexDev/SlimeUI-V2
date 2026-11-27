@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SlimeUI Slime style, main window</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080b}
+a{color:#74f0bd}a:hover{color:#eef0f3}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:2px solid rgba(116,240,189,.6);outline-offset:2px}
+input{font:inherit;color:inherit}
+.fred{font-family:Fredoka,Inter,sans-serif}
+.hov:hover{background:rgba(255,255,255,.05)}
+.press{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.press:active{transform:scale(.93)}
+.jelly{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.jelly:hover{transform:translateY(-3px) scale(1.015)}
+.navb:hover{color:#eef0f3}
+.range{position:absolute;inset:-10px 0;width:100%;height:28px;opacity:0;cursor:pointer;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;transform:translate(0,0) rotate(0)}33%{border-radius:63% 37% 38% 62% / 56% 63% 37% 44%;transform:translate(30px,-20px) rotate(40deg)}66%{border-radius:38% 62% 51% 49% / 36% 42% 58% 64%;transform:translate(-20px,24px) rotate(-30deg)}}
+.blob{position:absolute;animation:morph 18s ease-in-out infinite}
+@keyframes bub{0%{transform:translate(0,0);opacity:0}12%{opacity:1}50%{transform:translate(10px,-300px)}100%{transform:translate(-8px,-620px);opacity:0}}
+.bub{position:absolute;bottom:-30px;border-radius:50%;animation:bub 12s linear infinite}
+@keyframes ibub{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-40px);opacity:0}}
+.ibub{position:absolute;bottom:2px;border-radius:50%;background:rgba(255,255,255,.55);animation:ibub 2.2s ease-in infinite}
+@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.waveMove{animation:waveMove 2.4s linear infinite}
+@keyframes blinkE{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blinkE 4s ease-in-out infinite}
+@keyframes bobble{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.03,.97)}}
+.bobble{animation:bobble 2.6s ease-in-out infinite}
+@keyframes pop{0%{opacity:0;transform:translateY(16px) scale(.85)}55%{opacity:1;transform:translateY(-4px) scale(1.04,.97)}75%{transform:scale(.98,1.02)}100%{transform:none}}
+.stg>*{animation:pop .65s cubic-bezier(.3,1.3,.5,1) both;animation-delay:var(--d,0s)}
+.stg>*:nth-child(2){animation-delay:calc(var(--d,0s) + .05s)}
+.stg>*:nth-child(3){animation-delay:calc(var(--d,0s) + .10s)}
+.stg>*:nth-child(4){animation-delay:calc(var(--d,0s) + .15s)}
+.stg>*:nth-child(5){animation-delay:calc(var(--d,0s) + .20s)}
+.stg>*:nth-child(6){animation-delay:calc(var(--d,0s) + .25s)}
+.stg>*:nth-child(7){animation-delay:calc(var(--d,0s) + .30s)}
+.stg>*:nth-child(8){animation-delay:calc(var(--d,0s) + .35s)}
+.stg>*:nth-child(9){animation-delay:calc(var(--d,0s) + .40s)}
+@keyframes ttlA{0%{transform:scale(.7,1.2);opacity:0}50%{transform:scale(1.08,.92);opacity:1}75%{transform:scale(.97,1.03)}100%{transform:none}}
+@keyframes ttlB{0%{transform:scale(.7,1.2);opacity:0}50%{transform:scale(1.08,.92);opacity:1}75%{transform:scale(.97,1.03)}100%{transform:none}}
+.ttlA{animation:ttlA .55s cubic-bezier(.3,1.3,.5,1) both;transform-origin:0 80%}.ttlB{animation:ttlB .55s cubic-bezier(.3,1.3,.5,1) both;transform-origin:0 80%}
+@keyframes sqA{0%{transform:scale(1)}30%{transform:scale(1.4,.7)}60%{transform:scale(.88,1.14)}100%{transform:scale(1)}}
+@keyframes sqB{0%{transform:scale(1)}30%{transform:scale(1.4,.7)}60%{transform:scale(.88,1.14)}100%{transform:scale(1)}}
+.sqA{animation:sqA .5s ease-out}.sqB{animation:sqB .5s ease-out}
+@keyframes dropA1{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(-14px,-16px) scale(.3);opacity:0}}
+@keyframes dropA2{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(2px,-22px) scale(.3);opacity:0}}
+@keyframes dropA3{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(16px,-14px) scale(.3);opacity:0}}
+.dr1{animation:dropA1 .55s ease-out both}.dr2{animation:dropA2 .55s ease-out both}.dr3{animation:dropA3 .55s ease-out both}
+@keyframes numA{0%{transform:none}30%{transform:scale(1.18,.86) translateY(-3px)}60%{transform:scale(.95,1.05)}100%{transform:none}}
+@keyframes numB{0%{transform:none}30%{transform:scale(1.18,.86) translateY(-3px)}60%{transform:scale(.95,1.05)}100%{transform:none}}
+.numA{animation:numA .5s cubic-bezier(.3,1.4,.5,1);transform-origin:0 100%;display:inline-block}.numB{animation:numB .5s cubic-bezier(.3,1.4,.5,1);transform-origin:0 100%;display:inline-block}
+@keyframes dmgA{0%{opacity:0;transform:translateY(8px) scale(.5)}25%{opacity:1;transform:translateY(-6px) scale(1.2)}100%{opacity:0;transform:translateY(-34px) scale(.9)}}
+@keyframes dmgB{0%{opacity:0;transform:translateY(8px) scale(.5)}25%{opacity:1;transform:translateY(-6px) scale(1.2)}100%{opacity:0;transform:translateY(-34px) scale(.9)}}
+.dmgA{animation:dmgA .9s ease-out both}.dmgB{animation:dmgB .9s ease-out both}
+@keyframes fall{0%{transform:translateY(-420px) scale(.8,1.3);opacity:1}70%{transform:translateY(0) scale(.85,1.25)}80%{transform:translateY(8px) scale(1.9,.45)}100%{transform:translateY(8px) scale(2.6,.25);opacity:0}}
+.fall{animation:fall .85s cubic-bezier(.5,0,.8,.6) both}
+@keyframes spl1{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(-90px,-60px) scale(1);opacity:0}}
+@keyframes spl2{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(95px,-50px) scale(.9);opacity:0}}
+@keyframes spl3{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(-40px,-100px) scale(.7);opacity:0}}
+@keyframes spl4{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(50px,-95px) scale(.8);opacity:0}}
+@keyframes spl5{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(-130px,-20px) scale(.6);opacity:0}}
+@keyframes spl6{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(135px,-15px) scale(.6);opacity:0}}
+.s1{animation:spl1 .7s .62s cubic-bezier(.2,.8,.4,1) both}.s2{animation:spl2 .7s .62s cubic-bezier(.2,.8,.4,1) both}.s3{animation:spl3 .7s .62s cubic-bezier(.2,.8,.4,1) both}.s4{animation:spl4 .7s .62s cubic-bezier(.2,.8,.4,1) both}.s5{animation:spl5 .7s .62s cubic-bezier(.2,.8,.4,1) both}.s6{animation:spl6 .7s .62s cubic-bezier(.2,.8,.4,1) both}
+@keyframes grow{0%{transform:scale(.06,.02);border-radius:50%}40%{transform:scale(1.06,.9);border-radius:40px}60%{transform:scale(.97,1.05)}78%{transform:scale(1.015,.985)}100%{transform:none;border-radius:26px}}
+.grow{animation:grow 1s cubic-bezier(.3,1.1,.4,1) both}
+@keyframes bud{0%{transform:translateY(90px) scale(.2,.5);opacity:0}45%{transform:translateY(-8px) scale(1.1,.88);opacity:1}70%{transform:translateY(3px) scale(.97,1.05)}100%{transform:none;opacity:1}}
+.bud{animation:bud .8s cubic-bezier(.3,1.1,.4,1) both}
+@keyframes gulpA{0%{transform:none}40%{transform:scale(1.14,.84)}65%{transform:scale(.95,1.06)}100%{transform:none}}
+@keyframes gulpB{0%{transform:none}40%{transform:scale(1.14,.84)}65%{transform:scale(.95,1.06)}100%{transform:none}}
+.gulpA{animation:gulpA .55s .5s cubic-bezier(.3,1.4,.5,1)}.gulpB{animation:gulpB .55s .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes slurp{0%{transform:none;opacity:1}16%{transform:translateY(6px) scale(1.035,.95)}45%{transform:translateY(-20px) scale(.62,.5);opacity:1}75%{transform:translateY(-52px) scale(.22,.14);opacity:.9}100%{transform:translateY(-66px) scale(.05,.035);opacity:0}}
+@keyframes spit{0%{transform:translateY(-66px) scale(.05,.035);opacity:0}30%{transform:translateY(-30px) scale(.4,.3);opacity:1}60%{transform:translateY(4px) scale(1.04,.95)}78%{transform:translateY(-2px) scale(.985,1.02)}100%{transform:none;opacity:1}}
+.slurp{animation:slurp .6s cubic-bezier(.45,0,.55,1) forwards}.spit{animation:spit .75s cubic-bezier(.25,.8,.35,1) both}
+@keyframes hiIn{0%{opacity:0;transform:translateY(6px) scale(.6)}60%{opacity:1;transform:translateY(-2px) scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes hiOut{to{opacity:0;transform:translateY(-6px) scale(.8)}}
+.hi{animation:hiIn .45s cubic-bezier(.3,1.4,.5,1) both,hiOut .3s 2.2s ease-in forwards}
+@keyframes drA{from{width:100%}to{width:0}}
+@keyframes drB{from{width:100%}to{width:0}}
+.drA{animation:drA 2.6s linear forwards}.drB{animation:drB 2.6s linear forwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade{animation:fadeIn .3s ease}
+@keyframes popIn{0%{opacity:0;transform:translateY(-10px) scale(.92)}60%{opacity:1;transform:scale(1.02)}100%{transform:none}}
+.popIn{animation:popIn .4s cubic-bezier(.3,1.4,.5,1)}
+</style>
+</helmet>
+<div style="position:relative;width:1280px;height:820px;overflow:hidden;background:#07080b;font-family:Inter,system-ui,sans-serif;color:#eef0f3;font-size:14px">
+
+<sc-if value="{{ fx }}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true">
+<div class="blob" style="{{ blob1 }}"></div>
+<div class="blob" style="{{ blob2 }}"></div>
+<sc-for list="{{ bubbles }}" as="b" hint-placeholder-count="10"><span class="bub" style="{{ b.style }}"></span></sc-for>
+</div>
+</sc-if>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="sacc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ P.a }}"></stop><stop offset="1" stop-color="{{ P.b }}"></stop></linearGradient>
+<linearGradient id="sarea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ P.a }}" stop-opacity=".45"></stop><stop offset="1" stop-color="{{ P.b }}" stop-opacity=".02"></stop></linearGradient>
+<filter id="goo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"></feGaussianBlur><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"></feColorMatrix><feComposite in="SourceGraphic" in2="g" operator="atop"></feComposite></filter>
+</defs>
+</svg>
+
+<div style="position:absolute;left:28px;top:24px;font-size:12px;color:#5f6672">SlimeUI 2.0 · Slime</div>
+
+<sc-if value="{{ introDrop }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;z-index:12;left:440px;top:210px;width:400px;height:240px;filter:url(#goo)" aria-hidden="true">
+<span class="fall" style="{{ dropStyle }}"></span>
+<span class="s1" style="{{ splash }}"></span><span class="s2" style="{{ splash }}"></span><span class="s3" style="{{ splashSm }}"></span><span class="s4" style="{{ splashSm }}"></span><span class="s5" style="{{ splashSm }}"></span><span class="s6" style="{{ splashSm }}"></span>
+</div>
+</sc-if>
+
+<sc-if value="{{ islandOn }}" hint-placeholder-val="{{ true }}">
+<button class="{{ islandClass }}" style="{{ islandStyle }}" onClick="{{ toggleHidden }}" aria-label="{{ islandAria }}">
+<sc-if value="{{ islandOpen }}" hint-placeholder-val="{{ false }}">
+<div class="popIn" style="display:flex;align-items:center;gap:13px;width:100%;padding:0 16px 0 11px;box-sizing:border-box">
+<div style="{{ islandIconStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ islandIconPath }}"></path></svg></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span class="fred" style="font-size:15px;font-weight:600;white-space:nowrap">{{ island.title }}</span><span style="font-size:12px;color:#9aa1ac;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ island.sub }}</span></div>
+<div style="width:46px;height:5px;border-radius:3px;background:#1f242c;overflow:hidden;flex:none"><div class="{{ drainClass }}" style="{{ drainStyle }}"></div></div>
+</div>
+</sc-if>
+<sc-if value="{{ islandLive }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display:flex;align-items:center;gap:10px;width:100%;padding:0 16px 0 9px;box-sizing:border-box;white-space:nowrap">
+<svg class="bobble" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="url(#sacc)"></path><ellipse class="eye" cx="9.4" cy="10.6" rx="1.35" ry="1.5" fill="{{ P.ink }}"></ellipse><ellipse class="eye" cx="14.6" cy="10.6" rx="1.35" ry="1.5" fill="{{ P.ink }}"></ellipse></svg>
+<span class="fred" style="font-size:14px;font-weight:600">Auto farm</span>
+<span style="font-size:12px;color:#9aa1ac">{{ taskShort }}</span>
+<div style="position:relative;flex:1;height:10px;border-radius:5px;background:#1f242c;overflow:hidden"><div style="{{ taskFillMini }}"></div></div>
+<span class="fred" style="{{ liveCount }}">{{ cycleText }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ islandIdle }}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="display:flex;align-items:center;gap:10px;padding:0 16px 0 9px;white-space:nowrap">
+<svg class="bobble" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="url(#sacc)"></path><ellipse class="eye" cx="9.4" cy="10.6" rx="1.35" ry="1.5" fill="{{ P.ink }}"></ellipse><ellipse class="eye" cx="14.6" cy="10.6" rx="1.35" ry="1.5" fill="{{ P.ink }}"></ellipse></svg>
+<span class="fred" style="font-size:15px;font-weight:600">Slime Hub</span>
+<span style="font-size:13px;color:#9aa1ac">{{ islandLabel }}</span>
+</div>
+</sc-if>
+</button>
+</sc-if>
+
+<div class="{{ winClass }}" style="{{ wrapStyle }}">
+<div style="position:absolute;inset:0;display:grid;grid-template-columns:228px minmax(0,1fr);background:#0c0e12;border:1px solid rgba(255,255,255,.08);border-radius:26px;overflow:hidden">
+<sc-if value="{{ contentOn }}" hint-placeholder-val="{{ true }}">
+
+<div style="background:#0a0c0f;border-right:1px solid #171a20;padding:18px 14px 14px;display:flex;flex-direction:column;gap:16px;min-height:0">
+<div class="stg" style="position:relative;display:flex;align-items:center;gap:11px;padding:0 4px">
+<svg class="bobble" width="42" height="42" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="url(#sacc)"></path><ellipse class="eye" cx="9.4" cy="10.6" rx="1.35" ry="1.5" fill="{{ P.ink }}"></ellipse><ellipse class="eye" cx="14.6" cy="10.6" rx="1.35" ry="1.5" fill="{{ P.ink }}"></ellipse><ellipse cx="8" cy="6.6" rx="2" ry="1.1" fill="#ffffff" opacity=".5"></ellipse></svg>
+<div style="display:flex;flex-direction:column;gap:0"><span class="fred" style="font-size:20px;font-weight:700;letter-spacing:-.01em">Slime Hub</span><span style="font-size:12px;color:#7d8491">Vox Seas · v2.0</span></div>
+<sc-if value="{{ hiOn }}" hint-placeholder-val="{{ false }}"><span class="hi fred" style="{{ hiStyle }}">Hi there!</span></sc-if>
+</div>
+<button class="hov press" onClick="{{ openPalette }}" style="display:flex;align-items:center;gap:10px;height:38px;padding:0 10px 0 12px;border-radius:19px;background:#12151b;border:1px solid #1d2129;color:#9aa1ac;font-size:13px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="flex:1">Search</span><span style="font-size:11px;padding:3px 7px;border-radius:10px;background:#1a1e25">Ctrl K</span>
+</button>
+<div class="stg" style="position:relative;display:flex;flex-direction:column;gap:6px">
+<div style="{{ gooStyle }}" aria-hidden="true">
+<div style="{{ blobMain }}"></div><div style="{{ blobTrail }}"></div><div style="{{ blobDrip }}"></div><div style="{{ blobDrip2 }}"></div>
+</div>
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<button class="navb" style="{{ t.style }}" onClick="{{ t.pick }}" aria-current="{{ t.current }}">
+<span class="{{ t.iconClass }}" style="display:flex">
+<sc-if value="{{ t.isHome }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"></path><path d="M5.5 9.5V20h13V9.5"></path><path d="M10 20v-5h4v5"></path></svg></sc-if>
+<sc-if value="{{ t.isFarm }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"></path></svg></sc-if>
+<sc-if value="{{ t.isTeleport }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></sc-if>
+<sc-if value="{{ t.isPlayer }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></sc-if>
+<sc-if value="{{ t.isSettings }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg></sc-if>
+</span>
+<span>{{ t.name }}</span>
+</button>
+</sc-for>
+</div>
+<div class="jelly" style="margin-top:auto;position:relative;overflow:hidden;display:flex;align-items:center;gap:11px;padding:12px;border-radius:18px;background:#11141a;border:1px solid #1b1f26">
+<div style="position:relative;width:34px;height:44px;flex:none;border-radius:10px 10px 12px 12px;background:#1a1e25;overflow:hidden">
+<div style="{{ keyFill }}"><svg class="waveMove" width="68" height="8" viewBox="0 0 68 8" preserveAspectRatio="none" style="position:absolute;left:0;top:-7px;display:block" aria-hidden="true"><path d="M0 8 Q8.5 0 17 4 T34 4 T51 4 T68 4 V8Z" fill="{{ P.a }}"></path></svg><span class="ibub" style="left:8px;width:4px;height:4px"></span><span class="ibub" style="left:20px;width:3px;height:3px;animation-delay:-1s"></span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:1px"><span class="fred" style="font-size:15px;font-weight:600">Premium key</span><span style="font-size:12px;color:#7d8491">23 days left</span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;min-height:0;position:relative">
+<div style="display:flex;align-items:center;gap:12px;padding:20px 22px 14px 26px">
+<div class="{{ ttlClass }}" style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="fred" style="font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.1">{{ tabTitle }}</span><span style="font-size:13px;color:#7d8491">{{ tabSub }}</span></div>
+<div style="{{ statusStyle }}"><span class="bobble" style="{{ statusDot }}"></span>{{ statusText }}</div>
+<button class="hov press" onClick="{{ toggleHidden }}" aria-label="Hide window, RightShift" style="height:36px;padding:0 13px 0 11px;border-radius:18px;display:flex;align-items:center;gap:7px;color:#c9ced6;border:1px solid #242932;font-size:13px;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>Hide</button>
+</div>
+
+<div style="flex:1;min-height:0;overflow:auto;padding:2px 22px 22px 26px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div class="stg" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<sc-for list="{{ statusTiles }}" as="s" hint-placeholder-count="4">
+<div class="jelly" style="position:relative;overflow:hidden;padding:13px 14px;border-radius:20px;background:#11141a;border:1px solid #1b1f26;display:flex;flex-direction:column;gap:6px;min-width:0">
+<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;color:#9aa1ac">{{ s.label }}</span><span style="{{ s.dot }}"></span></div>
+<span class="fred" style="font-size:24px;font-weight:700;line-height:1;white-space:nowrap">{{ s.value }}<span style="font-size:12px;font-weight:500;color:#7d8491;margin-left:3px">{{ s.unit }}</span></span>
+<span style="font-size:11.5px;color:#7d8491;white-space:nowrap">{{ s.sub }}</span>
+<div style="position:absolute;left:0;right:0;bottom:0;height:5px;background:#171b21"><div style="{{ s.bar }}"></div></div>
+</div>
+</sc-for>
+
+<div style="grid-column:span 2;position:relative;overflow:hidden;padding:15px 18px 0;border-radius:22px;background:#11141a;border:1px solid #1b1f26;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:#9aa1ac">Session</span><span style="font-size:12px;color:#7d8491">since you joined</span></div>
+<span class="fred" style="font-size:38px;font-weight:700;letter-spacing:-.01em;line-height:1">{{ timeText }}</span>
+<div style="position:relative;height:66px;margin:0 -18px">
+<svg width="100%" height="66" viewBox="0 0 300 66" preserveAspectRatio="none" aria-hidden="true" style="display:block"><path d="{{ chartArea }}" fill="url(#sarea)"></path><path d="{{ chartLine }}" fill="none" stroke="url(#sacc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></svg>
+<span class="ibub" style="left:30%;width:6px;height:6px;background:rgba(255,255,255,.35)"></span><span class="ibub" style="left:62%;width:5px;height:5px;background:rgba(255,255,255,.35);animation-delay:-1.1s"></span><span class="ibub" style="left:84%;width:4px;height:4px;background:rgba(255,255,255,.35);animation-delay:-.4s"></span>
+</div>
+</div>
+<div class="jelly" style="padding:15px 16px;border-radius:22px;background:#11141a;border:1px solid #1b1f26;display:flex;flex-direction:column;justify-content:space-between">
+<span style="font-size:13px;color:#9aa1ac">Tasks done</span>
+<span class="fred {{ numClass }}" style="font-size:36px;font-weight:700;line-height:1">{{ mobsText }}</span>
+<span style="{{ deltaStyle }}">{{ mobRate }}</span>
+</div>
+<div class="jelly" style="padding:15px 16px;border-radius:22px;background:#11141a;border:1px solid #1b1f26;display:flex;flex-direction:column;justify-content:space-between">
+<span style="font-size:13px;color:#9aa1ac">Money earned</span>
+<span class="fred {{ numClass }}" style="font-size:36px;font-weight:700;line-height:1">{{ moneyText }}</span>
+<span style="{{ deltaStyle }}">{{ moneyRate }}</span>
+</div>
+
+<div style="grid-column:span 2;padding:15px 18px;border-radius:22px;background:#11141a;border:1px solid #1b1f26;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#9aa1ac">Session goal</span><span class="fred" style="font-size:18px;font-weight:600">Finish 10 tasks</span></div><span class="fred" style="{{ questNum }}">{{ questText }}</span></div>
+<div style="position:relative;height:28px;border-radius:14px;background:#1a1e25;overflow:hidden"><div style="{{ questFill }}"><span class="ibub" style="left:20%;width:5px;height:5px"></span><span class="ibub" style="left:55%;width:4px;height:4px;animation-delay:-.8s"></span><span class="ibub" style="left:80%;width:6px;height:6px;animation-delay:-1.5s"></span></div></div>
+<span style="font-size:12px;color:#7d8491">Each game decides what a task is</span>
+</div>
+<div style="grid-column:span 2;padding:6px 4px;border-radius:22px;background:#11141a;border:1px solid #1b1f26">
+<sc-for list="{{ quick }}" as="item" hint-placeholder-count="3">
+<div style="{{ item.rowStyle }}">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:600">{{ item.label }}</span><span style="font-size:12px;color:#7d8491">{{ item.desc }}</span></div>
+<button class="press" onClick="{{ item.onClick }}" aria-pressed="{{ item.pressed }}" aria-label="{{ item.label }}" style="{{ item.trackStyle }}"><span class="{{ item.knobClass }}" style="{{ item.knobStyle }}"></span><sc-if value="{{ item.pressed }}" hint-placeholder-val="{{ false }}"><span class="dr1" style="{{ item.drop }}"></span><span class="dr2" style="{{ item.drop }}"></span><span class="dr3" style="{{ item.drop }}"></span></sc-if></button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isFarm }}" hint-placeholder-val="{{ false }}">
+<div class="stg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start">
+<div style="grid-column:span 2;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:22px;background:#11141a;border:1px solid #1b1f26">
+<div style="position:relative;width:58px;height:58px;flex:none">
+<svg class="{{ taskMascot }}" width="58" height="58" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="url(#sacc)"></path><ellipse class="eye" cx="9.4" cy="10.6" rx="1.35" ry="1.5" fill="{{ P.ink }}"></ellipse><ellipse class="eye" cx="14.6" cy="10.6" rx="1.35" ry="1.5" fill="{{ P.ink }}"></ellipse><path d="{{ taskMouth }}" fill="none" stroke="{{ P.ink }}" stroke-width=".8" stroke-linecap="round"></path><ellipse cx="8" cy="6.6" rx="2" ry="1.1" fill="#ffffff" opacity=".5"></ellipse></svg>
+<sc-if value="{{ doneOn }}" hint-placeholder-val="{{ false }}"><span class="{{ doneClass }} fred" style="{{ doneStyle }}">+1</span></sc-if>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:9px;min-width:0">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:12px;color:#7d8491">Now doing</span><span class="fred" style="font-size:19px;font-weight:600;white-space:nowrap">{{ taskText }}</span><span class="fred" style="margin-left:auto;font-size:14px;font-weight:600;color:#9aa1ac">{{ taskTime }}</span></div>
+<div style="position:relative;height:14px;border-radius:7px;background:#1a1e25;overflow:hidden"><div style="{{ taskFill }}"><svg class="waveMove" width="200%" height="14" viewBox="0 0 200 14" preserveAspectRatio="none" style="position:absolute;left:0;top:0;opacity:.35" aria-hidden="true"><path d="M0 8 Q12.5 2 25 8 T50 8 T75 8 T100 8 T125 8 T150 8 T175 8 T200 8 V14 H0Z" fill="#ffffff"></path></svg></div></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ taskSteps }}" as="ts" hint-placeholder-count="4"><span style="{{ ts.style }}">{{ ts.name }}</span></sc-for></div>
+</div>
+<button class="press" onClick="{{ pauseTask }}" style="{{ targetPill }}">{{ targetText }}</button>
+</div>
+<div style="border-radius:22px;background:#11141a;border:1px solid #1b1f26;padding:6px 4px">
+<sc-for list="{{ combat }}" as="item" hint-placeholder-count="3">
+<div style="{{ item.rowStyle }}">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:600">{{ item.label }}</span><span style="font-size:12px;color:#7d8491">{{ item.desc }}</span></div>
+<button class="press" onClick="{{ item.onClick }}" aria-pressed="{{ item.pressed }}" aria-label="{{ item.label }}" style="{{ item.trackStyle }}"><span class="{{ item.knobClass }}" style="{{ item.knobStyle }}"></span><sc-if value="{{ item.pressed }}" hint-placeholder-val="{{ false }}"><span class="dr1" style="{{ item.drop }}"></span><span class="dr2" style="{{ item.drop }}"></span><span class="dr3" style="{{ item.drop }}"></span></sc-if></button>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="border-radius:22px;background:#11141a;border:1px solid #1b1f26;padding:15px 16px;display:flex;flex-direction:column;gap:11px">
+<span style="font-size:14px;font-weight:600">Target priority</span>
+<div style="position:relative;display:flex;padding:4px;border-radius:18px;background:#0b0d11;border:1px solid #1a1e25">
+<div style="{{ segIndicator }}"></div>
+<sc-for list="{{ segs }}" as="sg" hint-placeholder-count="3"><button class="press" onClick="{{ sg.pick }}" aria-pressed="{{ sg.active }}" style="{{ sg.style }}">{{ sg.name }}</button></sc-for>
+</div>
+</div>
+<sc-for list="{{ farmSliders }}" as="item" hint-placeholder-count="1">
+<div style="border-radius:22px;background:#11141a;border:1px solid #1b1f26;padding:15px 16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14px;font-weight:600">{{ item.label }}</span><span class="fred" style="font-size:18px;font-weight:600">{{ item.display }} <span style="font-size:12px;color:#7d8491">{{ item.unit }}</span></span></div>
+<div style="position:relative;height:10px;border-radius:5px;background:#1a1e25"><div style="{{ item.fillStyle }}"></div><span style="{{ item.thumbStyle }}"></span><input class="range" type="range" aria-label="{{ item.label }}" min="{{ item.min }}" max="{{ item.max }}" value="{{ item.value }}" onChange="{{ item.onChange }}"></div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTeleport }}" hint-placeholder-val="{{ false }}">
+<div class="stg" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<sc-for list="{{ islands }}" as="isl" hint-placeholder-count="6">
+<div class="jelly" style="border-radius:22px;background:#11141a;border:1px solid #1b1f26;padding:14px;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div style="position:relative;height:72px;border-radius:16px;overflow:hidden;background:{{ isl.sky }}">
+<div style="position:absolute;left:0;right:0;bottom:0;height:24px;background:{{ isl.sea }}"></div>
+<div style="{{ isl.land }}"></div>
+<span class="fred" style="position:absolute;right:10px;top:8px;font-size:12px;font-weight:600;color:#ffffff">{{ isl.lv }}</span>
+<sc-if value="{{ isl.here }}" hint-placeholder-val="{{ false }}"><span class="bobble" style="position:absolute;left:10px;top:8px;padding:2px 8px;border-radius:10px;background:#0c0e12;font-size:11px;font-weight:600;color:#74f0bd">You are here</span></sc-if>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="fred" style="font-size:16px;font-weight:600;white-space:nowrap">{{ isl.name }}</span><button class="press" onClick="{{ isl.go }}" aria-label="{{ isl.aria }}" style="{{ isl.btn }}">{{ isl.btnText }}</button></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPlayer }}" hint-placeholder-val="{{ false }}">
+<div class="stg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ playerSliders }}" as="item" hint-placeholder-count="2">
+<div style="border-radius:22px;background:#11141a;border:1px solid #1b1f26;padding:15px 16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14px;font-weight:600">{{ item.label }}</span><span class="fred" style="font-size:18px;font-weight:600">{{ item.display }} <span style="font-size:12px;color:#7d8491">{{ item.unit }}</span></span></div>
+<div style="position:relative;height:10px;border-radius:5px;background:#1a1e25"><div style="{{ item.fillStyle }}"></div><span style="{{ item.thumbStyle }}"></span><input class="range" type="range" aria-label="{{ item.label }}" min="{{ item.min }}" max="{{ item.max }}" value="{{ item.value }}" onChange="{{ item.onChange }}"></div>
+</div>
+</sc-for>
+</div>
+<div style="border-radius:22px;background:#11141a;border:1px solid #1b1f26;padding:6px 4px">
+<sc-for list="{{ playerToggles }}" as="item" hint-placeholder-count="2">
+<div style="{{ item.rowStyle }}">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:600">{{ item.label }}</span><span style="font-size:12px;color:#7d8491">{{ item.desc }}</span></div>
+<button class="press" onClick="{{ item.onClick }}" aria-pressed="{{ item.pressed }}" aria-label="{{ item.label }}" style="{{ item.trackStyle }}"><span class="{{ item.knobClass }}" style="{{ item.knobStyle }}"></span><sc-if value="{{ item.pressed }}" hint-placeholder-val="{{ false }}"><span class="dr1" style="{{ item.drop }}"></span><span class="dr2" style="{{ item.drop }}"></span><span class="dr3" style="{{ item.drop }}"></span></sc-if></button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+<div class="stg" style="display:flex;flex-direction:column;gap:12px">
+<div style="border-radius:22px;background:#11141a;border:1px solid #1b1f26;padding:15px 16px;display:flex;flex-direction:column;gap:13px">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Slime colour</span><span style="font-size:12px;color:#7d8491">Tints the mascot, toggles, bars and the island</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="4"><button class="press" onClick="{{ sw.pick }}" aria-pressed="{{ sw.active }}" style="{{ sw.box }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c5.2 0 9 3.7 9 8.7 0 3.1-1.5 4.6-1.5 6.7 0 1.9.8 3-.6 3.9-1.6 1-2.5-1-3.9-1-1.6 0-2 2.1-4.1 1.7-1.9-.4-1.2-2.5-2.6-3.5C5 17.8 3 16.2 3 11.4 3 6.2 6.9 2.5 12 2.5z" fill="{{ sw.c }}"></path></svg><span class="fred" style="font-size:14px;font-weight:600">{{ sw.name }}</span></button></sc-for>
+</div>
+</div>
+<div style="border-radius:22px;background:#11141a;border:1px solid #1b1f26;padding:6px 4px">
+<sc-for list="{{ settingsRows }}" as="item" hint-placeholder-count="2">
+<div style="{{ item.rowStyle }}">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:600">{{ item.label }}</span><span style="font-size:12px;color:#7d8491">{{ item.desc }}</span></div>
+<button class="press" onClick="{{ item.onClick }}" aria-pressed="{{ item.pressed }}" aria-label="{{ item.label }}" style="{{ item.trackStyle }}"><span class="{{ item.knobClass }}" style="{{ item.knobStyle }}"></span><sc-if value="{{ item.pressed }}" hint-placeholder-val="{{ false }}"><span class="dr1" style="{{ item.drop }}"></span><span class="dr2" style="{{ item.drop }}"></span><span class="dr3" style="{{ item.drop }}"></span></sc-if></button>
+</div>
+</sc-for>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-top:1px solid #1a1e25">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Intro</span><span style="font-size:12px;color:#7d8491">A slime drop splashes and the window jiggles open</span></div>
+<button class="hov press" onClick="{{ replay }}" style="height:34px;padding:0 16px;border-radius:17px;border:1px solid #242932;font-size:13px;font-weight:600">Replay</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ palette }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="position:absolute;inset:0;z-index:6;background:rgba(7,8,11,.72)">
+<button onClick="{{ closePalette }}" aria-label="Close search" style="position:absolute;inset:0;cursor:default"></button>
+<div class="popIn" style="position:absolute;left:50%;top:34px;margin-left:-240px;width:480px;background:#101318;border:1px solid #242932;border-radius:22px;overflow:hidden">
+<div style="display:flex;align-items:center;gap:12px;padding:0 16px;height:54px;border-bottom:1px solid #1c2027">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7d8491" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input value="{{ query }}" onChange="{{ onQuery }}" onKeyDown="{{ onKey }}" autoFocus="{{ true }}" placeholder="Search features, tabs, islands" aria-label="Search commands" style="flex:1;height:100%;background:none;border:0;outline:none;font-size:15px;color:#eef0f3">
+<span style="font-size:11px;padding:3px 7px;border-radius:10px;background:#1a1e25;color:#9aa1ac">Esc</span>
+</div>
+<div style="padding:6px;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="5"><button onClick="{{ r.run }}" style="{{ r.style }}"><span style="flex:1;font-size:14px">{{ r.title }}</span><span style="font-size:12px;color:#7d8491">{{ r.group }}</span><span style="{{ r.rightStyle }}">{{ r.right }}</span></button></sc-for>
+<sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 12px;font-size:13px;color:#7d8491">Nothing matches that. Try farm or chest.</div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<div style="{{ moveBar }}" aria-hidden="true"></div>
+</div>
+
+<div style="position:absolute;left:28px;bottom:20px">
+<button class="hov press" onClick="{{ replay }}" style="display:flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:16px;border:1px solid #1d2129;font-size:12px;font-weight:600;color:#9aa1ac"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>Replay intro</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"enum","options":["Slime","Berry","Honey","Ocean"],"default":"Slime"},"$preview":{"width":1280,"height":820}}'>
+var PAL = {
+  Slime: { a: '#3ddc97', b: '#22d3ee', ink: '#03140e', soft: 'rgba(61,220,151,.12)', line: 'rgba(61,220,151,.32)', text: '#74f0bd' },
+  Berry: { a: '#ff6fb1', b: '#b07bff', ink: '#2a0618', soft: 'rgba(255,111,177,.12)', line: 'rgba(255,111,177,.34)', text: '#ffa3cf' },
+  Honey: { a: '#ffc23d', b: '#ff8a3d', ink: '#2a1500', soft: 'rgba(255,194,61,.12)', line: 'rgba(255,194,61,.34)', text: '#ffd98a' },
+  Ocean: { a: '#4fb8ff', b: '#57e3e0', ink: '#03182a', soft: 'rgba(79,184,255,.12)', line: 'rgba(79,184,255,.34)', text: '#9ad6ff' }
+};
+var FEAT = { autoFarm: ['Auto farm', 'Attack the nearest quest mob'], autoQuest: ['Auto quest', 'Take and turn in quests'], standAbove: ['Stand above', 'Hover over the target'], autoChest: ['Auto chest', 'Collect chests on this island'], infJump: ['Infinite jump', 'Jump again in mid-air'], antiAfk: ['Anti AFK', 'Stay connected while idle'] };
+var ORDER = ['autoFarm', 'autoQuest', 'standAbove', 'autoChest', 'infJump', 'antiAfk'];
+var TABS = [['home', 'Home', 'How your session is going'], ['farm', 'Auto farm', 'Combat, targeting and loot'], ['teleport', 'Teleport', 'Hop between islands'], ['player', 'Player', 'Movement tweaks'], ['settings', 'Settings', 'Colours and behaviour']];
+var ISLANDS = [['Starter Island', 'Lv 1', '#8fd3ff', '#3a8fd1', '#f1d79b'], ['Pirate Cove', 'Lv 15', '#ffb38a', '#2e6ea8', '#c99a5b'], ['Desert Ruins', 'Lv 40', '#ffd38a', '#2f7fb8', '#e8b86a'], ['Frost Peak', 'Lv 75', '#cfe9ff', '#4a87c4', '#eef6ff'], ['Sky Temple', 'Lv 120', '#c9b8ff', '#5b6fd1', '#f3e7c2'], ['Volcano Rim', 'Lv 180', '#ff8a6a', '#5a3a6e', '#3a2a2e']];
+var MOBS = [['Bandit', 'Lv 12'], ['Bandit Scout', 'Lv 13'], ['Bandit', 'Lv 12'], ['Bandit Brute', 'Lv 15']];
+var SPARK = [30, 42, 36, 50, 46, 58, 52, 64, 60, 72, 66, 78, 74, 86, 82, 92];
+var SEGS = ['Nearest', 'Strongest', 'Quest'];
+var STEPS = [['Find', 'Finding a target'], ['Move', 'Moving there'], ['Work', 'Working on it'], ['Collect', 'Collecting rewards']];
+var SPR = 'cubic-bezier(.34,1.56,.64,1)';
+var BUBS = [[60, 14, 0], [180, 8, 4], [300, 20, 7], [420, 10, 2], [560, 16, 9], [700, 9, 5], [820, 22, 1], [940, 12, 6], [1060, 18, 3], [1180, 10, 8]];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.tm = [];
+    this.state = {
+      tab: 'home', tabN: 0, accent: null,
+      on: { autoFarm: true, autoQuest: true, standAbove: true, autoChest: false, infJump: false, antiAfk: true },
+      speed: 180, walk: 16, jump: 50, target: 'Quest', cur: 1,
+      secs: 5047, mobs: 317, money: 2412000, hp: 100, mobI: 0, hist: SPARK.slice(), dmg: 0, dmgN: 0, killN: 0, fps: 60, ping: 48, step: 0, prog: 0, cycles: 37, cycleN: 0, taskSecs: 72, paused: false,
+      island: null, nid: 0, hidden: false, hideN: 0, hideAnim: false, notify: true, fx: true,
+      stage: 0, introN: 0, hi: false,
+      palette: false, query: '', sel: 0
+    };
+  }
+  componentDidMount() { this.iv = setInterval(() => this.tick(), 1000); this.intro(); }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.it); this.tm.forEach(clearTimeout); }
+  intro() {
+    this.tm.forEach(clearTimeout); this.tm = [];
+    this.setState({ stage: 0, introN: this.state.introN + 1, hidden: false, hideN: 0, palette: false, island: null, hi: false });
+    var at = (ms, fn) => this.tm.push(setTimeout(fn, ms));
+    at(900, () => this.setState({ stage: 1 }));
+    at(1550, () => this.setState({ stage: 2, hi: true }));
+    at(2300, () => this.setState({ stage: 3 }));
+    at(3200, () => this.setState({ stage: 4 }));
+    at(4200, () => this.setState({ hi: false }));
+  }
+  tick() {
+    var s = this.state, n = { secs: s.secs + 1, fps: 57 + Math.floor(Math.random() * 4), ping: 42 + Math.floor(Math.random() * 14) };
+    if (s.on.autoFarm && !s.paused && s.stage >= 2) {
+      var pr = s.prog + 22 + Math.floor(Math.random() * 18); n.taskSecs = s.taskSecs + 1;
+      if (pr >= 100) { n.prog = 0; n.step = (s.step + 1) % 4; if (n.step === 0) { n.cycles = s.cycles + 1; n.cycleN = s.cycleN + 1; n.mobs = s.mobs + 1; n.money = s.money + 3750; n.killN = s.killN + 1; } } else n.prog = pr;
+    }
+    if (s.secs % 3 === 0) { var h = s.hist.slice(1); h.push(s.on.autoFarm ? 55 + Math.floor(Math.random() * 42) : 8 + Math.floor(Math.random() * 14)); n.hist = h; }
+    this.setState(n);
+  }
+  pal() { return PAL[this.state.accent || this.props.accent || 'Slime'] || PAL.Slime; }
+  notify(title, sub, ok, force) { if (!this.state.notify && !force) return; clearTimeout(this.it); this.setState({ island: { title: title, sub: sub, ok: ok }, nid: this.state.nid + 1 }); this.it = setTimeout(() => this.setState({ island: null }), 2600); }
+  toggle(k) { var on = Object.assign({}, this.state.on); on[k] = !on[k]; this.setState({ on: on }); this.notify(FEAT[k][0] + (on[k] ? ' on' : ' off'), on[k] ? FEAT[k][1] : 'Stopped', on[k]); }
+  teleport(i) { this.setState({ cur: i }); this.notify('Teleporting', ISLANDS[i][0] + ' · ' + this.state.speed + ' studs/s', true); }
+  setTab(key) { if (key === this.state.tab) return; this.setState({ tab: key, tabN: this.state.tabN + 1 }); }
+  cmds() {
+    var s = this.state, out = [];
+    ORDER.forEach((k) => out.push({ title: FEAT[k][0], group: 'Toggle', right: s.on[k] ? 'On' : 'Off', hot: !!s.on[k], run: () => this.toggle(k) }));
+    TABS.forEach((t) => out.push({ title: 'Open ' + t[1], group: 'Tab', right: '', hot: false, run: () => this.setTab(t[0]) }));
+    ISLANDS.forEach((x, i) => out.push({ title: 'Teleport to ' + x[0], group: 'Teleport', right: 'Go', hot: false, run: () => this.teleport(i) }));
+    out.push({ title: 'Replay intro', group: 'Look', right: '', hot: false, run: () => this.intro() });
+    var q = s.query.trim().toLowerCase();
+    return (q ? out.filter((c) => c.title.toLowerCase().indexOf(q) >= 0) : out.slice(0, 6)).slice(0, 7);
+  }
+  runCmd(c) { this.setState({ palette: false, query: '', sel: 0 }); c.run(); }
+  fmtTime(t) { var h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, x = t % 60, p = (v) => (v < 10 ? '0' : '') + v; return p(h) + ':' + p(m) + ':' + p(x); }
+  renderVals() {
+    var s = this.state, P = this.pal(), st = s.stage;
+    var grad = 'linear-gradient(135deg,' + P.a + ',' + P.b + ')';
+    var idx = Math.max(0, TABS.findIndex((t) => t[0] === s.tab)), y = idx * 48;
+    var par = (n, a, b) => (n % 2 ? b : a);
+    var farming = !!s.on.autoFarm, count = ORDER.filter((k) => s.on[k]).length, mob = MOBS[s.mobI], hp = Math.max(0, s.hp), q = s.mobs % 10;
+    var mkT = (key, label, desc, on, fn, i) => ({
+      label: label, desc: desc, pressed: on, onClick: fn,
+      rowStyle: 'display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 14px;' + (i ? 'border-top:1px solid #1a1e25;' : ''),
+      trackStyle: 'position:relative;flex:none;width:48px;height:28px;border-radius:14px;background:' + (on ? grad : '#232831') + ';transition:background .35s',
+      knobStyle: 'position:absolute;top:4px;left:' + (on ? 24 : 4) + 'px;width:20px;height:20px;border-radius:50%;background:' + (on ? P.ink : '#c9ced6') + ';transition:left .45s ' + SPR + ',background .3s',
+      knobClass: on ? 'sqA' : 'sqB',
+      drop: 'position:absolute;left:30px;top:9px;width:8px;height:8px;border-radius:50%;background:' + P.a + ';pointer-events:none'
+    });
+    var rows = (keys) => keys.map((k, i) => mkT(k, FEAT[k][0], FEAT[k][1], !!s.on[k], () => this.toggle(k), i));
+    var mkS = (key, label, min, max, unit) => { var v = s[key], pct = Math.round((v - min) / (max - min) * 100); return { label: label, min: min, max: max, value: v, display: v, unit: unit,
+      fillStyle: 'position:absolute;left:0;top:0;bottom:0;width:' + pct + '%;border-radius:5px;background:' + grad,
+      thumbStyle: 'position:absolute;top:-7px;left:calc(' + pct + '% - 12px);width:24px;height:24px;border-radius:50%;background:#eef0f3;box-sizing:border-box;border:4px solid ' + P.a + ';pointer-events:none;transition:transform .2s',
+      onChange: (e) => { var o = {}; o[key] = +e.target.value; this.setState(o); } }; };
+    var pts = s.hist.map((v, i) => [i * 20, 62 - v * 0.52]);
+    var smooth = 'M' + pts[0][0] + ' ' + pts[0][1].toFixed(1);
+    for (var i = 1; i < pts.length; i++) { var p0 = pts[i - 1], p1 = pts[i], mx = (p0[0] + p1[0]) / 2; smooth += ' C' + mx + ' ' + p0[1].toFixed(1) + ' ' + mx + ' ' + p1[1].toFixed(1) + ' ' + p1[0] + ' ' + p1[1].toFixed(1); }
+    var isl = s.island, live = !isl && !s.hidden && farming;
+    var iw = isl ? 384 : (s.hidden ? 270 : (live ? 350 : 240)), ih = isl ? 64 : 44;
+    var cmds = s.palette ? this.cmds() : [], sel = Math.min(s.sel, Math.max(0, cmds.length - 1));
+    var segIdx = Math.max(0, SEGS.indexOf(s.target));
+    var dot = (c) => 'width:9px;height:9px;border-radius:50%;background:' + c;
+    var barS = (pct) => 'height:100%;width:' + pct + '%;background:' + grad + ';border-radius:0 3px 3px 0;transition:width .5s ' + SPR;
+
+    return {
+      P: P, fx: s.fx,
+      blob1: 'left:-120px;top:420px;width:460px;height:420px;background:' + P.a + ';opacity:.06',
+      blob2: 'right:-140px;top:-120px;width:420px;height:400px;background:' + P.b + ';opacity:.05;animation-delay:-8s;animation-duration:22s',
+      bubbles: BUBS.map((b, i) => ({ style: 'left:' + b[0] + 'px;width:' + b[1] + 'px;height:' + b[1] + 'px;border:1.5px solid ' + P.line + ';background:' + P.soft + ';animation-delay:-' + b[2] + 's;animation-duration:' + (11 + (i % 4) * 2) + 's' })),
+
+      introDrop: st <= 1,
+      dropStyle: 'position:absolute;left:178px;top:150px;width:44px;height:52px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:' + grad,
+      splash: 'position:absolute;left:188px;top:186px;width:24px;height:24px;border-radius:50%;background:' + P.a,
+      splashSm: 'position:absolute;left:192px;top:190px;width:16px;height:16px;border-radius:50%;background:' + P.b,
+
+      winClass: st === 1 ? 'grow' : (st === 4 && s.hideN ? (s.hidden ? 'slurp' : 'spit') : ''),
+      wrapStyle: 'position:absolute;left:160px;top:104px;width:960px;height:620px;border-radius:26px;transform-origin:' + (st <= 3 ? '50% 50%' : '50% 0') + ';' + (st < 1 ? 'opacity:0;pointer-events:none;' : '') + (st === 4 && s.hidden ? 'pointer-events:none;' : '') + (st === 4 ? 'will-change:transform,opacity;' : ''),
+      contentOn: st >= 2,
+      gooStyle: 'position:absolute;inset:0;pointer-events:none;' + (s.hideAnim ? '' : 'filter:url(#goo);'),
+      moveBar: 'position:absolute;left:50%;bottom:-18px;margin-left:-60px;width:120px;height:6px;border-radius:3px;background:#262a31;transition:opacity .3s;opacity:' + (st >= 3 && !s.hidden ? 1 : 0),
+      replay: () => this.intro(),
+      hiOn: s.hi && st >= 2,
+      hiStyle: 'position:absolute;left:44px;top:-14px;padding:4px 10px;border-radius:12px 12px 12px 4px;background:' + grad + ';color:' + P.ink + ';font-size:13px;font-weight:600;white-space:nowrap',
+
+      tabs: TABS.map((t, i) => ({ name: t[1], current: i === idx ? 'page' : 'false', isHome: t[0] === 'home', isFarm: t[0] === 'farm', isTeleport: t[0] === 'teleport', isPlayer: t[0] === 'player', isSettings: t[0] === 'settings', pick: () => this.setTab(t[0]),
+        iconClass: i === idx ? par(s.tabN, 'sqA', 'sqB') : '',
+        style: 'position:relative;z-index:1;display:flex;align-items:center;gap:12px;height:42px;width:100%;padding:0 14px;border-radius:21px;font-family:Fredoka,Inter,sans-serif;font-size:16px;font-weight:' + (i === idx ? 600 : 500) + ';color:' + (i === idx ? P.ink : '#9aa1ac') + ';transition:color .25s' })),
+      blobMain: 'position:absolute;left:0;right:0;top:' + y + 'px;height:42px;border-radius:21px;background:' + grad + ';transition:top .45s ' + SPR,
+      blobTrail: 'position:absolute;left:10px;right:10px;top:' + (y + 4) + 'px;height:34px;border-radius:17px;background:' + grad + ';transition:top .75s cubic-bezier(.6,0,.2,1)',
+      blobDrip: 'position:absolute;left:32px;top:' + (y + 30) + 'px;width:16px;height:18px;border-radius:50%;background:' + P.a + ';transition:top .95s cubic-bezier(.3,1.5,.5,1)',
+      blobDrip2: 'position:absolute;left:148px;top:' + (y + 32) + 'px;width:11px;height:13px;border-radius:50%;background:' + P.b + ';transition:top 1.1s cubic-bezier(.3,1.5,.5,1)',
+      keyFill: 'position:absolute;left:0;right:0;bottom:0;height:77%;background:' + grad,
+
+      ttlClass: par(s.tabN, 'ttlA', 'ttlB'), tabTitle: TABS[idx][1], tabSub: TABS[idx][2],
+      isHome: s.tab === 'home', isFarm: s.tab === 'farm', isTeleport: s.tab === 'teleport', isPlayer: s.tab === 'player', isSettings: s.tab === 'settings',
+      statusStyle: 'display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;font-size:13px;font-weight:600;' + (count ? 'background:' + P.soft + ';border:1px solid ' + P.line + ';color:' + P.text : 'background:#14171d;border:1px solid #1d2129;color:#9aa1ac'),
+      statusDot: 'display:block;width:9px;height:9px;border-radius:50%;background:' + (count ? P.a : '#5f6672'),
+      statusText: count ? count + ' running' : 'Resting',
+
+      statusTiles: [
+        { label: 'FPS', value: String(s.fps), unit: '', sub: s.fps >= 55 ? 'Smooth' : 'A bit slow', dot: dot(s.fps >= 55 ? P.a : '#ffc23d'), bar: barS(Math.round(s.fps / 60 * 100)) },
+        { label: 'Ping', value: String(s.ping), unit: 'ms', sub: 'Stable', dot: dot(s.ping < 80 ? P.a : '#ffc23d'), bar: barS(Math.max(10, 100 - s.ping)) },
+        { label: 'Key', value: '23', unit: 'days', sub: 'Premium', dot: dot('#ffc23d'), bar: barS(77) },
+        { label: 'Executor', value: 'Ready', unit: '', sub: 'Potassium', dot: dot(P.a), bar: barS(100) }
+      ],
+      timeText: this.fmtTime(s.secs), chartLine: smooth, chartArea: smooth + ' L300 66 L0 66 Z',
+      mobsText: s.mobs.toLocaleString('en-US'), moneyText: (s.money / 1e6).toFixed(2) + 'M', numClass: par(s.killN, 'numA', 'numB'),
+      mobRate: farming ? '+20 per minute' : 'Paused', moneyRate: farming ? '+75K per minute' : 'Paused',
+      deltaStyle: 'font-size:12px;font-weight:600;color:' + (farming ? P.text : '#7d8491'),
+      questText: q + '/10', questNum: 'font-size:24px;font-weight:700;color:' + P.text,
+      questFill: 'position:absolute;left:0;top:0;bottom:0;width:' + Math.max(8, q * 10) + '%;border-radius:14px;background:' + grad + ';transition:width .7s ' + SPR,
+      quick: rows(['autoFarm', 'autoQuest', 'standAbove']),
+
+      taskText: !farming ? 'Nothing running' : (s.paused ? 'Paused' : STEPS[s.step][1]),
+      taskShort: !farming ? 'Off' : (s.paused ? 'Paused' : STEPS[s.step][0]),
+      taskTime: this.fmtTime(s.taskSecs).slice(3),
+      taskMascot: farming && !s.paused ? 'bobble' : '',
+      taskMouth: farming && !s.paused ? 'M10.6 13.9c.9.6 1.9.6 2.8 0' : 'M10.8 14.2h2.4',
+      taskFill: 'position:absolute;left:0;top:0;bottom:0;width:' + (farming ? Math.max(6, s.prog) : 0) + '%;border-radius:7px;overflow:hidden;background:' + grad + ';transition:width .5s ' + SPR,
+      taskFillMini: 'position:absolute;left:0;top:0;bottom:0;width:' + s.prog + '%;border-radius:5px;background:' + grad + ';transition:width .5s ' + SPR,
+      taskSteps: STEPS.map((x, i) => ({ name: x[0], style: 'height:26px;padding:0 11px;border-radius:13px;display:flex;align-items:center;font-family:Fredoka,Inter,sans-serif;font-size:13px;font-weight:600;transition:background .3s,color .3s;' + (farming && i === s.step ? 'background:' + P.soft + ';border:1px solid ' + P.line + ';color:' + P.text : 'border:1px solid #1d2129;color:' + (farming && i < s.step ? '#9aa1ac' : '#5f6672')) })),
+      doneOn: s.cycleN > 0 && farming, doneClass: par(s.cycleN, 'dmgA', 'dmgB'), doneStyle: 'position:absolute;left:38px;top:-12px;font-size:16px;font-weight:700;color:' + P.text,
+      cycleText: '×' + s.cycles,
+      pauseTask: () => { if (!farming) { this.setState({ paused: false }); this.toggle('autoFarm'); } else this.setState({ paused: !s.paused }); },
+      targetPill: 'flex:none;height:36px;padding:0 16px;border-radius:18px;display:flex;align-items:center;font-family:Fredoka,Inter,sans-serif;font-size:14px;font-weight:600;' + (farming && !s.paused ? 'background:#1a1e25;color:#eef0f3;border:1px solid #2a2f37' : 'background:' + grad + ';color:' + P.ink),
+      targetText: !farming ? 'Start' : (s.paused ? 'Resume' : 'Pause'),
+      combat: rows(['autoFarm', 'autoQuest', 'standAbove', 'autoChest']),
+      segs: SEGS.map((n, i) => ({ name: n, active: i === segIdx, pick: () => this.setState({ target: n }), style: 'position:relative;z-index:1;flex:1;height:34px;border-radius:15px;text-align:center;font-family:Fredoka,Inter,sans-serif;font-size:14px;font-weight:600;color:' + (i === segIdx ? P.ink : '#9aa1ac') + ';transition:color .25s' })),
+      segIndicator: 'position:absolute;top:4px;left:4px;height:34px;width:calc((100% - 8px) / 3);border-radius:15px;background:' + grad + ';transform:translateX(' + (segIdx * 100) + '%);transition:transform .5s ' + SPR,
+      farmSliders: [mkS('speed', 'Tween speed', 50, 350, 'studs/s')],
+
+      islands: ISLANDS.map((x, i) => ({ name: x[0], lv: x[1], here: i === s.cur, aria: 'Teleport to ' + x[0],
+        sky: 'linear-gradient(180deg,' + x[2] + ',#ffffff22)', sea: x[3],
+        land: 'position:absolute;left:30%;bottom:14px;width:40%;height:30px;border-radius:50% 50% 8px 8px / 100% 100% 8px 8px;background:' + x[4],
+        go: () => { if (i !== s.cur) this.teleport(i); }, btnText: i === s.cur ? 'Here' : 'Go',
+        btn: 'flex:none;height:32px;padding:0 15px;border-radius:16px;font-family:Fredoka,Inter,sans-serif;font-size:14px;font-weight:600;' + (i === s.cur ? 'background:' + P.soft + ';color:' + P.text + ';border:1px solid ' + P.line : 'background:' + grad + ';color:' + P.ink) })),
+
+      playerSliders: [mkS('walk', 'Walk speed', 16, 100, 'default 16'), mkS('jump', 'Jump power', 50, 200, 'default 50')],
+      playerToggles: rows(['infJump', 'antiAfk']),
+      swatches: Object.keys(PAL).map((n) => { var c = PAL[n], on = c === P; return { name: n, c: c.a, active: on, pick: () => { this.setState({ accent: n }); this.notify('Slime colour: ' + n, 'Your slime changed colour', true); },
+        box: 'display:flex;align-items:center;gap:10px;height:50px;padding:0 12px;border-radius:25px;background:' + (on ? c.soft : '#0d1014') + ';border:1px solid ' + (on ? c.line : '#1d2129') + ';transition:background .25s,border-color .25s' }; }),
+      settingsRows: [
+        mkT('fx', 'Background bubbles', 'Floating blobs and bubbles behind the window', s.fx, () => this.setState({ fx: !s.fx }), 0),
+        mkT('notify', 'Island notifications', 'Show feature changes in the top pill', s.notify, () => { var v = !s.notify; this.setState({ notify: v }); if (v) this.notify('Notifications on', 'Changes show up here', true, true); }, 1)
+      ],
+
+      islandOn: st >= 3, island: isl || { title: '', sub: '', ok: true },
+      islandOpen: !!isl, islandLive: live, islandIdle: !isl && !live,
+      islandClass: st === 3 ? 'bud' : (s.hideN ? par(s.hideN, 'gulpA', 'gulpB') : ''),
+      islandStyle: 'position:absolute;z-index:10;top:26px;left:' + (640 - iw / 2) + 'px;width:' + iw + 'px;height:' + ih + 'px;border-radius:' + (ih / 2) + 'px;background:#0c0e12;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:width .6s ' + SPR + ',height .6s ' + SPR + ',left .6s ' + SPR + ',border-radius .45s',
+      islandIconStyle: 'flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;' + (isl && isl.ok ? 'background:' + grad + ';color:' + P.ink : 'background:#232831;color:#c9ced6'),
+      islandIconPath: isl && !isl.ok ? 'M6 12h12' : 'M5 12.5l4.5 4.5L19 7.5',
+      liveCount: 'font-size:14px;font-weight:600;color:' + P.text,
+      drainClass: par(s.nid, 'drB', 'drA'), drainStyle: 'height:100%;border-radius:3px;background:' + grad,
+      islandLabel: s.hidden ? 'Tap to open' : count + ' running', islandAria: s.hidden ? 'Open Slime Hub' : 'Hide Slime Hub',
+      toggleHidden: () => { if (s.stage < 3) return; clearTimeout(this.ha); this.setState({ stage: 4, hidden: !s.hidden, hideN: s.hideN + 1, hideAnim: true, palette: false }); this.ha = setTimeout(() => this.setState({ hideAnim: false }), 850); },
+
+      palette: s.palette, query: s.query, noResults: s.palette && cmds.length === 0,
+      results: cmds.map((c, i) => ({ title: c.title, group: c.group, right: c.right, run: () => this.runCmd(c), style: 'display:flex;align-items:center;gap:12px;width:100%;height:42px;padding:0 12px;border-radius:14px;box-sizing:border-box;' + (i === sel ? 'background:#181c23;' : ''), rightStyle: 'min-width:28px;text-align:right;font-size:12px;font-weight:600;color:' + (c.hot ? P.text : '#7d8491') })),
+      openPalette: () => this.setState({ palette: true, query: '', sel: 0 }), closePalette: () => this.setState({ palette: false }),
+      onQuery: (e) => this.setState({ query: e.target.value, sel: 0 }),
+      onKey: (e) => { if (e.key === 'Escape') { this.setState({ palette: false }); return; } if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ sel: Math.min(sel + 1, cmds.length - 1) }); return; } if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ sel: Math.max(sel - 1, 0) }); return; } if (e.key === 'Enter' && cmds[sel]) this.runCmd(cmds[sel]); }
+    };
+  }
+}
+</script>
+</body>
+</html>

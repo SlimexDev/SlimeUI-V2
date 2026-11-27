@@ -1,0 +1,15 @@
+# Build order: later files use helpers defined in earlier ones
+Core.lua
+Icons.lua
+Util.lua
+Theme.lua
+Controls.lua
+Window.lua
+Elements.lua
+Island.lua
+Widgets.lua
+Extras.lua
+Settings.lua
+Intro.lua
+KeySystem.lua
+Init.lua

@@ -1059,7 +1059,7 @@ function Tab:Activity(o)
 end
 
 ---------------------------------------------------------------------
--- Places (teleport list): Slime = picture cards, Tech = sea chart + cards.
+-- Places (teleport list): Slime = picture cards, Tech = compact cards.
 -- Tab:Places({ Items = { { Name = "Starter Island", Sub = "Lv 1" }, ... }, Current = 1, Callback = function(item, i) end })
 ---------------------------------------------------------------------
 local PLACE_COLORS = {
@@ -1070,7 +1070,6 @@ local PLACE_COLORS = {
     { RGB(201, 184, 255), RGB(91, 111, 209), RGB(243, 231, 194) },
     { RGB(255, 138, 106), RGB(90, 58, 110), RGB(58, 42, 46) },
 }
-local MAP_SPOTS = { { 12, 72 }, { 28, 42 }, { 47, 66 }, { 63, 26 }, { 79, 52 }, { 90, 80 }, { 20, 22 }, { 55, 85 }, { 38, 18 } }
 
 function Tab:Places(o)
     o = o or {}
@@ -1081,73 +1080,7 @@ function Tab:Places(o)
     local cards, mapDots = {}, {}
     local host = self:_host()
 
-    local marker
-    if tech then
-        -- sea chart: faint grid, dashed route, diamond dots, a pulsing marker
-        local chart = UI.Card(host, { Name = "Chart", Height = 176, LayoutOrder = self:_next(), Fill = "Sidebar", Clip = true })
-        for i = 1, 40 do
-            New("Frame", { Position = UDim2.fromOffset(i * 24, 0), Size = UDim2.new(0, 1, 1, 0), BackgroundColor3 = WHITE, BackgroundTransparency = 0.965, BorderSizePixel = 0, Parent = chart })
-            if i < 8 then
-                New("Frame", { Position = UDim2.fromOffset(0, i * 24), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = WHITE, BackgroundTransparency = 0.965, BorderSizePixel = 0, Parent = chart })
-            end
-        end
-        Bind(Text({ Position = UDim2.fromOffset(14, 12), Size = UDim2.fromOffset(120, 14), Text = string.upper(o.Title or "Sea chart"), TextSize = 11, FontFace = S.Mono, Parent = chart }), { TextColor3 = "Sub" })
-        local spots = {}
-        for i, it in ipairs(items) do
-            local m = it.Map or MAP_SPOTS[(i - 1) % #MAP_SPOTS + 1]
-            spots[i] = m
-        end
-        -- dashed route between the places, drawn as short dashes
-        local route = New("Frame", { Name = "Route", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Parent = chart })
-        local function drawRoute()
-            route:ClearAllChildren()
-            local size = chart.AbsoluteSize / math.max(0.01, W.Scale.Scale)
-            for i = 2, #spots do
-                local a = Vector2.new(spots[i - 1][1] / 100 * size.X, spots[i - 1][2] / 100 * size.Y)
-                local b = Vector2.new(spots[i][1] / 100 * size.X, spots[i][2] / 100 * size.Y)
-                local d = b - a
-                local len = d.Magnitude
-                local steps = math.floor(len / 7)
-                for k = 0, steps - 1 do
-                    local p = a + d * ((k * 7 + 1.5) / len)
-                    local dash = New("Frame", {
-                        AnchorPoint = Vector2.new(0.5, 0.5),
-                        Position = UDim2.fromOffset(p.X, p.Y),
-                        Size = UDim2.fromOffset(3, 1.2),
-                        Rotation = math.deg(math.atan2(d.Y, d.X)),
-                        BackgroundTransparency = 0.68,
-                        BorderSizePixel = 0,
-                        Parent = route,
-                    })
-                    Bind(dash, { BackgroundColor3 = "A" })
-                end
-            end
-        end
-        task.defer(drawRoute)
-        for i, it in ipairs(items) do
-            local m = spots[i]
-            local holder = New("Frame", {
-                Position = UDim2.new(m[1] / 100, -4, m[2] / 100, -4),
-                Size = UDim2.fromOffset(160, 8),
-                BackgroundTransparency = 1,
-                Parent = chart,
-            })
-            local dot = New("Frame", { Size = UDim2.fromOffset(8, 8), Rotation = 45, BorderSizePixel = 0, Parent = holder }, { Corner(2) })
-            Text({ Position = UDim2.fromOffset(14, -4), Size = UDim2.fromOffset(140, 16), Text = it.Name, TextSize = 11, FontFace = S.Mono, TextColor3 = RGB(161, 167, 179), Parent = holder })
-            mapDots[i] = dot
-        end
-        marker = New("Frame", {
-            Name = "Marker",
-            AnchorPoint = Vector2.new(0.5, 0.5),
-            Size = UDim2.fromOffset(22, 22),
-            BackgroundTransparency = 1,
-            Parent = chart,
-        }, { Corner("full") })
-        local ms = Bind(Stroke(WHITE, 0.3, 1.5, marker), { Color = "A" })
-        Loop(marker, 1.2, { Size = UDim2.fromOffset(28, 28) })
-        Loop(ms, 1.2, { Transparency = 0.8 })
-        api._spots = spots
-    end
+    local marker -- Tech used to show a sea chart here; removed on request
 
     local grid = New("Frame", {
         Name = "Places",

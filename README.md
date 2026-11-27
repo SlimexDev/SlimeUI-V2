@@ -50,7 +50,7 @@ Every element takes `Flag` and `Callback`. Elements with a flag are saved by `Wi
 | `Tab:Counters({ { Name = "Tasks done" }, { Name = "Money", Format = "short" } })` | Counter cards. `api:Add(n)` updates the value and the rate per minute. |
 | `Tab:Goal({ Title = "Finish 10 tasks", Max = 10 })` | Session goal. |
 | `Tab:Activity()` | Activity log. `api:Log(text)`; toggles the player flips are logged too. |
-| `Tab:Places({ Items = { { Name, Sub } }, Current, Callback })` | Teleport cards (Slime) or a sea chart (Tech). |
+| `Tab:Places({ Items = { { Name, Sub } }, Current, Callback })` | Teleport cards: with a picture (Slime) or compact (Tech). |
 
 ## Window
 

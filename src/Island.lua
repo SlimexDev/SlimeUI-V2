@@ -201,7 +201,7 @@ function UI.RunningPill(parent, W, hide)
         local on = api.Count > 0
         pill.BackgroundColor3 = on and T.A or T.IdleBg
         pill.BackgroundTransparency = on and 0.88 or 0
-        st.Color = on and T.A or (S.Tech and RGB(38, 40, 45) or RGB(29, 33, 41))
+        st.Color = on and T.A or (S.Tech and RGB(50, 53, 61) or RGB(41, 46, 57))
         st.Transparency = on and 0.66 or 0
         txt.TextColor3 = on and T.AText or T.Label
         dot.BackgroundColor3 = on and T.A or (S.Tech and RGB(79, 85, 96) or RGB(95, 102, 114))
@@ -360,7 +360,7 @@ function UI.Island(W)
         AnchorPoint = Vector2.new(0, 0.5),
         Size = UDim2.fromOffset(80, tech and 9 or 10),
         BackgroundTransparency = tech and 1 or 0,
-        BackgroundColor3 = RGB(31, 36, 44),
+        BackgroundColor3 = RGB(43, 49, 60),
         BorderSizePixel = 0,
         ClipsDescendants = true,
         ZIndex = 47,
@@ -373,7 +373,7 @@ function UI.Island(W)
                 AnchorPoint = Vector2.new(1, 0),
                 Position = UDim2.new(1, -(12 - i) * 6, 0, 0),
                 Size = UDim2.new(0, 4, 1, 0),
-                BackgroundColor3 = RGB(26, 29, 34),
+                BackgroundColor3 = RGB(38, 42, 50),
                 BorderSizePixel = 0,
                 ZIndex = 48,
                 Parent = isl.LiveTrack,
@@ -439,7 +439,7 @@ function UI.Island(W)
         AnchorPoint = Vector2.new(1, 0.5),
         Position = UDim2.new(1, -16, 0.5, 0),
         Size = UDim2.fromOffset(tech and 52 or 46, tech and 3 or 5),
-        BackgroundColor3 = tech and RGB(26, 29, 34) or RGB(31, 36, 44),
+        BackgroundColor3 = tech and RGB(38, 42, 50) or RGB(43, 49, 60),
         BorderSizePixel = 0,
         ClipsDescendants = true,
         ZIndex = 47,
@@ -492,7 +492,7 @@ function Island:_paintNote()
         self.NoteGlyph.ImageColor3 = WHITE
     elseif o and o.Ok == false then
         self.NoteGrad.Enabled = false
-        self.NoteIcon.BackgroundColor3 = tech and RGB(26, 29, 34) or RGB(35, 40, 49)
+        self.NoteIcon.BackgroundColor3 = tech and RGB(38, 42, 50) or RGB(47, 53, 65)
         self.NoteGlyph.ImageColor3 = tech and RGB(199, 204, 212) or RGB(201, 206, 214)
     else
         self.NoteGrad.Enabled = true
@@ -555,7 +555,7 @@ function Island:Refresh(force)
         else
             local lit = math.ceil(p * 12)
             for i, b in ipairs(self.LiveBars) do
-                b.BackgroundColor3 = i <= lit and Theme.T.A or RGB(26, 29, 34)
+                b.BackgroundColor3 = i <= lit and Theme.T.A or RGB(38, 42, 50)
             end
         end
     end

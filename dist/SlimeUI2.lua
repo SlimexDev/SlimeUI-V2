@@ -491,31 +491,31 @@ local Styles = {
         Title = Font.new(FONT_ROUND, W_BOLD),
         Mono = Font.new(FONT_MONO, W_MED),
         C = {
-            Window = RGB(12, 14, 18),
-            Sidebar = RGB(10, 12, 15),
-            SideLine = RGB(23, 26, 32),
-            Card = RGB(17, 20, 26),
-            CardLine = RGB(27, 31, 38),
-            RowLine = RGB(26, 30, 37),
-            Field = RGB(18, 21, 27),
-            FieldLine = RGB(29, 33, 41),
-            Inset = RGB(11, 13, 17),
-            Track = RGB(26, 30, 37),
-            Off = RGB(35, 40, 49),
-            OffLine = RGB(35, 40, 49),
+            Window = RGB(24, 27, 34),
+            Sidebar = RGB(20, 23, 29),
+            SideLine = RGB(37, 41, 50),
+            Card = RGB(31, 35, 44),
+            CardLine = RGB(45, 50, 61),
+            RowLine = RGB(42, 47, 57),
+            Field = RGB(35, 39, 48),
+            FieldLine = RGB(50, 56, 68),
+            Inset = RGB(24, 27, 34),
+            Track = RGB(46, 51, 62),
+            Off = RGB(58, 64, 77),
+            OffLine = RGB(58, 64, 77),
             KnobOff = RGB(201, 206, 214),
             Knob = RGB(238, 240, 243),
             Text = RGB(238, 240, 243),
-            Label = RGB(154, 161, 172),
-            Sub = RGB(125, 132, 145),
-            Faint = RGB(95, 102, 114),
-            Border = RGB(36, 41, 50),
-            Chip = RGB(26, 30, 37),
-            Menu = RGB(16, 19, 24),
-            MenuLine = RGB(36, 41, 50),
-            MenuSel = RGB(24, 28, 35),
-            Island = RGB(12, 14, 18),
-            IdleBg = RGB(20, 23, 29),
+            Label = RGB(176, 183, 195),
+            Sub = RGB(145, 153, 167),
+            Faint = RGB(115, 123, 137),
+            Border = RGB(60, 66, 79),
+            Chip = RGB(45, 50, 61),
+            Menu = RGB(32, 36, 45),
+            MenuLine = RGB(60, 66, 79),
+            MenuSel = RGB(44, 49, 59),
+            Island = RGB(24, 27, 34),
+            IdleBg = RGB(35, 39, 48),
         },
     },
     Tech = {
@@ -529,31 +529,31 @@ local Styles = {
         Title = Font.new(FONT_BODY, W_SEMI),
         Mono = Font.new(FONT_MONO, W_MED),
         C = {
-            Window = RGB(7, 8, 11),
-            Sidebar = RGB(9, 10, 13),
-            SideLine = RGB(24, 25, 28),
-            Card = RGB(12, 14, 18),
-            CardLine = RGB(27, 29, 33),
-            RowLine = RGB(24, 26, 30),
-            Field = RGB(13, 15, 19),
-            FieldLine = RGB(31, 33, 37),
-            Inset = RGB(7, 8, 11),
-            Track = RGB(26, 29, 34),
-            Off = RGB(19, 21, 26),
-            OffLine = RGB(38, 40, 45),
+            Window = RGB(20, 22, 27),
+            Sidebar = RGB(16, 18, 23),
+            SideLine = RGB(37, 40, 47),
+            Card = RGB(28, 31, 37),
+            CardLine = RGB(44, 48, 56),
+            RowLine = RGB(40, 44, 51),
+            Field = RGB(30, 33, 39),
+            FieldLine = RGB(50, 54, 63),
+            Inset = RGB(20, 22, 27),
+            Track = RGB(46, 50, 58),
+            Off = RGB(40, 44, 51),
+            OffLine = RGB(62, 67, 77),
             KnobOff = RGB(139, 145, 156),
             Knob = RGB(242, 244, 247),
             Text = RGB(242, 244, 247),
-            Label = RGB(161, 167, 179),
-            Sub = RGB(122, 129, 141),
-            Faint = RGB(79, 85, 96),
-            Border = RGB(34, 36, 40),
-            Chip = RGB(22, 24, 29),
-            Menu = RGB(12, 14, 18),
-            MenuLine = RGB(36, 41, 50),
-            MenuSel = RGB(20, 23, 28),
-            Island = RGB(7, 8, 11),
-            IdleBg = RGB(13, 15, 19),
+            Label = RGB(180, 186, 197),
+            Sub = RGB(146, 153, 165),
+            Faint = RGB(108, 115, 128),
+            Border = RGB(58, 63, 73),
+            Chip = RGB(42, 46, 54),
+            Menu = RGB(28, 31, 37),
+            MenuLine = RGB(58, 63, 73),
+            MenuSel = RGB(42, 46, 54),
+            Island = RGB(20, 22, 27),
+            IdleBg = RGB(30, 33, 39),
         },
     },
 }
@@ -1176,7 +1176,7 @@ function Window:_build()
         Parent = Holder,
     }, { Corner("full") })
     Bind(bar, { BackgroundColor3 = function(T)
-        return S.Tech and RGB(34, 37, 43) or RGB(38, 42, 49)
+        return S.Tech and RGB(46, 50, 59) or RGB(50, 55, 65)
     end })
     local barHit = New("TextButton", {
         AnchorPoint = Vector2.new(0.5, 0.5),
@@ -1191,7 +1191,7 @@ function Window:_build()
         Tween(bar, 0.25, { Size = UDim2.fromOffset(150, S.Tech and 4 or 6), BackgroundColor3 = Theme.T.Sub })
     end)
     self:_on(barHit.MouseLeave, function()
-        Tween(bar, 0.3, { Size = UDim2.fromOffset(120, S.Tech and 4 or 6), BackgroundColor3 = S.Tech and RGB(34, 37, 43) or RGB(38, 42, 49) })
+        Tween(bar, 0.3, { Size = UDim2.fromOffset(120, S.Tech and 4 or 6), BackgroundColor3 = S.Tech and RGB(46, 50, 59) or RGB(50, 55, 65) })
     end)
     self:_on(barHit.InputBegan, function(input)
         self:_dragStart(input)
@@ -3588,7 +3588,7 @@ function UI.RunningPill(parent, W, hide)
         local on = api.Count > 0
         pill.BackgroundColor3 = on and T.A or T.IdleBg
         pill.BackgroundTransparency = on and 0.88 or 0
-        st.Color = on and T.A or (S.Tech and RGB(38, 40, 45) or RGB(29, 33, 41))
+        st.Color = on and T.A or (S.Tech and RGB(50, 53, 61) or RGB(41, 46, 57))
         st.Transparency = on and 0.66 or 0
         txt.TextColor3 = on and T.AText or T.Label
         dot.BackgroundColor3 = on and T.A or (S.Tech and RGB(79, 85, 96) or RGB(95, 102, 114))
@@ -3747,7 +3747,7 @@ function UI.Island(W)
         AnchorPoint = Vector2.new(0, 0.5),
         Size = UDim2.fromOffset(80, tech and 9 or 10),
         BackgroundTransparency = tech and 1 or 0,
-        BackgroundColor3 = RGB(31, 36, 44),
+        BackgroundColor3 = RGB(43, 49, 60),
         BorderSizePixel = 0,
         ClipsDescendants = true,
         ZIndex = 47,
@@ -3760,7 +3760,7 @@ function UI.Island(W)
                 AnchorPoint = Vector2.new(1, 0),
                 Position = UDim2.new(1, -(12 - i) * 6, 0, 0),
                 Size = UDim2.new(0, 4, 1, 0),
-                BackgroundColor3 = RGB(26, 29, 34),
+                BackgroundColor3 = RGB(38, 42, 50),
                 BorderSizePixel = 0,
                 ZIndex = 48,
                 Parent = isl.LiveTrack,
@@ -3826,7 +3826,7 @@ function UI.Island(W)
         AnchorPoint = Vector2.new(1, 0.5),
         Position = UDim2.new(1, -16, 0.5, 0),
         Size = UDim2.fromOffset(tech and 52 or 46, tech and 3 or 5),
-        BackgroundColor3 = tech and RGB(26, 29, 34) or RGB(31, 36, 44),
+        BackgroundColor3 = tech and RGB(38, 42, 50) or RGB(43, 49, 60),
         BorderSizePixel = 0,
         ClipsDescendants = true,
         ZIndex = 47,
@@ -3879,7 +3879,7 @@ function Island:_paintNote()
         self.NoteGlyph.ImageColor3 = WHITE
     elseif o and o.Ok == false then
         self.NoteGrad.Enabled = false
-        self.NoteIcon.BackgroundColor3 = tech and RGB(26, 29, 34) or RGB(35, 40, 49)
+        self.NoteIcon.BackgroundColor3 = tech and RGB(38, 42, 50) or RGB(47, 53, 65)
         self.NoteGlyph.ImageColor3 = tech and RGB(199, 204, 212) or RGB(201, 206, 214)
     else
         self.NoteGrad.Enabled = true
@@ -3942,7 +3942,7 @@ function Island:Refresh(force)
         else
             local lit = math.ceil(p * 12)
             for i, b in ipairs(self.LiveBars) do
-                b.BackgroundColor3 = i <= lit and Theme.T.A or RGB(26, 29, 34)
+                b.BackgroundColor3 = i <= lit and Theme.T.A or RGB(38, 42, 50)
             end
         end
     end
@@ -4275,7 +4275,7 @@ function Tab:Stats(items)
             AnchorPoint = Vector2.new(0, 1),
             Position = tech and UDim2.new(0, 14, 1, -13) or UDim2.new(0, 0, 1, 0),
             Size = tech and UDim2.new(1, -28, 0, 3) or UDim2.new(1, 0, 0, 5),
-            BackgroundColor3 = tech and RGB(22, 24, 29) or RGB(23, 27, 33),
+            BackgroundColor3 = tech and RGB(34, 37, 45) or RGB(35, 40, 49),
             BorderSizePixel = 0,
             Parent = tile,
         }, { Corner(tech and 2 or 0) })
@@ -4380,7 +4380,7 @@ function Tab:Task(o)
     local S, W = Theme.Style, self.Window
     local tech = S.Tech
     local steps = o.Steps or { "Find", "Move", "Work", "Collect" }
-    local card = UI.Card(self:_host(), { Name = "Task", Height = tech and 104 or 110, LayoutOrder = self:_next() })
+    local card = UI.Card(self:_host(), { Name = "Task", Height = tech and 84 or 88, LayoutOrder = self:_next() })
     local api = { Title = o.Title or self.Name, Steps = steps, Step = 1, Progress = 0, Running = true, Paused = false, Cycles = 0, Text = o.Text or "Starting" }
 
     -- left: Slime mascot / Tech dashed ring with the step number
@@ -4427,7 +4427,15 @@ function Tab:Task(o)
             Parent = box,
         }), { TextColor3 = "AText" })
     else
-        mascot = UI.Mascot(badge, { Size = UDim2.fromOffset(58, 58), Mouth = "happy" })
+        local logo = UI.Logo(badge, W, UDim2.fromOffset(52, 52), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) })
+        local pop = New("UIScale", { Parent = logo })
+        mascot = {
+            SetMood = function() end,
+            Squash = function()
+                pop.Scale = 1.2
+                Tween(pop, 0.6, { Scale = 1 }, Enum.EasingStyle.Elastic)
+            end,
+        }
     end
     local plus = Bind(Text({
         Name = "Plus",
@@ -4491,7 +4499,7 @@ function Tab:Task(o)
             segs[i] = New("Frame", {
                 Position = UDim2.new((i - 1) / 24, 0, 0, 0),
                 Size = UDim2.new(1 / 24, -3, 1, 0),
-                BackgroundColor3 = RGB(26, 29, 34),
+                BackgroundColor3 = RGB(38, 42, 50),
                 BorderSizePixel = 0,
                 Parent = track,
             }, { Corner(2) })
@@ -4533,9 +4541,10 @@ function Tab:Task(o)
         wave.Visible = false
     end
 
+    track.Visible = false -- the progress bar is gone; progress still shows in the island
     local chips = New("Frame", {
         Name = "Steps",
-        Position = UDim2.fromOffset(x, tech and 66 or 68),
+        Position = UDim2.fromOffset(x, tech and 45 or 46),
         Size = UDim2.new(1, -x - 124, 0, tech and 24 or 26),
         BackgroundTransparency = 1,
         Parent = card,
@@ -4592,7 +4601,7 @@ function Tab:Task(o)
             local done = active and i < api.Step
             c.Frame.BackgroundColor3 = T.A
             c.Frame.BackgroundTransparency = on and 0.88 or 1
-            c.Stroke.Color = on and T.A or (tech and RGB(26, 28, 31) or RGB(29, 33, 41))
+            c.Stroke.Color = on and T.A or (tech and RGB(38, 41, 47) or RGB(41, 46, 57))
             c.Stroke.Transparency = on and 0.66 or 0
             c.Label.TextColor3 = on and T.AText or (done and (tech and RGB(161, 167, 179) or RGB(154, 161, 172)) or (tech and RGB(79, 85, 96) or RGB(95, 102, 114)))
         end
@@ -4600,7 +4609,7 @@ function Tab:Task(o)
             btnGrad.Enabled = false
             btn.BackgroundColor3 = tech and T.Card or T.Track
             btn.BackgroundTransparency = tech and 1 or 0
-            btnEdge.Color = tech and RGB(43, 45, 49) or RGB(42, 47, 55)
+            btnEdge.Color = tech and RGB(55, 58, 65) or RGB(54, 60, 71)
             btnEdge.Transparency = 0
             btnLabel.TextColor3 = tech and RGB(199, 204, 212) or T.Text
         else
@@ -4622,7 +4631,7 @@ function Tab:Task(o)
         if segs then
             local lit = active and math.ceil(api.Progress * 24) or 0
             for i, s in ipairs(segs) do
-                s.BackgroundColor3 = i <= lit and T.A or RGB(26, 29, 34)
+                s.BackgroundColor3 = i <= lit and T.A or RGB(38, 42, 50)
             end
         end
     end
@@ -5014,7 +5023,7 @@ function Tab:Goal(o)
                 Position = UDim2.new(0.5, math.cos(a) * r, 0.5, math.sin(a) * r),
                 Size = UDim2.fromOffset(7, 2),
                 Rotation = math.deg(a),
-                BackgroundColor3 = RGB(30, 33, 39),
+                BackgroundColor3 = RGB(42, 46, 55),
                 BorderSizePixel = 0,
                 Parent = ring,
             }, { Corner(1) })
@@ -5073,7 +5082,7 @@ function Tab:Goal(o)
         if ticks then
             local lit = math.floor(shown / api.Max * 40 + 0.5)
             for i, t in ipairs(ticks) do
-                Tween(t, 0.3, { BackgroundColor3 = i <= lit and Theme.T.A or RGB(30, 33, 39) })
+                Tween(t, 0.3, { BackgroundColor3 = i <= lit and Theme.T.A or RGB(42, 46, 55) })
             end
         end
         if pop then
@@ -5363,7 +5372,7 @@ function Tab:Places(o)
                 Position = UDim2.fromOffset(10, 8),
                 Size = UDim2.fromOffset(0, 18),
                 AutomaticSize = Enum.AutomaticSize.X,
-                BackgroundColor3 = RGB(12, 14, 18),
+                BackgroundColor3 = RGB(24, 27, 34),
                 Visible = false,
                 Parent = pic,
             }, { Corner(10), Pad(0, 8, 0, 8) })
@@ -5625,6 +5634,10 @@ function UI.Backdrop(W)
         ZIndex = 0,
         Parent = W.Holder,
     })
+    -- the moving floor / blobs and bubbles spilled outside the window in game: nothing is drawn now
+    if true then
+        return bd
+    end
     if S.Tech then
         -- floor: horizontal lines that get closer towards the horizon and scroll towards you,
         -- plus lines that fan out from the vanishing point; faded towards the top
@@ -5733,7 +5746,7 @@ function UI.CommandPalette(W)
     local overlay = New("TextButton", {
         Name = "Search",
         Size = UDim2.fromScale(1, 1),
-        BackgroundColor3 = RGB(7, 8, 11),
+        BackgroundColor3 = RGB(19, 21, 27),
         BackgroundTransparency = 1,
         AutoButtonColor = false,
         Text = "",
@@ -5746,12 +5759,12 @@ function UI.CommandPalette(W)
         AnchorPoint = Vector2.new(0.5, 0),
         Position = UDim2.new(0.5, 0, 0, 34),
         Size = UDim2.fromOffset(480, 66),
-        BackgroundColor3 = tech and RGB(12, 14, 18) or RGB(16, 19, 24),
+        BackgroundColor3 = tech and RGB(24, 27, 34) or RGB(28, 32, 40),
         ClipsDescendants = true,
         ZIndex = 41,
         Parent = overlay,
     }, { Corner(tech and 12 or 22) })
-    Stroke(RGB(36, 41, 50), 0, 1, panel)
+    Stroke(RGB(48, 54, 66), 0, 1, panel)
     local psc = New("UIScale", { Parent = panel })
     Icon("search", {
         AnchorPoint = Vector2.new(0, 0.5),
@@ -5780,12 +5793,12 @@ function UI.CommandPalette(W)
         AnchorPoint = Vector2.new(1, 0.5),
         Position = UDim2.new(1, -14, 0, 27),
         Size = UDim2.fromOffset(34, 20),
-        BackgroundColor3 = RGB(26, 30, 37),
+        BackgroundColor3 = RGB(38, 43, 53),
         ZIndex = 42,
         Parent = panel,
     }, { Corner(tech and 5 or 10) })
     Text({ Size = UDim2.fromScale(1, 1), Text = "Esc", TextSize = 11, FontFace = tech and S.Mono or F(W_MED), TextColor3 = RGB(154, 161, 172), TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 43, Parent = esc })
-    New("Frame", { Position = UDim2.fromOffset(0, 54), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = RGB(28, 32, 39), BorderSizePixel = 0, ZIndex = 42, Parent = panel })
+    New("Frame", { Position = UDim2.fromOffset(0, 54), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = RGB(40, 45, 55), BorderSizePixel = 0, ZIndex = 42, Parent = panel })
     local list = New("Frame", {
         Name = "Results",
         Position = UDim2.fromOffset(6, 60),
@@ -5842,7 +5855,7 @@ function UI.CommandPalette(W)
             local r = New("TextButton", {
                 Name = "Result",
                 Size = UDim2.new(1, 0, 0, 42),
-                BackgroundColor3 = tech and RGB(20, 23, 28) or RGB(24, 28, 35),
+                BackgroundColor3 = tech and RGB(32, 36, 44) or RGB(36, 41, 51),
                 BackgroundTransparency = 1,
                 AutoButtonColor = false,
                 Text = "",
@@ -6016,8 +6029,8 @@ function Tab:_swatches()
         for name, b in pairs(buttons) do
             local p = set[name]
             local on = W.Palette == name
-            Tween(b.Frame, 0.25, { BackgroundColor3 = on and p.A or (tech and RGB(9, 10, 13) or RGB(13, 16, 20)), BackgroundTransparency = on and 0.88 or 0 })
-            b.Stroke.Color = on and p.A or (tech and RGB(26, 28, 31) or RGB(29, 33, 41))
+            Tween(b.Frame, 0.25, { BackgroundColor3 = on and p.A or (tech and RGB(21, 23, 29) or RGB(25, 29, 36)), BackgroundTransparency = on and 0.88 or 0 })
+            b.Stroke.Color = on and p.A or (tech and RGB(38, 41, 47) or RGB(41, 46, 57))
             b.Stroke.Transparency = on and 0.66 or 0
         end
     end
@@ -6095,14 +6108,6 @@ function Window:_buildSettings()
     tab:_swatches()
 
     local look = tab:Section(nil)
-    look:Toggle({
-        Name = tech and "Background grid" or "Background bubbles",
-        Description = tech and "The moving floor behind the window" or "Floating blobs and bubbles behind the window",
-        Default = self.BackdropOn,
-        Callback = function(v)
-            self:SetBackdrop(v)
-        end,
-    })
     look:Toggle({
         Name = "Island notifications",
         Description = "Show feature changes in the top pill",
@@ -6420,7 +6425,7 @@ function Window:_introTech()
         Parent = root,
     })
     Text({ Size = UDim2.new(1, 0, 0, 24), Text = self.Title, TextSize = 20, FontFace = F(W_SEMI), TextColor3 = T.Text, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 63, Parent = loader })
-    local track = New("Frame", { Position = UDim2.fromOffset(0, 36), Size = UDim2.new(1, 0, 0, 2), BackgroundColor3 = RGB(22, 24, 29), BorderSizePixel = 0, ZIndex = 63, Parent = loader }, { Corner(1) })
+    local track = New("Frame", { Position = UDim2.fromOffset(0, 36), Size = UDim2.new(1, 0, 0, 2), BackgroundColor3 = RGB(34, 37, 45), BorderSizePixel = 0, ZIndex = 63, Parent = loader }, { Corner(1) })
     local bar = New("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 64, Parent = track })
     New("UIGradient", { Color = ColorSequence.new(T.A, T.B), Parent = bar })
     local msg = Text({ Position = UDim2.fromOffset(0, 46), Size = UDim2.new(1, -50, 0, 14), Text = "RESOLVING GAME", TextSize = 11, FontFace = S.Mono, TextColor3 = T.Sub, ZIndex = 63, Parent = loader })
@@ -6475,7 +6480,7 @@ function Window:_introTech()
                     Tween(sc, 0.5, { Scale = 1 }, Enum.EasingStyle.Quint)
                     Tween(tile, 0.22, { BackgroundTransparency = 0.45 })
                     task.delay(0.25, function()
-                        Tween(tile, 0.3, { BackgroundColor3 = RGB(10, 12, 16), BackgroundTransparency = 0 })
+                        Tween(tile, 0.3, { BackgroundColor3 = RGB(22, 25, 32), BackgroundTransparency = 0 })
                     end)
                 end)
             end
@@ -6751,7 +6756,7 @@ function UI.KeySlime(screen)
     local o, S, gui = screen.o, screen.S, screen.Gui
     local T = Theme.T
     local vp = ViewportSize()
-    local dim = New("Frame", { Name = "Dim", Size = UDim2.fromScale(1, 1), BackgroundColor3 = RGB(7, 8, 11), BackgroundTransparency = 1, Parent = gui })
+    local dim = New("Frame", { Name = "Dim", Size = UDim2.fromScale(1, 1), BackgroundColor3 = RGB(19, 21, 27), BackgroundTransparency = 1, Parent = gui })
     Tween(dim, 0.4, { BackgroundTransparency = 0.35 })
     local fake = { S = S, Holder = dim }
     local bd = UI.Backdrop(fake)
@@ -6772,7 +6777,7 @@ function UI.KeySlime(screen)
     })
     local fit = math.min(1, (vp.Y - 140) / H0, (vp.X - 24) / W0)
     local scale = New("UIScale", { Scale = fit, Parent = holder })
-    local card = New("Frame", { Name = "Body", Size = UDim2.fromScale(1, 1), BackgroundColor3 = RGB(12, 14, 18), Parent = holder }, { Corner(28) })
+    local card = New("Frame", { Name = "Body", Size = UDim2.fromScale(1, 1), BackgroundColor3 = RGB(24, 27, 34), Parent = holder }, { Corner(28) })
     Stroke(WHITE, 0.92, 1, card)
 
     -- close (returns false)
@@ -6790,8 +6795,8 @@ function UI.KeySlime(screen)
 
     local field = New("Frame", { Size = UDim2.new(1, 0, 0, 100), BackgroundTransparency = 1, LayoutOrder = 2, Parent = form })
     Text({ Size = UDim2.new(1, 0, 0, 18), Text = "Your key", TextSize = 14, FontFace = S.Title, TextColor3 = RGB(201, 206, 214), Parent = field })
-    local boxBg = New("Frame", { Position = UDim2.fromOffset(0, 26), Size = UDim2.new(1, 0, 0, 52), BackgroundColor3 = RGB(10, 12, 15), Parent = field }, { Corner(26) })
-    local boxEdge = Stroke(RGB(31, 36, 44), 0, 2, boxBg)
+    local boxBg = New("Frame", { Position = UDim2.fromOffset(0, 26), Size = UDim2.new(1, 0, 0, 52), BackgroundColor3 = RGB(22, 25, 31), Parent = field }, { Corner(26) })
+    local boxEdge = Stroke(RGB(43, 49, 60), 0, 2, boxBg)
     Icon("key", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 16, 0.5, 0), Size = UDim2.fromOffset(18, 18), ImageColor3 = RGB(125, 132, 145), Parent = boxBg })
     local box = New("TextBox", {
         Name = "KeyBox",
@@ -6813,13 +6818,13 @@ function UI.KeySlime(screen)
 
     local row1 = New("Frame", { Size = UDim2.new(1, 0, 0, 48), BackgroundTransparency = 1, LayoutOrder = 3, Parent = form })
     local getKey = New("TextButton", { Name = "GetKey", Size = UDim2.new(0.5, -5, 1, 0), BackgroundColor3 = WHITE, BackgroundTransparency = 1, AutoButtonColor = false, Text = "", Parent = row1 }, { Corner("full") })
-    Stroke(RGB(42, 47, 55), 0, 1, getKey)
+    Stroke(RGB(54, 60, 71), 0, 1, getKey)
     local gk = New("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0, 1), AutomaticSize = Enum.AutomaticSize.X, BackgroundTransparency = 1, Parent = getKey }, { List(8, Enum.FillDirection.Horizontal, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center) })
     Icon("link", { Size = UDim2.fromOffset(17, 17), ImageColor3 = T.Text, LayoutOrder = 1, Parent = gk })
     Text({ Size = UDim2.fromScale(0, 1), AutomaticSize = Enum.AutomaticSize.X, Text = "Get key", TextSize = 16, FontFace = S.Title, TextColor3 = T.Text, LayoutOrder = 2, Parent = gk })
     UI.Hover(getKey, getKey, 1, 0.95)
     UI.Press(getKey)
-    local verify = New("TextButton", { Name = "Verify", Position = UDim2.new(0.5, 5, 0, 0), Size = UDim2.new(0.5, -5, 1, 0), BackgroundColor3 = RGB(26, 42, 36), AutoButtonColor = false, Text = "", ClipsDescendants = true, Parent = row1 }, { Corner("full") })
+    local verify = New("TextButton", { Name = "Verify", Position = UDim2.new(0.5, 5, 0, 0), Size = UDim2.new(0.5, -5, 1, 0), BackgroundColor3 = RGB(38, 55, 52), AutoButtonColor = false, Text = "", ClipsDescendants = true, Parent = row1 }, { Corner("full") })
     local vfill = New("Frame", { Name = "Fill", Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, ClipsDescendants = true, Parent = verify }, { Corner("full") })
     New("UIGradient", { Rotation = 45, Color = ColorSequence.new(T.A, T.B), Parent = vfill })
     local vwave = New("Frame", { Size = UDim2.new(2, 0, 1, 0), BackgroundColor3 = WHITE, BackgroundTransparency = 0.7, BorderSizePixel = 0, Parent = vfill })
@@ -6854,7 +6859,7 @@ function UI.KeySlime(screen)
     local chipText = Text({ Size = UDim2.fromScale(0, 1), AutomaticSize = Enum.AutomaticSize.X, Text = "", TextSize = 15, FontFace = S.Title, Parent = chip })
     Text({ Position = UDim2.fromOffset(0, 124), Size = UDim2.new(0.6, 0, 0, 20), Text = "Loading " .. (o.Title or "Slime Hub"), TextSize = 15, FontFace = S.Title, TextColor3 = T.Text, Parent = okView })
     Text({ AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 125), Size = UDim2.new(0.4, 0, 0, 18), Text = o.Game or "", TextSize = 13, TextColor3 = T.Label, TextXAlignment = Enum.TextXAlignment.Right, Parent = okView })
-    local loadTrack = New("Frame", { Position = UDim2.fromOffset(0, 152), Size = UDim2.new(1, 0, 0, 22), BackgroundColor3 = RGB(26, 30, 37), ClipsDescendants = true, Parent = okView }, { Corner(11) })
+    local loadTrack = New("Frame", { Position = UDim2.fromOffset(0, 152), Size = UDim2.new(1, 0, 0, 22), BackgroundColor3 = RGB(38, 43, 53), ClipsDescendants = true, Parent = okView }, { Corner(11) })
     local loadFill = New("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, ClipsDescendants = true, Parent = loadTrack }, { Corner(11) })
     New("UIGradient", { Color = ColorSequence.new(T.A, T.B), Parent = loadFill })
     local lw = New("Frame", { Size = UDim2.new(2, 0, 1, 0), BackgroundColor3 = WHITE, BackgroundTransparency = 0.7, BorderSizePixel = 0, Parent = loadFill })
@@ -6863,14 +6868,28 @@ function UI.KeySlime(screen)
 
     -- footer
     local foot = New("Frame", { Name = "Footer", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 30, 1, -20), Size = UDim2.new(1, -60, 0, 31), BackgroundTransparency = 1, Parent = card })
-    New("Frame", { Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = RGB(23, 26, 32), BorderSizePixel = 0, Parent = foot })
+    New("Frame", { Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = RGB(35, 39, 48), BorderSizePixel = 0, Parent = foot })
     Text({ Position = UDim2.fromOffset(0, 14), Size = UDim2.new(1, 0, 0, 16), Text = (o.Title or "Slime Hub") .. " · by " .. SlimeUI.Author, TextSize = 12, TextColor3 = RGB(95, 102, 114), Parent = foot })
 
     -- the mascot sits on top of the card, with a speech bubble
     local mbox = New("Frame", { Name = "Mascot", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, -58), Size = UDim2.fromOffset(116, 116), BackgroundTransparency = 1, ZIndex = 5, Parent = holder })
     local mscale = New("UIScale", { Parent = mbox })
-    local m = UI.Mascot(mbox, { Size = UDim2.fromOffset(116, 116), Bob = false, ZIndex = 5 })
-    local body = m.Body
+    local logoImg = UI.Logo(mbox, { Opts = o }, UDim2.fromOffset(104, 104), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), ZIndex = 5 })
+    local logoHolder = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 5, Parent = mbox })
+    logoImg.Parent = logoHolder
+    local body = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false, Parent = logoHolder })
+    local m = {
+        Root = logoHolder,
+        Body = body,
+        Eyes = {},
+        SetMood = function() end,
+        SetColors = function(_, c)
+            -- a wrong key tints the logo red
+            if logoImg:IsA("ImageLabel") then
+                Tween(logoImg, 0.25, { ImageColor3 = c and RGB(255, 150, 150) or WHITE })
+            end
+        end,
+    }
     -- extra faces: sad (brows, tear), happy (^ ^ eyes, open smile, blush)
     local function piece(props, r)
         props.BorderSizePixel = 0
@@ -6881,7 +6900,7 @@ function UI.KeySlime(screen)
     end
     local sad = New("Frame", { Name = "Sad", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false, ZIndex = 7, Parent = body })
     local happy = New("Frame", { Name = "Happy", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false, ZIndex = 7, Parent = body })
-    local inkRed = RGB(42, 8, 8)
+    local inkRed = RGB(54, 21, 24)
     for _, d in ipairs({ { 0.38, -20 }, { 0.62, 20 } }) do
         New("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(d[1], 0.4), Size = UDim2.fromScale(0.11, 0.035), Rotation = d[2], BackgroundColor3 = inkRed, BorderSizePixel = 0, ZIndex = 7, Parent = sad }, { Corner(0.5, true) })
     end
@@ -6926,7 +6945,7 @@ function UI.KeySlime(screen)
     end
 
     -- top toast for copied links
-    local toast = New("Frame", { Name = "Toast", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, -70), Size = UDim2.fromOffset(380, 60), BackgroundColor3 = RGB(12, 14, 18), Parent = gui }, { Corner("full") })
+    local toast = New("Frame", { Name = "Toast", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, -70), Size = UDim2.fromOffset(380, 60), BackgroundColor3 = RGB(24, 27, 34), Parent = gui }, { Corner("full") })
     Stroke(WHITE, 0.9, 1, toast)
     local tIcon = New("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 11, 0.5, 0), Size = UDim2.fromOffset(38, 38), BackgroundColor3 = WHITE, Parent = toast }, { Corner("full"), New("UIGradient", { Rotation = 45, Color = ColorSequence.new(T.A, T.B) }) })
     Icon("link", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(17, 17), ImageColor3 = T.Ink, Parent = tIcon })
@@ -6951,7 +6970,7 @@ function UI.KeySlime(screen)
     local function setPhase(p, msg)
         phase = p
         local bad, checking = p == "bad", p == "checking"
-        boxEdge.Color = bad and RGB(255, 107, 107) or RGB(31, 36, 44)
+        boxEdge.Color = bad and RGB(255, 107, 107) or RGB(43, 49, 60)
         note.Text = bad and msg or "Your key is saved on this device after it checks out."
         note.TextColor3 = bad and RGB(255, 138, 138) or T.Sub
         face(p)
@@ -7122,7 +7141,7 @@ function UI.KeyTech(screen)
     local o, S, gui = screen.o, screen.S, screen.Gui
     local T = Theme.T
     local vp = ViewportSize()
-    local dim = New("Frame", { Name = "Dim", Size = UDim2.fromScale(1, 1), BackgroundColor3 = RGB(5, 6, 7), BackgroundTransparency = 1, Parent = gui })
+    local dim = New("Frame", { Name = "Dim", Size = UDim2.fromScale(1, 1), BackgroundColor3 = RGB(17, 19, 23), BackgroundTransparency = 1, Parent = gui })
     Tween(dim, 0.4, { BackgroundTransparency = 0.3 })
     local bd = UI.Backdrop({ S = S, Holder = dim })
     bd.Size = UDim2.fromScale(1, 1)
@@ -7133,7 +7152,7 @@ function UI.KeyTech(screen)
     local fit = math.min(1, (vp.Y - 120) / H0, (vp.X - 24) / W0)
     local holder = New("Frame", { Name = "Card", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(W0, H0), BackgroundTransparency = 1, Parent = gui })
     local scale = New("UIScale", { Scale = fit, Parent = holder })
-    local card = New("CanvasGroup", { Name = "Body", Size = UDim2.fromScale(1, 1), BackgroundColor3 = RGB(7, 8, 11), GroupTransparency = 1, Parent = holder }, { Corner(18) })
+    local card = New("CanvasGroup", { Name = "Body", Size = UDim2.fromScale(1, 1), BackgroundColor3 = RGB(19, 21, 27), GroupTransparency = 1, Parent = holder }, { Corner(18) })
     local edge = Stroke(WHITE, 0, 1, card)
     New("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NSK(0, 0.84), NSK(0.34, 0.95), NSK(1, 0.93) }), Parent = edge })
     local close = New("TextButton", { Name = "Close", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -16, 0, 18), Size = UDim2.fromOffset(28, 28), BackgroundColor3 = WHITE, BackgroundTransparency = 1, Text = "", Parent = card }, { Corner(7) })
@@ -7150,7 +7169,7 @@ function UI.KeyTech(screen)
     local form = New("Frame", { Name = "Form", Position = UDim2.fromOffset(0, 58), Size = UDim2.new(1, 0, 1, -100), BackgroundTransparency = 1, Parent = pad })
     Text({ Size = UDim2.new(0.6, 0, 0, 14), Text = "ACCESS KEY", TextSize = 11, FontFace = S.Mono, TextColor3 = T.Sub, Parent = form })
     local lenL = Text({ AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Size = UDim2.fromOffset(80, 14), Text = "0 / 19", TextSize = 11, FontFace = S.Mono, TextColor3 = RGB(79, 85, 96), TextXAlignment = Enum.TextXAlignment.Right, Parent = form })
-    local boxBg = New("Frame", { Position = UDim2.fromOffset(0, 23), Size = UDim2.new(1, 0, 0, 46), BackgroundColor3 = RGB(10, 12, 16), Parent = form }, { Corner(9) })
+    local boxBg = New("Frame", { Position = UDim2.fromOffset(0, 23), Size = UDim2.new(1, 0, 0, 46), BackgroundColor3 = RGB(22, 25, 32), Parent = form }, { Corner(9) })
     local boxEdge = Stroke(WHITE, 0.92, 1, boxBg)
     Text({ Position = UDim2.fromOffset(14, 0), Size = UDim2.fromOffset(12, 46), Text = ">", TextSize = 14, FontFace = S.Mono, TextColor3 = T.A, Parent = boxBg })
     local box = New("TextBox", {
@@ -7172,7 +7191,7 @@ function UI.KeyTech(screen)
     local cellsRow = New("Frame", { Position = UDim2.fromOffset(0, 78), Size = UDim2.new(1, 0, 0, 4), BackgroundTransparency = 1, Parent = form })
     local cells = {}
     for i = 1, 19 do
-        cells[i] = New("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new((i - 1) / 19, 0, 1, 0), Size = UDim2.new(1 / 19, -3, 1, 0), BackgroundColor3 = RGB(22, 24, 29), BorderSizePixel = 0, Parent = cellsRow }, { Corner(1) })
+        cells[i] = New("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new((i - 1) / 19, 0, 1, 0), Size = UDim2.new(1 / 19, -3, 1, 0), BackgroundColor3 = RGB(34, 37, 45), BorderSizePixel = 0, Parent = cellsRow }, { Corner(1) })
     end
     local note = Text({ Position = UDim2.fromOffset(0, 90), Size = UDim2.new(1, 0, 0, 15), Text = "Saved on this device after verifying", TextSize = 11.5, FontFace = S.Mono, TextColor3 = RGB(79, 85, 96), TextTruncate = Enum.TextTruncate.AtEnd, Parent = form })
 
@@ -7194,7 +7213,7 @@ function UI.KeyTech(screen)
     local steps = New("Frame", { Name = "Steps", Position = UDim2.fromOffset(0, 177), Size = UDim2.new(1, 0, 0, 120), BackgroundTransparency = 1, Visible = false, Parent = form }, { List(6) })
     local stepRows = {}
     for i, label in ipairs({ "Contact key server", "Match this device", "Check expiry" }) do
-        local r = New("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundColor3 = RGB(12, 14, 18), LayoutOrder = i, Parent = steps }, { Corner(8) })
+        local r = New("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundColor3 = RGB(24, 27, 34), LayoutOrder = i, Parent = steps }, { Corner(8) })
         local rs = Stroke(WHITE, 0.95, 1, r)
         local badge = New("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 10, 0.5, 0), Size = UDim2.fromOffset(36, 18), BackgroundColor3 = WHITE, BackgroundTransparency = 0.96, Parent = r }, { Corner(4) })
         local bt = Text({ Size = UDim2.fromScale(1, 1), Text = "--", TextSize = 11, FontFace = S.Mono, TextColor3 = RGB(79, 85, 96), TextXAlignment = Enum.TextXAlignment.Center, Parent = badge })
@@ -7221,7 +7240,7 @@ function UI.KeyTech(screen)
     local grant = Text({ Position = UDim2.fromOffset(58, 40), Size = UDim2.new(1, -58, 0, 44), Text = "ACCESS GRANTED", TextSize = 24, FontFace = Font.new(FONT_MONO, W_SEMI), TextColor3 = T.AText, Parent = okView })
     local chipVals = {}
     for i, name in ipairs({ "TIER", "EXPIRES", "DEVICE" }) do
-        local c = New("Frame", { Position = UDim2.new((i - 1) / 3, (i - 1) * 3, 0, 104), Size = UDim2.new(1 / 3, -6, 0, 54), BackgroundColor3 = RGB(12, 14, 18), Parent = okView }, { Corner(10) })
+        local c = New("Frame", { Position = UDim2.new((i - 1) / 3, (i - 1) * 3, 0, 104), Size = UDim2.new(1 / 3, -6, 0, 54), BackgroundColor3 = RGB(24, 27, 34), Parent = okView }, { Corner(10) })
         Stroke(WHITE, 0.94, 1, c)
         Text({ Position = UDim2.fromOffset(12, 10), Size = UDim2.new(1, -24, 0, 14), Text = name, TextSize = 11, FontFace = S.Mono, TextColor3 = T.Sub, Parent = c })
         chipVals[i] = Text({ Position = UDim2.fromOffset(12, 29), Size = UDim2.new(1, -24, 0, 16), Text = "", TextSize = 14, FontFace = S.Mono, TextColor3 = T.Text, Parent = c })
@@ -7231,7 +7250,7 @@ function UI.KeyTech(screen)
     local loadRow = New("Frame", { Position = UDim2.fromOffset(0, 198), Size = UDim2.new(1, 0, 0, 8), BackgroundTransparency = 1, Parent = okView })
     local loadSegs = {}
     for i = 1, 24 do
-        loadSegs[i] = New("Frame", { Position = UDim2.new((i - 1) / 24, 0, 0, 0), Size = UDim2.new(1 / 24, -3, 1, 0), BackgroundColor3 = RGB(26, 29, 34), BorderSizePixel = 0, Parent = loadRow }, { Corner(2) })
+        loadSegs[i] = New("Frame", { Position = UDim2.new((i - 1) / 24, 0, 0, 0), Size = UDim2.new(1 / 24, -3, 1, 0), BackgroundColor3 = RGB(38, 42, 50), BorderSizePixel = 0, Parent = loadRow }, { Corner(2) })
     end
 
     -- footer
@@ -7240,10 +7259,10 @@ function UI.KeyTech(screen)
     Text({ Position = UDim2.fromOffset(0, 12), Size = UDim2.new(1, 0, 0, 14), Text = "BY " .. string.upper(SlimeUI.Author), TextSize = 11, FontFace = S.Mono, TextColor3 = RGB(79, 85, 96), Parent = foot })
 
     -- lock island at the top: LOCKED / VERIFYING / DENIED / UNLOCKED, and toasts
-    local isl = New("Frame", { Name = "Lock", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 28), Size = UDim2.fromOffset(16, 42), BackgroundColor3 = RGB(7, 8, 11), ClipsDescendants = true, Visible = false, Parent = gui }, { Corner("full") })
+    local isl = New("Frame", { Name = "Lock", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 28), Size = UDim2.fromOffset(16, 42), BackgroundColor3 = RGB(19, 21, 27), ClipsDescendants = true, Visible = false, Parent = gui }, { Corner("full") })
     local islEdge = Stroke(WHITE, 0.88, 1, isl)
     local lockView = New("CanvasGroup", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Parent = isl })
-    local lockBox = New("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 12, 0.5, 0), Size = UDim2.fromOffset(24, 24), BackgroundColor3 = RGB(22, 24, 29), Parent = lockView }, { Corner(7) })
+    local lockBox = New("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 12, 0.5, 0), Size = UDim2.fromOffset(24, 24), BackgroundColor3 = RGB(34, 37, 45), Parent = lockView }, { Corner(7) })
     local lockGrad = New("UIGradient", { Rotation = 45, Color = ColorSequence.new(T.A, T.B), Enabled = false, Parent = lockBox })
     local lockIcon = Icon("lock", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(14, 14), ImageColor3 = RGB(161, 167, 179), Parent = lockBox })
     Text({ Position = UDim2.fromOffset(46, 0), Size = UDim2.fromOffset(120, 42), Text = o.Title or "Slime Hub", TextSize = 14, FontFace = F(W_SEMI), TextColor3 = T.Text, Parent = lockView })
@@ -7253,7 +7272,7 @@ function UI.KeyTech(screen)
     Icon("link", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(16, 16), ImageColor3 = T.Ink, Parent = tIcon })
     local tTitle = Text({ Position = UDim2.fromOffset(60, 12), Size = UDim2.new(1, -140, 0, 18), Text = "", TextSize = 14, FontFace = F(W_SEMI), TextColor3 = T.Text, Parent = toastView })
     local tSub = Text({ Position = UDim2.fromOffset(60, 32), Size = UDim2.new(1, -140, 0, 14), Text = "", TextSize = 11, FontFace = S.Mono, TextColor3 = RGB(161, 167, 179), TextTruncate = Enum.TextTruncate.AtEnd, Parent = toastView })
-    local dTrack = New("Frame", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -16, 0.5, 0), Size = UDim2.fromOffset(52, 3), BackgroundColor3 = RGB(26, 29, 34), ClipsDescendants = true, Parent = toastView }, { Corner(2) })
+    local dTrack = New("Frame", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -16, 0.5, 0), Size = UDim2.fromOffset(52, 3), BackgroundColor3 = RGB(38, 42, 50), ClipsDescendants = true, Parent = toastView }, { Corner(2) })
     local drain = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, Parent = dTrack }, { New("UIGradient", { Color = ColorSequence.new(T.A, T.B) }) })
     local lockState = "LOCKED"
     local function lockW()
@@ -7265,7 +7284,7 @@ function UI.KeyTech(screen)
         islEdge.Color = ok and T.A or (bad and RGB(255, 107, 107) or WHITE)
         islEdge.Transparency = (ok or bad) and 0.6 or 0.88
         lockGrad.Enabled = ok
-        lockBox.BackgroundColor3 = ok and WHITE or (bad and RGB(255, 107, 107) or RGB(22, 24, 29))
+        lockBox.BackgroundColor3 = ok and WHITE or (bad and RGB(255, 107, 107) or RGB(34, 37, 45))
         lockBox.BackgroundTransparency = bad and 0.85 or 0
         lockIcon.Image = GetIcon(ok and "unlock" or "lock") or lockIcon.Image
         lockIcon.ImageColor3 = ok and T.Ink or (bad and RGB(255, 138, 138) or RGB(161, 167, 179))
@@ -7304,7 +7323,7 @@ function UI.KeyTech(screen)
         lenL.TextColor3 = n >= 15 and T.AText or RGB(79, 85, 96)
         for i, c in ipairs(cells) do
             local on = i <= n
-            local col = on and (phase == "bad" and RGB(255, 107, 107) or T.A) or RGB(22, 24, 29)
+            local col = on and (phase == "bad" and RGB(255, 107, 107) or T.A) or RGB(34, 37, 45)
             if on and c:GetAttribute("On") ~= true then
                 c.Size = UDim2.new(1 / 19, -3, 0.2, 0)
                 Tween(c, 0.4, { Size = UDim2.new(1 / 19, -3, 1, 0) }, Enum.EasingStyle.Back)
@@ -7421,7 +7440,7 @@ function UI.KeyTech(screen)
                     loadPct.Text = p .. "%"
                     local lit = math.floor(p / 100 * 24 + 0.5)
                     for s = 1, 24 do
-                        loadSegs[s].BackgroundColor3 = s <= lit and T.A or RGB(26, 29, 34)
+                        loadSegs[s].BackgroundColor3 = s <= lit and T.A or RGB(38, 42, 50)
                     end
                     task.wait(0.06)
                 end
@@ -7473,7 +7492,7 @@ function UI.KeyTech(screen)
     -- intro: loader, logo flies into the header, tiles build the card, the lock island extends
     local loader = New("CanvasGroup", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0.5, 28), Size = UDim2.fromOffset(300, 70), BackgroundTransparency = 1, GroupTransparency = 1, ZIndex = 20, Parent = gui })
     Text({ Size = UDim2.new(1, 0, 0, 24), Text = o.Title or "Slime Hub", TextSize = 20, FontFace = F(W_SEMI), TextColor3 = T.Text, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 21, Parent = loader })
-    local ltrack = New("Frame", { Position = UDim2.fromOffset(0, 36), Size = UDim2.new(1, 0, 0, 2), BackgroundColor3 = RGB(22, 24, 29), BorderSizePixel = 0, ZIndex = 21, Parent = loader })
+    local ltrack = New("Frame", { Position = UDim2.fromOffset(0, 36), Size = UDim2.new(1, 0, 0, 2), BackgroundColor3 = RGB(34, 37, 45), BorderSizePixel = 0, ZIndex = 21, Parent = loader })
     local lbar = New("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 22, Parent = ltrack }, { New("UIGradient", { Color = ColorSequence.new(T.A, T.B) }) })
     local lmsg = Text({ Position = UDim2.fromOffset(0, 46), Size = UDim2.new(1, -50, 0, 14), Text = "STARTING", TextSize = 11, FontFace = S.Mono, TextColor3 = T.Sub, ZIndex = 21, Parent = loader })
     local lpct = Text({ AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 46), Size = UDim2.fromOffset(50, 14), Text = "0%", TextSize = 11, FontFace = S.Mono, TextColor3 = T.Sub, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 21, Parent = loader })
@@ -7508,7 +7527,7 @@ function UI.KeyTech(screen)
                     Tween(sc, 0.5, { Scale = 1 }, Enum.EasingStyle.Quint)
                     Tween(tile, 0.22, { BackgroundTransparency = 0.45 })
                     task.delay(0.25, function()
-                        Tween(tile, 0.3, { BackgroundColor3 = RGB(10, 12, 16), BackgroundTransparency = 0 })
+                        Tween(tile, 0.3, { BackgroundColor3 = RGB(22, 25, 32), BackgroundTransparency = 0 })
                     end)
                 end)
             end

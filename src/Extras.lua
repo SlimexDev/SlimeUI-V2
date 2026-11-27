@@ -87,6 +87,10 @@ function UI.Backdrop(W)
         ZIndex = 0,
         Parent = W.Holder,
     })
+    -- the moving floor / blobs and bubbles spilled outside the window in game: nothing is drawn now
+    if true then
+        return bd
+    end
     if S.Tech then
         -- floor: horizontal lines that get closer towards the horizon and scroll towards you,
         -- plus lines that fan out from the vanishing point; faded towards the top
@@ -195,7 +199,7 @@ function UI.CommandPalette(W)
     local overlay = New("TextButton", {
         Name = "Search",
         Size = UDim2.fromScale(1, 1),
-        BackgroundColor3 = RGB(7, 8, 11),
+        BackgroundColor3 = RGB(19, 21, 27),
         BackgroundTransparency = 1,
         AutoButtonColor = false,
         Text = "",
@@ -208,12 +212,12 @@ function UI.CommandPalette(W)
         AnchorPoint = Vector2.new(0.5, 0),
         Position = UDim2.new(0.5, 0, 0, 34),
         Size = UDim2.fromOffset(480, 66),
-        BackgroundColor3 = tech and RGB(12, 14, 18) or RGB(16, 19, 24),
+        BackgroundColor3 = tech and RGB(24, 27, 34) or RGB(28, 32, 40),
         ClipsDescendants = true,
         ZIndex = 41,
         Parent = overlay,
     }, { Corner(tech and 12 or 22) })
-    Stroke(RGB(36, 41, 50), 0, 1, panel)
+    Stroke(RGB(48, 54, 66), 0, 1, panel)
     local psc = New("UIScale", { Parent = panel })
     Icon("search", {
         AnchorPoint = Vector2.new(0, 0.5),
@@ -242,12 +246,12 @@ function UI.CommandPalette(W)
         AnchorPoint = Vector2.new(1, 0.5),
         Position = UDim2.new(1, -14, 0, 27),
         Size = UDim2.fromOffset(34, 20),
-        BackgroundColor3 = RGB(26, 30, 37),
+        BackgroundColor3 = RGB(38, 43, 53),
         ZIndex = 42,
         Parent = panel,
     }, { Corner(tech and 5 or 10) })
     Text({ Size = UDim2.fromScale(1, 1), Text = "Esc", TextSize = 11, FontFace = tech and S.Mono or F(W_MED), TextColor3 = RGB(154, 161, 172), TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 43, Parent = esc })
-    New("Frame", { Position = UDim2.fromOffset(0, 54), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = RGB(28, 32, 39), BorderSizePixel = 0, ZIndex = 42, Parent = panel })
+    New("Frame", { Position = UDim2.fromOffset(0, 54), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = RGB(40, 45, 55), BorderSizePixel = 0, ZIndex = 42, Parent = panel })
     local list = New("Frame", {
         Name = "Results",
         Position = UDim2.fromOffset(6, 60),
@@ -304,7 +308,7 @@ function UI.CommandPalette(W)
             local r = New("TextButton", {
                 Name = "Result",
                 Size = UDim2.new(1, 0, 0, 42),
-                BackgroundColor3 = tech and RGB(20, 23, 28) or RGB(24, 28, 35),
+                BackgroundColor3 = tech and RGB(32, 36, 44) or RGB(36, 41, 51),
                 BackgroundTransparency = 1,
                 AutoButtonColor = false,
                 Text = "",

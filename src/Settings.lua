@@ -42,8 +42,8 @@ function Tab:_swatches()
         for name, b in pairs(buttons) do
             local p = set[name]
             local on = W.Palette == name
-            Tween(b.Frame, 0.25, { BackgroundColor3 = on and p.A or (tech and RGB(9, 10, 13) or RGB(13, 16, 20)), BackgroundTransparency = on and 0.88 or 0 })
-            b.Stroke.Color = on and p.A or (tech and RGB(26, 28, 31) or RGB(29, 33, 41))
+            Tween(b.Frame, 0.25, { BackgroundColor3 = on and p.A or (tech and RGB(21, 23, 29) or RGB(25, 29, 36)), BackgroundTransparency = on and 0.88 or 0 })
+            b.Stroke.Color = on and p.A or (tech and RGB(38, 41, 47) or RGB(41, 46, 57))
             b.Stroke.Transparency = on and 0.66 or 0
         end
     end
@@ -121,14 +121,6 @@ function Window:_buildSettings()
     tab:_swatches()
 
     local look = tab:Section(nil)
-    look:Toggle({
-        Name = tech and "Background grid" or "Background bubbles",
-        Description = tech and "The moving floor behind the window" or "Floating blobs and bubbles behind the window",
-        Default = self.BackdropOn,
-        Callback = function(v)
-            self:SetBackdrop(v)
-        end,
-    })
     look:Toggle({
         Name = "Island notifications",
         Description = "Show feature changes in the top pill",

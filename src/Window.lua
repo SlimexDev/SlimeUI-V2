@@ -175,7 +175,7 @@ function Window:_build()
         Parent = Holder,
     }, { Corner("full") })
     Bind(bar, { BackgroundColor3 = function(T)
-        return S.Tech and RGB(34, 37, 43) or RGB(38, 42, 49)
+        return S.Tech and RGB(46, 50, 59) or RGB(50, 55, 65)
     end })
     local barHit = New("TextButton", {
         AnchorPoint = Vector2.new(0.5, 0.5),
@@ -190,7 +190,7 @@ function Window:_build()
         Tween(bar, 0.25, { Size = UDim2.fromOffset(150, S.Tech and 4 or 6), BackgroundColor3 = Theme.T.Sub })
     end)
     self:_on(barHit.MouseLeave, function()
-        Tween(bar, 0.3, { Size = UDim2.fromOffset(120, S.Tech and 4 or 6), BackgroundColor3 = S.Tech and RGB(34, 37, 43) or RGB(38, 42, 49) })
+        Tween(bar, 0.3, { Size = UDim2.fromOffset(120, S.Tech and 4 or 6), BackgroundColor3 = S.Tech and RGB(46, 50, 59) or RGB(50, 55, 65) })
     end)
     self:_on(barHit.InputBegan, function(input)
         self:_dragStart(input)

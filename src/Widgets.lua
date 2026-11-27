@@ -136,7 +136,7 @@ function Tab:Stats(items)
             AnchorPoint = Vector2.new(0, 1),
             Position = tech and UDim2.new(0, 14, 1, -13) or UDim2.new(0, 0, 1, 0),
             Size = tech and UDim2.new(1, -28, 0, 3) or UDim2.new(1, 0, 0, 5),
-            BackgroundColor3 = tech and RGB(22, 24, 29) or RGB(23, 27, 33),
+            BackgroundColor3 = tech and RGB(34, 37, 45) or RGB(35, 40, 49),
             BorderSizePixel = 0,
             Parent = tile,
         }, { Corner(tech and 2 or 0) })
@@ -241,7 +241,7 @@ function Tab:Task(o)
     local S, W = Theme.Style, self.Window
     local tech = S.Tech
     local steps = o.Steps or { "Find", "Move", "Work", "Collect" }
-    local card = UI.Card(self:_host(), { Name = "Task", Height = tech and 104 or 110, LayoutOrder = self:_next() })
+    local card = UI.Card(self:_host(), { Name = "Task", Height = tech and 84 or 88, LayoutOrder = self:_next() })
     local api = { Title = o.Title or self.Name, Steps = steps, Step = 1, Progress = 0, Running = true, Paused = false, Cycles = 0, Text = o.Text or "Starting" }
 
     -- left: Slime mascot / Tech dashed ring with the step number
@@ -288,7 +288,15 @@ function Tab:Task(o)
             Parent = box,
         }), { TextColor3 = "AText" })
     else
-        mascot = UI.Mascot(badge, { Size = UDim2.fromOffset(58, 58), Mouth = "happy" })
+        local logo = UI.Logo(badge, W, UDim2.fromOffset(52, 52), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) })
+        local pop = New("UIScale", { Parent = logo })
+        mascot = {
+            SetMood = function() end,
+            Squash = function()
+                pop.Scale = 1.2
+                Tween(pop, 0.6, { Scale = 1 }, Enum.EasingStyle.Elastic)
+            end,
+        }
     end
     local plus = Bind(Text({
         Name = "Plus",
@@ -352,7 +360,7 @@ function Tab:Task(o)
             segs[i] = New("Frame", {
                 Position = UDim2.new((i - 1) / 24, 0, 0, 0),
                 Size = UDim2.new(1 / 24, -3, 1, 0),
-                BackgroundColor3 = RGB(26, 29, 34),
+                BackgroundColor3 = RGB(38, 42, 50),
                 BorderSizePixel = 0,
                 Parent = track,
             }, { Corner(2) })
@@ -394,9 +402,10 @@ function Tab:Task(o)
         wave.Visible = false
     end
 
+    track.Visible = false -- the progress bar is gone; progress still shows in the island
     local chips = New("Frame", {
         Name = "Steps",
-        Position = UDim2.fromOffset(x, tech and 66 or 68),
+        Position = UDim2.fromOffset(x, tech and 45 or 46),
         Size = UDim2.new(1, -x - 124, 0, tech and 24 or 26),
         BackgroundTransparency = 1,
         Parent = card,
@@ -453,7 +462,7 @@ function Tab:Task(o)
             local done = active and i < api.Step
             c.Frame.BackgroundColor3 = T.A
             c.Frame.BackgroundTransparency = on and 0.88 or 1
-            c.Stroke.Color = on and T.A or (tech and RGB(26, 28, 31) or RGB(29, 33, 41))
+            c.Stroke.Color = on and T.A or (tech and RGB(38, 41, 47) or RGB(41, 46, 57))
             c.Stroke.Transparency = on and 0.66 or 0
             c.Label.TextColor3 = on and T.AText or (done and (tech and RGB(161, 167, 179) or RGB(154, 161, 172)) or (tech and RGB(79, 85, 96) or RGB(95, 102, 114)))
         end
@@ -461,7 +470,7 @@ function Tab:Task(o)
             btnGrad.Enabled = false
             btn.BackgroundColor3 = tech and T.Card or T.Track
             btn.BackgroundTransparency = tech and 1 or 0
-            btnEdge.Color = tech and RGB(43, 45, 49) or RGB(42, 47, 55)
+            btnEdge.Color = tech and RGB(55, 58, 65) or RGB(54, 60, 71)
             btnEdge.Transparency = 0
             btnLabel.TextColor3 = tech and RGB(199, 204, 212) or T.Text
         else
@@ -483,7 +492,7 @@ function Tab:Task(o)
         if segs then
             local lit = active and math.ceil(api.Progress * 24) or 0
             for i, s in ipairs(segs) do
-                s.BackgroundColor3 = i <= lit and T.A or RGB(26, 29, 34)
+                s.BackgroundColor3 = i <= lit and T.A or RGB(38, 42, 50)
             end
         end
     end
@@ -875,7 +884,7 @@ function Tab:Goal(o)
                 Position = UDim2.new(0.5, math.cos(a) * r, 0.5, math.sin(a) * r),
                 Size = UDim2.fromOffset(7, 2),
                 Rotation = math.deg(a),
-                BackgroundColor3 = RGB(30, 33, 39),
+                BackgroundColor3 = RGB(42, 46, 55),
                 BorderSizePixel = 0,
                 Parent = ring,
             }, { Corner(1) })
@@ -934,7 +943,7 @@ function Tab:Goal(o)
         if ticks then
             local lit = math.floor(shown / api.Max * 40 + 0.5)
             for i, t in ipairs(ticks) do
-                Tween(t, 0.3, { BackgroundColor3 = i <= lit and Theme.T.A or RGB(30, 33, 39) })
+                Tween(t, 0.3, { BackgroundColor3 = i <= lit and Theme.T.A or RGB(42, 46, 55) })
             end
         end
         if pop then
@@ -1224,7 +1233,7 @@ function Tab:Places(o)
                 Position = UDim2.fromOffset(10, 8),
                 Size = UDim2.fromOffset(0, 18),
                 AutomaticSize = Enum.AutomaticSize.X,
-                BackgroundColor3 = RGB(12, 14, 18),
+                BackgroundColor3 = RGB(24, 27, 34),
                 Visible = false,
                 Parent = pic,
             }, { Corner(10), Pad(0, 8, 0, 8) })

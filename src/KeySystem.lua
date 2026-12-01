@@ -2,9 +2,10 @@
 -- Key system: the key check (local list, key server or your own Validate)
 -- and the two Get Key screens from the mockups.
 -- SlimeUI:KeySystem({ Style = "Slime" | "Tech", Title, Subtitle, Key = { ... } | Api = url, Link, Discord, Premium, SaveKey, FileName })
--- returns true, info when the key is good, false when the player closed the screen.
+-- returns true, info when the key is good, false when the player closed the screen
+-- or cancelled() turned true (CreateWindow uses it when a newer run takes over).
 ---------------------------------------------------------------------
-function SlimeUI:KeySystem(o)
+function SlimeUI:KeySystem(o, cancelled)
     o = o or {}
     local file = o.FileName or (SlimeUI.Folder .. "/key.txt")
     local keys = o.Key or o.Keys
@@ -118,6 +119,9 @@ function SlimeUI:KeySystem(o)
             savedKey, savedMsg = Trim(saved), msg
         end
     end
+    if cancelled and cancelled() then
+        return false
+    end
 
     local look = (ReadJSON(SlimeUI.Folder .. "/look.json") or {})[style.Name] or {}
     Theme.Binds = setmetatable({}, { __mode = "k" })
@@ -145,7 +149,12 @@ function SlimeUI:KeySystem(o)
         UI.KeySlime(screen)
     end
     while screen.Result == nil do
-        task.wait(0.05)
+        if cancelled and cancelled() then
+            screen.Result = false
+            gui:Destroy()
+        else
+            task.wait(0.05)
+        end
     end
     for _, c in ipairs(screen.Conns) do
         pcall(function()

@@ -29,6 +29,10 @@ local Window = SlimeUI:CreateWindow({
 if type(Window) ~= "table" or not rawget(Window, "Gui") then return end
 ```
 
+There is one window per game session. If `CreateWindow` runs again while an earlier run is still waiting (key check, key screen, logo download), the earlier call closes its key screen and returns the empty window, so the line above ends that run. The newest run wins.
+
+Test this in game (Roblox attached, any game): `python tests/run.py`.
+
 ## Tabs and elements
 
 | Call | What it does |

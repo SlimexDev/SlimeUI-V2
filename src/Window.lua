@@ -10,6 +10,12 @@ Section.__index = Section
 
 function SlimeUI:CreateWindow(opts)
     opts = opts or {}
+    -- several copies of a hub can load at once (stacked queue_on_teleport): only the newest one gets a window
+    local load = {}
+    env.__SlimeUILoad = load
+    local function replaced()
+        return env.__SlimeUILoad ~= load
+    end
     if env.__SlimeUIWindow then
         pcall(function()
             env.__SlimeUIWindow:Destroy()
@@ -25,9 +31,15 @@ function SlimeUI:CreateWindow(opts)
         ks.Title = ks.Title or opts.Title
         ks.Style = ks.Style or style.Name
         ks.Palette = ks.Palette or opts.Palette
-        if not self:KeySystem(ks) then
+        if not self:KeySystem(ks, replaced) then
             return Null
         end
+    end
+
+    -- the logo may be downloaded here; nothing may yield between this check and the end of CreateWindow
+    local logoImage = UI.LogoImage(opts) or false
+    if replaced() then
+        return Null
     end
 
     local look = (ReadJSON(SlimeUI.Folder .. "/look.json") or {})[style.Name] or {}
@@ -62,6 +74,7 @@ function SlimeUI:CreateWindow(opts)
         _toggles = {},
         _cmds = {},
         _activity = 0,
+        _logoImage = logoImage,
     }, Window)
     env.__SlimeUIWindow = W
     W:_build()

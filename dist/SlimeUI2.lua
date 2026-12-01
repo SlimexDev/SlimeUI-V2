@@ -1011,6 +1011,12 @@ Section.__index = Section
 
 function SlimeUI:CreateWindow(opts)
     opts = opts or {}
+    -- several copies of a hub can load at once (stacked queue_on_teleport): only the newest one gets a window
+    local load = {}
+    env.__SlimeUILoad = load
+    local function replaced()
+        return env.__SlimeUILoad ~= load
+    end
     if env.__SlimeUIWindow then
         pcall(function()
             env.__SlimeUIWindow:Destroy()
@@ -1026,9 +1032,15 @@ function SlimeUI:CreateWindow(opts)
         ks.Title = ks.Title or opts.Title
         ks.Style = ks.Style or style.Name
         ks.Palette = ks.Palette or opts.Palette
-        if not self:KeySystem(ks) then
+        if not self:KeySystem(ks, replaced) then
             return Null
         end
+    end
+
+    -- the logo may be downloaded here; nothing may yield between this check and the end of CreateWindow
+    local logoImage = UI.LogoImage(opts) or false
+    if replaced() then
+        return Null
     end
 
     local look = (ReadJSON(SlimeUI.Folder .. "/look.json") or {})[style.Name] or {}
@@ -1063,6 +1075,7 @@ function SlimeUI:CreateWindow(opts)
         _toggles = {},
         _cmds = {},
         _activity = 0,
+        _logoImage = logoImage,
     }, Window)
     env.__SlimeUIWindow = W
     W:_build()
@@ -6446,9 +6459,10 @@ end
 -- Key system: the key check (local list, key server or your own Validate)
 -- and the two Get Key screens from the mockups.
 -- SlimeUI:KeySystem({ Style = "Slime" | "Tech", Title, Subtitle, Key = { ... } | Api = url, Link, Discord, Premium, SaveKey, FileName })
--- returns true, info when the key is good, false when the player closed the screen.
+-- returns true, info when the key is good, false when the player closed the screen
+-- or cancelled() turned true (CreateWindow uses it when a newer run takes over).
 ---------------------------------------------------------------------
-function SlimeUI:KeySystem(o)
+function SlimeUI:KeySystem(o, cancelled)
     o = o or {}
     local file = o.FileName or (SlimeUI.Folder .. "/key.txt")
     local keys = o.Key or o.Keys
@@ -6562,6 +6576,9 @@ function SlimeUI:KeySystem(o)
             savedKey, savedMsg = Trim(saved), msg
         end
     end
+    if cancelled and cancelled() then
+        return false
+    end
 
     local look = (ReadJSON(SlimeUI.Folder .. "/look.json") or {})[style.Name] or {}
     Theme.Binds = setmetatable({}, { __mode = "k" })
@@ -6589,7 +6606,12 @@ function SlimeUI:KeySystem(o)
         UI.KeySlime(screen)
     end
     while screen.Result == nil do
-        task.wait(0.05)
+        if cancelled and cancelled() then
+            screen.Result = false
+            gui:Destroy()
+        else
+            task.wait(0.05)
+        end
     end
     for _, c in ipairs(screen.Conns) do
         pcall(function()
